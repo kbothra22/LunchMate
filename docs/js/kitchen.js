@@ -222,12 +222,16 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
     screen.innerHTML = `
       <h1>Weekly set menus</h1>
       <p class="muted small">A week locks 3 days before it starts, so students get what they saw when they chose.</p>
-      <form id="weekly" class="card narrow" novalidate>
+      <form id="weekly" class="card" novalidate>
+        <div class="fields">
         <label>Week starting<select name="week">${LM.options(weeks.map((w) => [w, LM.date(w)]), state.week)}</select></label>
-        <fieldset><legend>Menu</legend>${LM.picks("diet", [["vegetarian", "Vegetarian"], ["vegan", "Vegan"]], state.diet)}</fieldset>
+        <fieldset class="half"><legend>Menu</legend>${LM.picks("diet", [["vegetarian", "Vegetarian"], ["vegan", "Vegan"]], state.diet)}</fieldset>
+        </div>
+        <div class="week-days">
         ${[0, 1, 2, 3, 4].map((i) => `<label>${LM.date(LM.addDays(state.week, i))}<select name="day${i}">
           <option value="">Choose a dish</option>${LM.options(meals.map((p) => [p.id, `${p.name} (${p.cuisine})`]),
             menu[i] && menu[i].id)}</select></label>`).join("")}
+        </div>
         <button class="btn primary wide" type="submit">Save this week</button>
       </form>`;
 
@@ -261,17 +265,20 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
       <h1>Closed days</h1>
       <p class="muted small">Students cannot order for a closed day. Closing one cancels its one-off orders
         and takes a fifth off weekly plans for that week.</p>
-      <form id="close" class="card narrow" novalidate>
+      <div class="split">
+      <form id="close" class="card" novalidate>
         <label>Day<input type="date" name="day" required min="${today}"></label>
         <label>Reason students will see<input name="reason" maxlength="80" placeholder="Christmas Day"></label>
         <p class="note warn" id="effect" hidden></p>
         <button class="btn primary wide" type="submit">Close this day</button>
       </form>
-      <h2>Coming up</h2>
-      ${list.length ? `<ul class="list card narrow">${list.map((c) => `<li class="row between">
+      <div>
+      ${list.length ? `<ul class="list card">${list.map((c) => `<li class="row between">
         <span><b>${LM.date(c.day)}</b> <span class="muted">${esc(c.reason)}</span></span>
         <button class="btn small-btn" data-reopen="${c.day}">Reopen</button></li>`).join("")}</ul>`
-        : `<p class="empty">No closed days.</p>`}`;
+        : `<p class="card empty">No closed days coming up.</p>`}
+      </div>
+      </div>`;
 
     const form = screen.querySelector("#close");
     const button = form.querySelector("button[type=submit]");

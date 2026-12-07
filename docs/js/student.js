@@ -12,6 +12,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
   let closed = new Map();   // closed day -> reason
 
   const SHORT = { s1: "1", s12: "1–2", s23: "2–3" };
+  const RATINGS = ["Poor", "Could be better", "OK", "Good", "Great"];
   const STAGES = ["", "preparing", "ready", "collected"];
   const STATUS = {
     received: ["Received", ""], planned: ["Planned", "warm"], done: ["Done", "good"], declined: ["Not possible", "bad"],
@@ -339,23 +340,28 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       return LM.date(w) + (open < 5 ? ` · ${open} days (closures)` : "");
     };
     screen.innerHTML = `
-      <h1>Weekly set menu</h1>
-      <p class="muted">Five lunches, Monday to Friday, from ${money(LM.WEEK_PRICE)} a week.
-        Choose at least 3 days before the week starts.</p>
+      <div class="screen-head"><h1>Weekly set menu</h1>
+        <p class="muted small">Five lunches from ${money(LM.WEEK_PRICE)}. Choose 3 days before the week starts.</p></div>
       ${current}
-      <form id="plan" novalidate>
+      <form id="plan" class="split wide-left" novalidate>
+        <div>
+        <div class="fields">
         <label>Week starting<select name="week">${LM.options(weeks.map((w) => [w, weekLabel(w)]), weeks[0])}</select></label>
-        <fieldset><legend>Diet</legend>
+        <fieldset class="half"><legend>Diet</legend>
           ${LM.picks("diet", [["vegetarian", "Vegetarian"], ["vegan", "Vegan"]], state.diet)}</fieldset>
+        </div>
         <div id="menu"></div>
-        <label>Size<select name="size_id">${LM.options(LM.SIZES.map((s) =>
-          [s.id, `${s.label} · ${money(LM.weekPrice(s.id))} a week`]), again ? again.size_id : usualSize())}</select></label>
+        </div>
+        <div class="card side">
+        ${LM.slider("size_id", LM.SIZES.map((s) => [s.id, `${s.label} · ${money(LM.weekPrice(s.id))} a week`, SHORT[s.id]]),
+          again ? again.size_id : usualSize(), "Size")}
         ${LM.handoverFields(points, usual())}
         <label class="check"><input type="checkbox" name="repeat" ${subscription ? "disabled" : "checked"}>
           <span>Renew every week until I stop${subscription ? " (you already have a subscription)" : ""}</span></label>
         <div id="week-total"></div>
         <p class="muted small">Demo checkout: no card details and no real payment.</p>
         <button class="btn primary wide" type="submit" ${weeks.length ? "" : "disabled"}>Reserve this week</button>
+        </div>
       </form>`;
 
     const form = screen.querySelector("#plan");
@@ -457,22 +463,26 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     if (state.found && !shown.some((g) => g.code === state.found.code)) shown.unshift(state.found);
 
     screen.innerHTML = `
-      <h1>Order with friends</h1>
-      <p class="muted">Everyone pays for their own meal. 3-4 people get 5% off, 5 or more get 10% off,
-        and delivery is free from 3 people.</p>
+      <div class="screen-head"><h1>Order with friends</h1>
+        <p class="muted small">Pay your own. 3-4 people get 5% off, 5 or more 10%. Free delivery from 3.</p></div>
+      <div class="split">
+      <div>
       <form id="join" class="card" novalidate>
         <h3>Join your friends</h3>
         <label>Group code<input name="code" required maxlength="8" autocapitalize="characters" autocomplete="off"></label>
         <button class="btn primary wide" type="submit">Find group</button>
       </form>
-      ${shown.length ? `<h2>Groups</h2>${shown.map(groupCard).join("")}` : ""}
       <details class="card"><summary><b>Start a new group</b></summary>
         <form id="start" novalidate>
           <label>Day<select name="date">${LM.options(days.map((d) => [d, LM.date(d)]), days[0])}</select></label>
           ${LM.handoverFields(points, usual())}
           <button class="btn primary wide" type="submit">Create group code</button>
         </form>
-      </details>`;
+      </details>
+      </div>
+      <div>${shown.length ? shown.map(groupCard).join("")
+        : `<p class="card empty">Groups you start or join show here.</p>`}</div>
+      </div>`;
 
     const join = screen.querySelector("#join");
     join.onsubmit = async (e) => {
@@ -572,8 +582,9 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     screen.innerHTML = `
       <div class="screen-head"><h1>My orders</h1><button class="btn small-btn" data-refresh>Refresh status</button></div>
       <h2>Coming up</h2>
-      ${coming.length ? coming.map((o) => orderCard(o, true)).join("") : `<p class="empty">Nothing coming up.</p>`}
-      ${past.length ? `<h2>Past and cancelled</h2>${past.map((o) => orderCard(o, false)).join("")}` : ""}`;
+      ${coming.length ? `<div class="cards">${coming.map((o) => orderCard(o, true)).join("")}</div>`
+        : `<p class="empty">Nothing coming up.</p>`}
+      ${past.length ? `<h2>Past and cancelled</h2><div class="cards">${past.map((o) => orderCard(o, false)).join("")}</div>` : ""}`;
     screen.onclick = async (e) => {
       if (e.target.closest("[data-refresh]")) {
         await show("orders");
@@ -605,28 +616,29 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       <span>${esc(v)}</span></label>`).join("")}</div>`;
 
     screen.innerHTML = `
-      <h1>My profile</h1>
-      <p class="muted">Everything here is optional. It makes ordering quicker.</p>
+      <div class="screen-head"><h1>My profile</h1><p class="muted small">All optional. It makes ordering quicker.</p></div>
       <form id="profile" novalidate>
-        <section class="card"><h3>Weekly budget</h3>
-          <label>Most I want to spend on lunches each week (£)
-            <input name="budget" type="number" inputmode="decimal" min="1" max="1000" step="0.01"
-              value="${was.weekly_budget_pence ? (was.weekly_budget_pence / 100).toFixed(2) : ""}" placeholder="No limit"></label>
+        <div class="profile-grid">
+        <section class="card area-budget"><h3>Weekly budget</h3>
+          ${LM.budgetSlider(was.weekly_budget_pence)}
           ${budget() ? budgetBar(orders, LM.mondayOf(LM.today())) : ""}
           <p class="muted small">We warn you before you go over. We never stop you ordering.</p>
         </section>
-        <section class="card"><h3>Food preferences</h3>
+        <section class="card area-food"><h3>Food preferences</h3>
           <fieldset><legend>I eat</legend>
             ${LM.picks("diet", [["vegetarian", "Vegetarian"], ["vegan", "Vegan only"]], was.diet || "vegetarian")}</fieldset>
           <fieldset><legend>Warn me about</legend>${checks("avoid", LM.ALLERGENS, was.avoid)}</fieldset>
           <fieldset><legend>Favourite cuisines</legend>${checks("cuisines", cuisines, was.cuisines)}</fieldset>
           <p class="note">Only you can see this. The kitchen cannot, so for a serious allergy check with them before ordering.</p>
         </section>
-        <section class="card"><h3>My usual order</h3>
-          <label>Size<select name="size_id">${LM.options(LM.SIZES.map((s) => [s.id, s.label]), usualSize())}</select></label>
-          ${LM.handoverFields(points, was)}
+        <section class="card area-usual"><h3>My usual order</h3>
+          <div class="fields">
+            ${LM.slider("size_id", LM.SIZES.map((s) => [s.id, s.label, SHORT[s.id]]), usualSize(), "Size")}
+            ${LM.handoverFields(points, was)}
+          </div>
         </section>
-        <button class="btn primary wide" type="submit">Save my profile</button>
+        </div>
+        <div class="save-bar"><button class="btn primary" type="submit">Save my profile</button></div>
       </form>`;
 
     const form = screen.querySelector("#profile");
@@ -638,7 +650,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       const way = LM.readHandover(form);
       await LM.busy(form.querySelector("button[type=submit]"), async () => {
         await api.savePreferences({
-          weekly_budget_pence: f.get("budget") ? Math.round(Number(f.get("budget")) * 100) : null,
+          weekly_budget_pence: Number(f.get("budget")) >= 1 ? Math.round(Number(f.get("budget")) * 100) : null,
           diet: f.get("diet"), avoid: f.getAll("avoid"), cuisines: f.getAll("cuisines"), size_id: f.get("size_id"),
           slot: way.slot, handover: way.handover, pickup_point_id: way.point, address: way.address,
         });
@@ -667,15 +679,16 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       <b>${Math.min(have, need)} of ${need}</b></div><div class="bar"><i style="width:${Math.min(100, (have / need) * 100)}%"></i></div></div>`;
 
     screen.innerHTML = `
-      <h1>Feedback</h1>
-      <p class="muted">Tell us about cuisines, meals and timings. We act on it within a month.</p>
+      <div class="screen-head"><h1>Feedback</h1>
+        <p class="muted small">On cuisines, meals and timings. We act on it within a month.</p></div>
+      <div class="split">
+      <div>
       ${status.eligible ? `
         <form id="feedback" class="card" novalidate>
           <fieldset><legend>About</legend>
             ${LM.picks("topic", [["cuisine", "Cuisines"], ["meal", "Meals"], ["timing", "Timings"]], state.topic)}</fieldset>
           <label>Which one?<select name="subject">${LM.options(subjects(state.topic))}</select></label>
-          <fieldset><legend>Rating (5 is best)</legend>
-            ${LM.picks("rating", [1, 2, 3, 4, 5].map((n) => [n, String(n)]))}</fieldset>
+          ${LM.slider("rating", RATINGS.map((text, i) => [i + 1, `${i + 1} · ${text}`, String(i + 1)]), 3, "Rating")}
           <label>What should change?<textarea name="message" rows="4" required minlength="10" maxlength="500"></textarea></label>
           <button class="btn primary wide" type="submit">Send feedback</button>
         </form>`
@@ -685,13 +698,17 @@ window.LM.startStudent = async function (root, api, me, logOut) {
           ${meter("One-off orders", status.singles, 5)}
           ${meter("Weekly orders in a row", status.weeks_in_a_row, 2)}
         </article>`}
-      ${mine.length ? `<h2>Your feedback</h2>${mine.map((f) => `<article class="card">
+      </div>
+      <div>
+      ${mine.length ? mine.map((f) => `<article class="card">
         <div class="row between"><h3>${esc(f.subject)}</h3>
           <span class="tag ${STATUS[f.status][1]}">${STATUS[f.status][0]}</span></div>
         <p class="small">${esc(f.message)}</p>
         <p class="muted small">Rated ${f.rating}/5 · due by ${LM.date(f.due_on)}</p>
         ${f.reply ? `<p class="note">Kitchen: ${esc(f.reply)}</p>` : ""}
-      </article>`).join("")}` : ""}`;
+      </article>`).join("") : `<p class="card empty">Feedback you send shows here, with the date we act by.</p>`}
+      </div>
+      </div>`;
 
     const form = screen.querySelector("#feedback");
     if (!form) return;

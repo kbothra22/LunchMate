@@ -174,6 +174,45 @@ select.stage.ready { background: #e2f2e7; }
 select.stage.collected { background: var(--surface-2); color: var(--muted); }
 .card > .btn.wide { margin-top: 8px; }
 
+/* ---------- page layouts: one column on phones, two on wider screens ---------- */
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; align-items: start; }
+.fields > fieldset, .fields > label[data-for] { grid-column: 1 / -1; }
+.fields > fieldset.half { grid-column: auto; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); column-gap: 10px; align-items: start; }
+.profile-grid { display: grid; column-gap: 12px; align-items: start; }
+.profile-grid .card { margin-bottom: 10px; }
+.save-bar { position: sticky; bottom: calc(56px + env(safe-area-inset-bottom)); z-index: 3; display: flex; justify-content: flex-end; padding: 8px 0; background: var(--bg); border-top: 1px solid var(--line); }
+.save-bar .btn { width: 100%; }
+.week-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); column-gap: 10px; }
+p.card.empty { padding: 14px; }
+@media (min-width: 860px) {
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; align-items: start; }
+  .split.wide-left { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .split .side { position: sticky; top: 54px; }
+  .profile-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-areas: "budget food" "usual food"; grid-template-rows: auto 1fr; }
+  .area-budget { grid-area: budget; }
+  .area-food { grid-area: food; }
+  .area-usual { grid-area: usual; }
+  .web-body .save-bar { bottom: 0; }
+  .web-body .save-bar .btn { width: auto; min-width: 220px; }
+}
+
+/* ---------- sliders and switches ---------- */
+.slider { margin-bottom: 10px; min-width: 0; }
+.slider-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 8px; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.slider-head span { white-space: nowrap; }
+.slider-head output { margin-left: auto; color: var(--text); font-size: 0.92rem; font-weight: 800; text-align: right; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; min-height: 30px; margin: 0; padding: 0; background: none; border: 0; border-radius: 99px; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: linear-gradient(to right, var(--green) var(--fill, 0%), var(--line) var(--fill, 0%)); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--surface); border: 5px solid var(--green); box-shadow: 0 1px 5px rgba(30, 42, 34, 0.3); }
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 99px; background: var(--line); }
+input[type="range"]::-moz-range-progress { height: 6px; border-radius: 99px; background: var(--green); }
+input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 5px solid var(--green); }
+.ticks { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); }
+.chips.switch { display: inline-flex; gap: 0; padding: 3px; background: var(--surface-2); border-radius: 999px; max-width: 100%; }
+.chips.switch .pick span { border-color: transparent; background: transparent; }
+.chips.switch .pick input:checked + span { background: var(--green); color: #fff; box-shadow: 0 1px 4px rgba(30, 42, 34, 0.25); }
+
 /* ---------- login ---------- */
 .login { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px 14px;
   background: radial-gradient(circle at 50% 0%, #ffe6b0 0%, transparent 55%); }
@@ -303,7 +342,6 @@ td input.price { width: 84px; margin: 0; min-height: 34px; padding: 3px 8px; }
 }
 .web-body .screen > * { grid-column: 1 / -1; min-width: 0; }
 .web-body .screen > article.card { grid-column: auto; align-self: stretch; }
-.web-body .screen > form, .web-body .screen > details { max-width: 560px; }
 .web-body .filters { top: 41px; }
 .web-body #basket-bar:not(:empty) { bottom: 14px; max-width: 440px; }
 @media (min-width: 720px) {

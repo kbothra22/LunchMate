@@ -12,11 +12,57 @@
   LM.options = (pairs, selected) => pairs.map(([value, label, disabled]) =>
     `<option value="${LM.esc(value)}" ${String(value) === String(selected) ? "selected" : ""}
       ${disabled ? "disabled" : ""}>${LM.esc(label)}</option>`).join("");
-  LM.picks = (name, pairs, selected) => `<div class="chips">${pairs.map(([value, label]) =>
+  LM.picks = (name, pairs, selected) => `<div class="chips ${pairs.length === 2 ? "switch" : ""}">${pairs.map(([value, label]) =>
     `<label class="pick"><input type="radio" name="${name}" value="${LM.esc(value)}"
       ${String(value) === String(selected) ? "checked" : ""}><span>${LM.esc(label)}</span></label>`).join("")}</div>`;
   LM.diet = (diet) => `<span class="tag ${diet === "vegan" ? "good" : "warm"}">${diet === "vegan" ? "Vegan" : "Vegetarian"}</span>`;
   LM.allergens = (list) => (list.length ? "Contains: " + list.join(", ") : "No listed allergens");
+
+  // A slider over a short list of choices. The hidden field carries the chosen value into the form.
+  const fill = (at, min, max) => `--fill:${((at - min) / (max - min)) * 100}%`;
+  LM.slider = (name, pairs, selected, label) => {
+    const at = Math.max(0, pairs.findIndex(([value]) => String(value) === String(selected)));
+    const [value, text] = pairs[at];
+    return `<div class="slider" data-values="${LM.esc(JSON.stringify(pairs.map(([v, t]) => [v, t])))}">
+      <div class="slider-head"><span>${LM.esc(label)}</span><output>${LM.esc(text)}</output></div>
+      <input type="range" min="0" max="${pairs.length - 1}" step="1" value="${at}" style="${fill(at, 0, pairs.length - 1)}"
+        aria-label="${LM.esc(label)}" aria-valuetext="${LM.esc(text)}">
+      <input type="hidden" name="${name}" value="${LM.esc(value)}">
+      <div class="ticks" aria-hidden="true">${pairs.map((p) => `<span>${LM.esc(p[2] || p[1])}</span>`).join("")}</div>
+    </div>`;
+  };
+
+  // The budget slider: all the way left means no limit.
+  const budgetText = (pounds) => (pounds >= 1
+    ? `${LM.money(pounds * 100)} a week · about ${LM.money(pounds * 20)} a lunch` : "No limit");
+  LM.budgetSlider = (pence) => {
+    const pounds = pence ? pence / 100 : 0;
+    const max = Math.max(100, Math.ceil(pounds));
+    return `<div class="slider">
+      <div class="slider-head"><span>Weekly limit</span><output>${budgetText(pounds)}</output></div>
+      <input type="range" name="budget" min="0" max="${max}" step="0.5" value="${pounds}" style="${fill(pounds, 0, max)}"
+        aria-label="Weekly budget in pounds" aria-valuetext="${budgetText(pounds)}">
+      <div class="ticks" aria-hidden="true"><span>No limit</span><span>£${max / 2}</span><span>£${max}</span></div>
+    </div>`;
+  };
+
+  // capture phase, so the value is ready before any form reacts to the change
+  document.addEventListener("input", (e) => {
+    const range = e.target;
+    const box = range.type === "range" && range.closest(".slider");
+    if (!box) return;
+    range.style.cssText = fill(Number(range.value), Number(range.min), Number(range.max));
+    let text;
+    if (box.dataset.values) {
+      const [value, label] = JSON.parse(box.dataset.values)[Number(range.value)];
+      box.querySelector("input[type=hidden]").value = value;
+      text = label;
+    } else {
+      text = budgetText(Number(range.value));
+    }
+    box.querySelector("output").textContent = text;
+    range.setAttribute("aria-valuetext", text);
+  }, true);
 
   LM.logo = `<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
     <path class="bowl" d="M3 15h26a13 13 0 0 1-26 0z"/><path class="steam" d="M11 11c-2-3 2-4 0-8M19 11c-2-3 2-4 0-8"/></svg>`;
@@ -78,7 +124,7 @@
 
   // The lunch time and pickup-or-delivery questions, shared by every order form.
   LM.handoverFields = (points, was = {}) => `
-    <label>Lunch time<select name="slot">${LM.options(LM.SLOTS.map((s) => [s, s]), was.slot || "12:30")}</select></label>
+    ${LM.slider("slot", LM.SLOTS.map((s) => [s, s]), was.slot || "12:30", "Lunch time")}
     <fieldset><legend>How do you want it?</legend>
       ${LM.picks("handover", [["pickup", "Campus pickup (free)"], ["delivery", "Delivery"]], was.handover || "pickup")}
     </fieldset>
