@@ -1,0 +1,2 @@
+// Dishes that have a photo in docs/images/. Others show their food icon. Credits: docs/credits.html
+window.LUNCHMATE_PHOTOS = ["b-dal", "b-khichdi", "b-paneer", "b-pasta", "b-stirfry", "b-tacos", "m-aloo", "m-arrabbiata", "m-chole", "m-curdrice", "m-dal", "m-falafel", "m-green", "m-halloumi", "m-kadhi", "m-khichdi", "m-noodles", "m-paneer", "m-pesto", "m-quesadilla", "m-rajma", "m-sambar", "m-tofu"];

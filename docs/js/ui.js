@@ -21,6 +21,14 @@
   LM.logo = `<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
     <path class="bowl" d="M3 15h26a13 13 0 0 1-26 0z"/><path class="steam" d="M11 11c-2-3 2-4 0-8M19 11c-2-3 2-4 0-8"/></svg>`;
 
+  // A dish's photo if there is one, otherwise its food icon. "small" is the weekly menu thumbnail.
+  LM.picture = (p, small) => {
+    const kind = small ? "dish-thumb" : "dish-photo";
+    return (window.LUNCHMATE_PHOTOS || []).includes(p.id)
+      ? `<img class="${kind}" src="../images/${LM.esc(p.id)}.jpg" alt="" loading="lazy" width="640" height="480">`
+      : `<span class="${kind} none" aria-hidden="true">${LM.esc(p.icon)}</span>`;
+  };
+
   LM.toast = function (message, isError) {
     const old = document.querySelector(".toast");
     if (old) old.remove();

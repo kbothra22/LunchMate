@@ -66,11 +66,11 @@ window.LM.startStudent = async function (root, api, me, logOut) {
   // ---------------------------------------------------------------- meals and boxes
 
   function dishCard(p) {
-    return `<article class="card dish" data-cuisine="${esc(p.cuisine)}">
-      <div class="dish-top"><span class="dish-icon" aria-hidden="true">${esc(p.icon)}</span>
-        <div class="grow"><h3>${esc(p.name)}</h3>
-          <div class="row wrap tight">${LM.diet(p.diet)}<span class="tag">${esc(p.cuisine)}</span>
-            ${p.cook_minutes ? `<span class="tag">${p.cook_minutes} min cook</span>` : ""}</div></div></div>
+    return `<article class="card dish">
+      ${LM.picture(p)}
+      <h3>${esc(p.name)}</h3>
+      <div class="row wrap tight dish-tags">${LM.diet(p.diet)}<span class="tag">${esc(p.cuisine)}</span>
+        ${p.cook_minutes ? `<span class="tag">${p.cook_minutes} min cook</span>` : ""}</div>
       <p class="small">${esc(p.description)}</p>
       <p class="muted small">${esc(LM.allergens(p.allergens))}</p>
       ${p.kind === "box" ? `<details class="small"><summary>What's in the box and how to cook it</summary>
@@ -102,7 +102,8 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         `<button class="chip ${c === state.cuisine ? "on" : ""}" data-cuisine="${esc(c)}">${esc(c)}</button>`).join("")}
         <button class="chip ${state.vegan ? "on" : ""}" data-vegan aria-pressed="${state.vegan}">Vegan only</button>
       </div>
-      ${shown.length ? shown.map(dishCard).join("") : `<p class="empty">Nothing matches. Try another cuisine.</p>`}`;
+      ${shown.length ? shown.map(dishCard).join("") : `<p class="empty">Nothing matches. Try another cuisine.</p>`}
+      <p class="muted small">Photos are for illustration. <a href="../credits.html">Photo credits</a></p>`;
 
     screen.onclick = (e) => {
       const cuisine = e.target.closest("[data-cuisine]");
@@ -264,8 +265,8 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       const menu = await api.weekMenu(week, state.diet);
       if (ticket !== latest || !screen.querySelector("#menu")) return;
       screen.querySelector("#menu").innerHTML = menu.length === 5 ? `<ul class="list card">${menu.map((p, i) => `
-        <li><b>${LM.date(LM.addDays(week, i))}</b> · ${esc(p.icon)} ${esc(p.name)}<br>
-          <span class="muted small">${esc(p.cuisine)} · ${esc(LM.allergens(p.allergens))}</span></li>`).join("")}</ul>`
+        <li class="menu-day">${LM.picture(p, true)}<span><b>${LM.date(LM.addDays(week, i))}</b> · ${esc(p.name)}<br>
+          <span class="muted small">${esc(p.cuisine)} · ${esc(LM.allergens(p.allergens))}</span></span></li>`).join("")}</ul>`
         : `<p class="note">The menu for this week is not published yet.</p>`;
     }
     LM.wireHandover(form, () => LM.try(refresh));
