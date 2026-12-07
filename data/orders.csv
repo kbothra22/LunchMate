@@ -1,0 +1,862 @@
+reference,customer_id,order_type,ordered_on,lunch_date_or_week_start,time,handover,items,group_code,subtotal_gbp,discount_gbp,delivery_gbp,total_gbp,status
+LM-D00021,C010,weekly,2026-10-08,2026-10-12,13:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00099,C051,weekly,2026-10-09,2026-10-12,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00209,C014,one-off,2026-10-11,2026-10-12,13:00,pickup,1 x Curd rice with pickle (Serves 1),,4.50,0.00,0.00,4.50,confirmed
+LM-D00231,C018,one-off,2026-10-10,2026-10-12,13:00,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00458,C047,one-off,2026-10-09,2026-10-12,12:30,pickup,1 x Pesto pasta & roast veg (Serves 1-2),,8.85,0.00,0.00,8.85,confirmed
+LM-D00512,C061,one-off,2026-10-08,2026-10-12,13:00,pickup,1 x Bean taco kit (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00563,C070,one-off,2026-10-11,2026-10-12,13:00,pickup,1 x Bean burrito bowl (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00569,C071,one-off,2026-10-11,2026-10-12,12:00,pickup,1 x Paneer butter masala kit (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00617,C079,one-off,2026-10-09,2026-10-12,12:30,pickup,1 x Thai green curry & rice (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00707,C087,one-off,2026-10-09,2026-10-12,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00724,C088,one-off,2026-10-09,2026-10-12,13:00,pickup,1 x Tofu fried rice (Serves 1); 1 x Palak paneer & roti (Serves 1),,11.80,0.00,0.00,11.80,confirmed
+LM-D00770,C098,one-off,2026-10-10,2026-10-12,12:30,delivery,1 x Bean taco kit (Serves 1); 1 x Home-style dal & rice kit (Serves 1),,8.80,0.00,1.50,10.30,confirmed
+LM-D00157,C007,one-off,2026-10-09,2026-10-13,12:00,pickup,1 x Chana masala & roti (Serves 1); 1 x Thai green curry & rice (Serves 1),,11.60,0.00,0.00,11.60,confirmed
+LM-D00177,C008,one-off,2026-10-10,2026-10-13,13:00,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00193,C012,one-off,2026-10-11,2026-10-13,12:30,pickup,1 x Chana masala & roti (Serves 1); 1 x Palak paneer & roti (Serves 1),,11.60,0.00,0.00,11.60,confirmed
+LM-D00234,C018,one-off,2026-10-09,2026-10-13,13:00,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00253,C020,one-off,2026-10-11,2026-10-13,13:30,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00328,C031,one-off,2026-10-11,2026-10-13,13:00,pickup,1 x Curd rice with pickle (Serves 1),,4.50,0.00,0.00,4.50,confirmed
+LM-D00341,C034,one-off,2026-10-12,2026-10-13,12:30,pickup,1 x Veggie quesadilla (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00423,C044,one-off,2026-10-09,2026-10-13,13:00,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00459,C047,one-off,2026-10-10,2026-10-13,12:30,pickup,1 x Rajma chawal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00499,C057,one-off,2026-10-10,2026-10-13,13:00,delivery,1 x Veggie quesadilla (Serves 1),,5.60,0.00,1.50,7.10,confirmed
+LM-D00607,C077,one-off,2026-10-12,2026-10-13,12:00,delivery,1 x Moong dal khichdi with ghee (Serves 1-2),,7.20,0.00,1.50,8.70,confirmed
+LM-D00651,C083,one-off,2026-10-10,2026-10-13,12:30,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,cancelled
+LM-D00705,C087,one-off,2026-10-10,2026-10-13,12:30,pickup,1 x Paneer butter masala kit (Serves 1-2),,8.25,0.00,0.00,8.25,confirmed
+LM-D00201,C012,one-off,2026-10-10,2026-10-14,12:30,pickup,1 x Halloumi couscous salad (Serves 1),,6.30,0.00,0.00,6.30,confirmed
+LM-D00224,C016,one-off,2026-10-11,2026-10-14,12:00,pickup,1 x Tomato basil pasta kit (Serves 1); 1 x Home-style dal & rice kit (Serves 1),,8.20,0.00,0.00,8.20,confirmed
+LM-D00235,C018,one-off,2026-10-13,2026-10-14,13:00,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00259,C021,one-off,2026-10-10,2026-10-14,12:30,pickup,1 x Bean burrito bowl (Serves 2-3),,12.98,0.00,0.00,12.98,confirmed
+LM-D00291,C028,one-off,2026-10-10,2026-10-14,12:00,pickup,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00320,C031,one-off,2026-10-13,2026-10-14,13:00,pickup,1 x Halloumi couscous salad (Serves 1),,6.30,0.00,0.00,6.30,confirmed
+LM-D00361,C035,one-off,2026-10-10,2026-10-14,12:00,pickup,1 x Pesto pasta & roast veg (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00369,C037,one-off,2026-10-12,2026-10-14,13:00,pickup,1 x Veggie quesadilla (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00406,C043,one-off,2026-10-10,2026-10-14,12:00,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00426,C044,one-off,2026-10-11,2026-10-14,13:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00461,C048,one-off,2026-10-10,2026-10-14,13:00,pickup,1 x Penne arrabbiata (Serves 1); 1 x Halloumi couscous salad (Serves 1),,11.70,0.00,0.00,11.70,confirmed
+LM-D00466,C049,one-off,2026-10-13,2026-10-14,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00507,C060,one-off,2026-10-10,2026-10-14,12:30,pickup,"1 x Dal tadka & jeera rice (Serves 1-2); 1 x Aloo gobi, dal & roti (Serves 1-2)",,16.20,0.00,0.00,16.20,confirmed
+LM-D00721,C088,one-off,2026-10-12,2026-10-14,13:00,pickup,1 x Kadhi chawal (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00734,C094,one-off,2026-10-11,2026-10-14,13:30,delivery,1 x Kadhi chawal (Serves 1),,5.00,0.00,1.50,6.50,confirmed
+LM-D00780,C099,one-off,2026-10-11,2026-10-14,13:00,pickup,1 x Falafel & hummus bowl (Serves 1-2),,9.00,0.00,0.00,9.00,confirmed
+LM-D00164,C007,one-off,2026-10-13,2026-10-15,12:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00233,C018,one-off,2026-10-11,2026-10-15,13:00,pickup,1 x Vegetable khichdi kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00261,C021,one-off,2026-10-13,2026-10-15,12:30,pickup,1 x Veggie quesadilla (Serves 2-3),,12.32,0.00,0.00,12.32,confirmed
+LM-D00428,C044,one-off,2026-10-13,2026-10-15,13:00,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00478,C055,one-off,2026-10-12,2026-10-15,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00539,C066,one-off,2026-10-12,2026-10-15,13:30,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00580,C074,one-off,2026-10-11,2026-10-15,12:30,pickup,1 x Rajma chawal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00674,C085,one-off,2026-10-11,2026-10-15,12:00,pickup,1 x Sambar rice & beans poriyal (Serves 1); 1 x Dal tadka & jeera rice (Serves 1),,10.20,0.00,0.00,10.20,confirmed
+LM-D00713,C088,one-off,2026-10-14,2026-10-15,13:00,pickup,1 x Kadhi chawal (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00750,C095,one-off,2026-10-12,2026-10-15,13:30,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,cancelled
+LM-D00775,C098,one-off,2026-10-12,2026-10-15,12:30,delivery,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,1.50,7.50,confirmed
+LM-D00836,C030,one-off,2026-10-12,2026-10-15,13:00,pickup,1 x Tofu fried rice (Serves 1),DEMO0011,5.60,0.00,0.00,5.60,confirmed
+LM-D00837,C083,one-off,2026-10-14,2026-10-15,13:00,pickup,1 x Vegetable khichdi kit (Serves 1-2),DEMO0011,6.00,0.00,0.00,6.00,confirmed
+LM-D00186,C009,one-off,2026-10-14,2026-10-16,12:30,pickup,1 x Tofu fried rice (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00198,C012,one-off,2026-10-13,2026-10-16,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00232,C018,one-off,2026-10-12,2026-10-16,13:00,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00270,C026,one-off,2026-10-13,2026-10-16,12:30,delivery,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,1.50,7.30,confirmed
+LM-D00508,C060,one-off,2026-10-12,2026-10-16,12:30,pickup,1 x Vegetable khichdi kit (Serves 1-2),,6.00,0.00,0.00,6.00,cancelled
+LM-D00604,C077,one-off,2026-10-15,2026-10-16,12:00,delivery,1 x Moong dal khichdi with ghee (Serves 1-2),,7.20,0.00,1.50,8.70,confirmed
+LM-D00641,C081,one-off,2026-10-15,2026-10-16,12:00,pickup,1 x Curd rice with pickle (Serves 1-2),,6.75,0.00,0.00,6.75,confirmed
+LM-D00657,C083,one-off,2026-10-14,2026-10-16,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00673,C085,one-off,2026-10-15,2026-10-16,12:00,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00786,C099,one-off,2026-10-14,2026-10-16,13:00,pickup,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00826,C028,one-off,2026-10-14,2026-10-16,12:00,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),DEMO0008,7.80,0.39,0.00,7.41,confirmed
+LM-D00827,C008,one-off,2026-10-12,2026-10-16,12:00,pickup,1 x Tomato basil pasta kit (Serves 1),DEMO0008,4.20,0.21,0.00,3.99,confirmed
+LM-D00828,C086,one-off,2026-10-14,2026-10-16,12:00,pickup,1 x Rajma chawal (Serves 1),DEMO0008,5.20,0.26,0.00,4.94,confirmed
+LM-D00022,C010,weekly,2026-10-12,2026-10-19,13:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00048,C022,weekly,2026-10-14,2026-10-19,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00066,C036,weekly,2026-10-13,2026-10-19,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00100,C051,weekly,2026-10-13,2026-10-19,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00108,C052,weekly,2026-10-12,2026-10-19,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00130,C062,weekly,2026-10-13,2026-10-19,13:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00159,C007,one-off,2026-10-18,2026-10-19,12:00,pickup,1 x Tofu stir-fry noodle kit (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00205,C014,one-off,2026-10-18,2026-10-19,13:00,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00275,C027,one-off,2026-10-17,2026-10-19,13:00,pickup,1 x Bean burrito bowl (Serves 2-3),,12.98,0.00,0.00,12.98,confirmed
+LM-D00316,C030,one-off,2026-10-15,2026-10-19,13:00,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00344,C034,one-off,2026-10-15,2026-10-19,12:30,pickup,1 x Bean burrito bowl (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00362,C035,one-off,2026-10-16,2026-10-19,12:00,pickup,1 x Bean burrito bowl (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00384,C038,one-off,2026-10-17,2026-10-19,13:00,pickup,1 x Vegetable khichdi kit (Serves 1-2),,6.00,0.00,0.00,6.00,confirmed
+LM-D00404,C043,one-off,2026-10-18,2026-10-19,12:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00476,C055,one-off,2026-10-17,2026-10-19,12:30,pickup,1 x Thai green curry & rice (Serves 1-2),,9.30,0.00,0.00,9.30,confirmed
+LM-D00568,C071,one-off,2026-10-17,2026-10-19,12:00,pickup,1 x Curd rice with pickle (Serves 1),,4.50,0.00,0.00,4.50,confirmed
+LM-D00624,C079,one-off,2026-10-17,2026-10-19,12:30,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00633,C080,one-off,2026-10-15,2026-10-19,12:00,pickup,1 x Paneer butter masala kit (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00662,C084,one-off,2026-10-18,2026-10-19,13:30,pickup,1 x Pesto pasta & roast veg (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00690,C086,one-off,2026-10-17,2026-10-19,14:00,pickup,1 x Bean burrito bowl (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00717,C088,one-off,2026-10-15,2026-10-19,13:00,pickup,1 x Curd rice with pickle (Serves 1); 1 x Chana masala & roti (Serves 1),,9.90,0.00,0.00,9.90,confirmed
+LM-D00773,C098,one-off,2026-10-17,2026-10-19,12:30,delivery,1 x Penne arrabbiata (Serves 1),,5.40,0.00,1.50,6.90,confirmed
+LM-D00787,C099,one-off,2026-10-18,2026-10-19,13:00,pickup,1 x Bean burrito bowl (Serves 1-2),,8.85,0.00,0.00,8.85,confirmed
+LM-D00160,C007,one-off,2026-10-18,2026-10-20,12:00,pickup,1 x Thai green curry & rice (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00187,C009,one-off,2026-10-16,2026-10-20,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00194,C012,one-off,2026-10-19,2026-10-20,12:30,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00229,C016,one-off,2026-10-16,2026-10-20,12:00,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00250,C020,one-off,2026-10-18,2026-10-20,13:30,pickup,1 x Tomato basil pasta kit (Serves 1-2),,6.30,0.00,0.00,6.30,confirmed
+LM-D00388,C038,one-off,2026-10-17,2026-10-20,13:00,pickup,1 x Rajma chawal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00411,C043,one-off,2026-10-19,2026-10-20,12:00,pickup,1 x Rajma chawal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00509,C060,one-off,2026-10-19,2026-10-20,12:30,pickup,1 x Vegetable khichdi kit (Serves 1-2),,6.00,0.00,0.00,6.00,confirmed
+LM-D00553,C068,one-off,2026-10-16,2026-10-20,12:00,delivery,1 x Moong dal khichdi with ghee (Serves 1-2),,7.20,0.00,1.50,8.70,confirmed
+LM-D00615,C079,one-off,2026-10-18,2026-10-20,12:30,pickup,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00640,C081,one-off,2026-10-18,2026-10-20,12:00,pickup,1 x Kadhi chawal (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00667,C085,one-off,2026-10-17,2026-10-20,12:00,pickup,1 x Vegetable khichdi kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00716,C088,one-off,2026-10-18,2026-10-20,13:00,pickup,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00757,C095,one-off,2026-10-16,2026-10-20,13:30,pickup,1 x Home-style dal & rice kit (Serves 1); 1 x Paneer butter masala kit (Serves 1),,9.50,0.00,0.00,9.50,confirmed
+LM-D00769,C098,one-off,2026-10-18,2026-10-20,12:30,delivery,1 x Veg hakka noodles (Serves 1),,5.50,0.00,1.50,7.00,confirmed
+LM-D00782,C099,one-off,2026-10-18,2026-10-20,13:00,pickup,1 x Penne arrabbiata (Serves 1-2),,8.10,0.00,0.00,8.10,confirmed
+LM-D00161,C007,one-off,2026-10-20,2026-10-21,12:00,pickup,1 x Vegetable khichdi kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00185,C009,one-off,2026-10-20,2026-10-21,12:30,pickup,1 x Bean burrito bowl (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00212,C015,one-off,2026-10-17,2026-10-21,12:30,pickup,1 x Thai green curry & rice (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00272,C026,one-off,2026-10-20,2026-10-21,12:30,delivery,"1 x Rajma chawal (Serves 1); 1 x Aloo gobi, dal & roti (Serves 1)",,11.00,0.00,1.50,12.50,confirmed
+LM-D00280,C027,one-off,2026-10-17,2026-10-21,13:00,pickup,1 x Halloumi couscous salad (Serves 2-3),,13.86,0.00,0.00,13.86,confirmed
+LM-D00298,C028,one-off,2026-10-17,2026-10-21,12:00,pickup,1 x Curd rice with pickle (Serves 1-2),,6.75,0.00,0.00,6.75,confirmed
+LM-D00310,C030,one-off,2026-10-17,2026-10-21,13:00,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00354,C035,one-off,2026-10-17,2026-10-21,12:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1); 1 x Curd rice with pickle (Serves 1)",,10.30,0.00,0.00,10.30,confirmed
+LM-D00429,C044,one-off,2026-10-19,2026-10-21,13:00,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00435,C045,one-off,2026-10-19,2026-10-21,12:00,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00482,C055,one-off,2026-10-19,2026-10-21,12:30,pickup,1 x Rajma chawal (Serves 1-2),,7.80,0.00,0.00,7.80,cancelled
+LM-D00489,C056,one-off,2026-10-19,2026-10-21,14:00,pickup,1 x Bean taco kit (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00514,C061,one-off,2026-10-19,2026-10-21,13:00,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00537,C066,one-off,2026-10-19,2026-10-21,13:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00601,C077,one-off,2026-10-19,2026-10-21,12:00,delivery,1 x Chana masala & roti (Serves 1-2),,8.10,0.00,1.50,9.60,confirmed
+LM-D00618,C079,one-off,2026-10-19,2026-10-21,12:30,pickup,1 x Paneer butter masala kit (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00648,C082,one-off,2026-10-18,2026-10-21,12:30,pickup,1 x Curd rice with pickle (Serves 1),,4.50,0.00,0.00,4.50,confirmed
+LM-D00693,C087,one-off,2026-10-18,2026-10-21,12:30,pickup,1 x Moong dal khichdi with ghee (Serves 1-2),,7.20,0.00,0.00,7.20,confirmed
+LM-D00749,C095,one-off,2026-10-17,2026-10-21,13:30,pickup,1 x Chana masala & roti (Serves 1); 1 x Moong dal khichdi with ghee (Serves 1),,10.20,0.00,0.00,10.20,confirmed
+LM-D00793,C099,one-off,2026-10-18,2026-10-21,13:00,pickup,1 x Falafel & hummus bowl (Serves 1-2); 1 x Thai green curry & rice (Serves 1-2),,18.30,0.00,0.00,18.30,confirmed
+LM-D00176,C008,one-off,2026-10-18,2026-10-22,13:00,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,cancelled
+LM-D00237,C018,one-off,2026-10-21,2026-10-22,13:00,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00264,C023,one-off,2026-10-19,2026-10-22,13:00,delivery,1 x Chana masala & roti (Serves 1-2),,8.10,0.00,1.50,9.60,confirmed
+LM-D00278,C027,one-off,2026-10-20,2026-10-22,13:00,pickup,1 x Sambar rice & beans poriyal (Serves 2-3),,11.44,0.00,0.00,11.44,confirmed
+LM-D00331,C031,one-off,2026-10-21,2026-10-22,13:00,pickup,1 x Halloumi couscous salad (Serves 1),,6.30,0.00,0.00,6.30,confirmed
+LM-D00452,C047,one-off,2026-10-21,2026-10-22,12:30,pickup,1 x Halloumi couscous salad (Serves 1-2),,9.45,0.00,0.00,9.45,confirmed
+LM-D00536,C066,one-off,2026-10-20,2026-10-22,13:30,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00550,C068,one-off,2026-10-18,2026-10-22,12:00,delivery,1 x Thai green curry & rice (Serves 1-2),,9.30,0.00,1.50,10.80,cancelled
+LM-D00590,C074,one-off,2026-10-21,2026-10-22,12:30,pickup,1 x Penne arrabbiata (Serves 1-2),,8.10,0.00,0.00,8.10,confirmed
+LM-D00668,C085,one-off,2026-10-19,2026-10-22,12:00,pickup,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00736,C094,one-off,2026-10-21,2026-10-22,13:30,delivery,1 x Bean burrito bowl (Serves 1),,5.90,0.00,1.50,7.40,confirmed
+LM-D00802,C045,one-off,2026-10-18,2026-10-22,12:00,pickup,1 x Halloumi couscous salad (Serves 1),DEMO0001,6.30,0.32,0.00,5.98,confirmed
+LM-D00803,C074,one-off,2026-10-18,2026-10-22,12:00,pickup,1 x Bean burrito bowl (Serves 1-2),DEMO0001,8.85,0.44,0.00,8.41,confirmed
+LM-D00804,C087,one-off,2026-10-21,2026-10-22,12:00,pickup,1 x Pesto pasta & roast veg (Serves 1-2),DEMO0001,8.85,0.44,0.00,8.41,confirmed
+LM-D00338,C032,one-off,2026-10-20,2026-10-23,13:00,pickup,1 x Curd rice with pickle (Serves 1-2),,6.75,0.00,0.00,6.75,confirmed
+LM-D00356,C035,one-off,2026-10-20,2026-10-23,12:00,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00483,C055,one-off,2026-10-21,2026-10-23,12:30,pickup,1 x Curd rice with pickle (Serves 1-2),,6.75,0.00,0.00,6.75,confirmed
+LM-D00599,C077,one-off,2026-10-21,2026-10-23,12:00,delivery,1 x Home-style dal & rice kit (Serves 1-2),,6.00,0.00,1.50,7.50,confirmed
+LM-D00621,C079,one-off,2026-10-22,2026-10-23,12:30,pickup,1 x Moong dal khichdi with ghee (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00672,C085,one-off,2026-10-20,2026-10-23,12:00,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00677,C086,one-off,2026-10-20,2026-10-23,14:00,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00706,C087,one-off,2026-10-21,2026-10-23,12:30,pickup,1 x Moong dal khichdi with ghee (Serves 1-2),,7.20,0.00,0.00,7.20,confirmed
+LM-D00762,C097,one-off,2026-10-19,2026-10-23,13:00,pickup,1 x Dal tadka & jeera rice (Serves 2-3),,11.00,0.00,0.00,11.00,confirmed
+LM-D00001,C001,weekly,2026-10-23,2026-10-26,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00023,C010,weekly,2026-10-19,2026-10-26,13:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00049,C022,weekly,2026-10-22,2026-10-26,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00056,C025,weekly,2026-10-18,2026-10-26,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00067,C036,weekly,2026-10-19,2026-10-26,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00074,C039,weekly,2026-10-18,2026-10-26,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00081,C041,weekly,2026-10-21,2026-10-26,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00101,C051,weekly,2026-10-21,2026-10-26,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00109,C052,weekly,2026-10-20,2026-10-26,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00116,C053,weekly,2026-10-23,2026-10-26,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00131,C062,weekly,2026-10-22,2026-10-26,13:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00134,C064,weekly,2026-10-19,2026-10-26,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00191,C012,one-off,2026-10-24,2026-10-26,12:30,pickup,1 x Palak paneer & roti (Serves 1); 1 x Rajma chawal (Serves 1),,11.40,0.00,0.00,11.40,confirmed
+LM-D00273,C026,one-off,2026-10-24,2026-10-26,12:30,delivery,1 x Falafel & hummus bowl (Serves 1); 1 x Thai green curry & rice (Serves 1),,12.20,0.00,1.50,13.70,confirmed
+LM-D00284,C028,one-off,2026-10-23,2026-10-26,12:00,pickup,1 x Kadhi chawal (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00308,C030,one-off,2026-10-24,2026-10-26,13:00,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00401,C043,one-off,2026-10-22,2026-10-26,12:00,pickup,1 x Vegetable khichdi kit (Serves 1-2),,6.00,0.00,0.00,6.00,confirmed
+LM-D00422,C044,one-off,2026-10-25,2026-10-26,13:00,pickup,1 x Bean burrito bowl (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00451,C047,one-off,2026-10-25,2026-10-26,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00488,C056,one-off,2026-10-22,2026-10-26,14:00,pickup,1 x Pesto pasta & roast veg (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00549,C068,one-off,2026-10-23,2026-10-26,12:00,delivery,1 x Palak paneer & roti (Serves 1-2); 1 x Halloumi couscous salad (Serves 1-2),,18.75,0.00,1.50,20.25,cancelled
+LM-D00592,C075,one-off,2026-10-22,2026-10-26,14:00,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00652,C083,one-off,2026-10-24,2026-10-26,12:30,pickup,1 x Chana masala & roti (Serves 1-2),,8.10,0.00,0.00,8.10,confirmed
+LM-D00722,C088,one-off,2026-10-24,2026-10-26,13:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00743,C094,one-off,2026-10-24,2026-10-26,13:30,delivery,1 x Dal tadka & jeera rice (Serves 1); 1 x Thai green curry & rice (Serves 1),,11.20,0.00,1.50,12.70,confirmed
+LM-D00812,C068,one-off,2026-10-22,2026-10-26,12:00,delivery,1 x Veg hakka noodles (Serves 1-2),DEMO0004,8.25,0.41,0.00,7.84,confirmed
+LM-D00813,C015,one-off,2026-10-23,2026-10-26,12:00,delivery,1 x Thai green curry & rice (Serves 1),DEMO0004,6.20,0.31,0.00,5.89,confirmed
+LM-D00814,C048,one-off,2026-10-25,2026-10-26,12:00,delivery,1 x Falafel & hummus bowl (Serves 1),DEMO0004,6.00,0.30,0.00,5.70,confirmed
+LM-D00174,C008,one-off,2026-10-23,2026-10-27,13:00,pickup,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00216,C016,one-off,2026-10-24,2026-10-27,12:00,pickup,1 x Curd rice with pickle (Serves 1),,4.50,0.00,0.00,4.50,confirmed
+LM-D00398,C040,one-off,2026-10-25,2026-10-27,12:30,pickup,1 x Kadhi chawal (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00438,C045,one-off,2026-10-23,2026-10-27,12:00,pickup,1 x Thai green curry & rice (Serves 1),,6.20,0.00,0.00,6.20,cancelled
+LM-D00441,C046,one-off,2026-10-23,2026-10-27,13:30,pickup,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00454,C047,one-off,2026-10-25,2026-10-27,12:30,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00470,C049,one-off,2026-10-25,2026-10-27,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00477,C055,one-off,2026-10-26,2026-10-27,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00520,C063,one-off,2026-10-26,2026-10-27,12:30,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00566,C071,one-off,2026-10-26,2026-10-27,12:00,pickup,1 x Moong dal khichdi with ghee (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00581,C074,one-off,2026-10-24,2026-10-27,12:30,pickup,1 x Home-style dal & rice kit (Serves 1-2),,6.00,0.00,0.00,6.00,confirmed
+LM-D00597,C077,one-off,2026-10-23,2026-10-27,12:00,delivery,1 x Rajma chawal (Serves 1-2),,7.80,0.00,1.50,9.30,confirmed
+LM-D00616,C079,one-off,2026-10-25,2026-10-27,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00685,C086,one-off,2026-10-23,2026-10-27,14:00,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00735,C094,one-off,2026-10-23,2026-10-27,13:30,delivery,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,1.50,6.50,confirmed
+LM-D00754,C095,one-off,2026-10-24,2026-10-27,13:30,pickup,1 x Moong dal khichdi with ghee (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00778,C098,one-off,2026-10-23,2026-10-27,12:30,delivery,1 x Rajma chawal (Serves 1),,5.20,0.00,1.50,6.70,confirmed
+LM-D00155,C007,one-off,2026-10-27,2026-10-28,12:00,pickup,1 x Thai green curry & rice (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00195,C012,one-off,2026-10-26,2026-10-28,12:30,pickup,1 x Moong dal khichdi with ghee (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00206,C014,one-off,2026-10-24,2026-10-28,13:00,pickup,1 x Curd rice with pickle (Serves 1),,4.50,0.00,0.00,4.50,confirmed
+LM-D00223,C016,one-off,2026-10-25,2026-10-28,12:00,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00381,C038,one-off,2026-10-25,2026-10-28,13:00,pickup,1 x Kadhi chawal (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00407,C043,one-off,2026-10-27,2026-10-28,12:00,pickup,1 x Home-style dal & rice kit (Serves 1-2),,6.00,0.00,0.00,6.00,confirmed
+LM-D00419,C044,one-off,2026-10-24,2026-10-28,13:00,pickup,1 x Bean burrito bowl (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00463,C048,one-off,2026-10-24,2026-10-28,13:00,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00682,C086,one-off,2026-10-26,2026-10-28,14:00,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00700,C087,one-off,2026-10-25,2026-10-28,12:30,pickup,1 x Vegetable khichdi kit (Serves 1-2),,6.00,0.00,0.00,6.00,confirmed
+LM-D00718,C088,one-off,2026-10-26,2026-10-28,13:00,pickup,1 x Curd rice with pickle (Serves 1),,4.50,0.00,0.00,4.50,confirmed
+LM-D00742,C094,one-off,2026-10-27,2026-10-28,13:30,delivery,1 x Moong dal khichdi with ghee (Serves 1),,4.80,0.00,1.50,6.30,confirmed
+LM-D00764,C097,one-off,2026-10-24,2026-10-28,13:00,pickup,1 x Kadhi chawal (Serves 2-3),,11.00,0.00,0.00,11.00,cancelled
+LM-D00771,C098,one-off,2026-10-24,2026-10-28,12:30,delivery,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,1.50,7.50,confirmed
+LM-D00792,C099,one-off,2026-10-24,2026-10-28,13:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00162,C007,one-off,2026-10-28,2026-10-29,12:00,pickup,1 x Penne arrabbiata (Serves 1); 1 x Falafel & hummus bowl (Serves 1),,11.40,0.00,0.00,11.40,cancelled
+LM-D00267,C024,one-off,2026-10-26,2026-10-29,12:30,pickup,1 x Tomato basil pasta kit (Serves 1),,4.20,0.00,0.00,4.20,cancelled
+LM-D00307,C030,one-off,2026-10-28,2026-10-29,13:00,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00345,C034,one-off,2026-10-25,2026-10-29,12:30,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00380,C038,one-off,2026-10-25,2026-10-29,13:00,pickup,1 x Curd rice with pickle (Serves 1-2),,6.75,0.00,0.00,6.75,confirmed
+LM-D00437,C045,one-off,2026-10-26,2026-10-29,12:00,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00445,C047,one-off,2026-10-28,2026-10-29,12:30,pickup,"1 x Curd rice with pickle (Serves 1-2); 1 x Aloo gobi, dal & roti (Serves 1-2)",,15.45,0.00,0.00,15.45,confirmed
+LM-D00516,C061,one-off,2026-10-27,2026-10-29,13:00,pickup,1 x Home-style dal & rice kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00519,C063,one-off,2026-10-26,2026-10-29,12:30,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00538,C066,one-off,2026-10-26,2026-10-29,13:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00588,C074,one-off,2026-10-28,2026-10-29,12:30,pickup,1 x Rajma chawal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00603,C077,one-off,2026-10-25,2026-10-29,12:00,delivery,1 x Moong dal khichdi with ghee (Serves 1-2),,7.20,0.00,1.50,8.70,confirmed
+LM-D00653,C083,one-off,2026-10-27,2026-10-29,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00689,C086,one-off,2026-10-26,2026-10-29,14:00,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00152,C006,one-off,2026-10-29,2026-10-30,12:30,pickup,1 x Falafel & hummus bowl (Serves 1-2),,9.00,0.00,0.00,9.00,confirmed
+LM-D00165,C007,one-off,2026-10-26,2026-10-30,12:00,pickup,1 x Moong dal khichdi with ghee (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00172,C008,one-off,2026-10-26,2026-10-30,13:00,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00184,C009,one-off,2026-10-27,2026-10-30,12:30,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00269,C024,one-off,2026-10-29,2026-10-30,12:30,pickup,1 x Tofu stir-fry noodle kit (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00296,C028,one-off,2026-10-26,2026-10-30,12:00,pickup,1 x Home-style dal & rice kit (Serves 1-2),,6.00,0.00,0.00,6.00,confirmed
+LM-D00314,C030,one-off,2026-10-28,2026-10-30,13:00,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00329,C031,one-off,2026-10-29,2026-10-30,13:00,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00414,C043,one-off,2026-10-28,2026-10-30,12:00,pickup,1 x Thai green curry & rice (Serves 1-2),,9.30,0.00,0.00,9.30,confirmed
+LM-D00421,C044,one-off,2026-10-29,2026-10-30,13:00,pickup,1 x Bean burrito bowl (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00493,C056,one-off,2026-10-28,2026-10-30,14:00,pickup,1 x Tomato basil pasta kit (Serves 1),,4.20,0.00,0.00,4.20,confirmed
+LM-D00505,C060,one-off,2026-10-27,2026-10-30,12:30,pickup,1 x Vegetable khichdi kit (Serves 1-2),,6.00,0.00,0.00,6.00,confirmed
+LM-D00560,C069,one-off,2026-10-26,2026-10-30,13:30,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00596,C077,one-off,2026-10-27,2026-10-30,12:00,delivery,1 x Curd rice with pickle (Serves 1-2); 1 x Moong dal khichdi with ghee (Serves 1-2),,13.95,0.00,1.50,15.45,confirmed
+LM-D00644,C081,one-off,2026-10-26,2026-10-30,12:00,pickup,1 x Halloumi couscous salad (Serves 1-2),,9.45,0.00,0.00,9.45,confirmed
+LM-D00655,C083,one-off,2026-10-27,2026-10-30,12:30,pickup,1 x Moong dal khichdi with ghee (Serves 1-2),,7.20,0.00,0.00,7.20,confirmed
+LM-D00681,C086,one-off,2026-10-26,2026-10-30,14:00,pickup,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00731,C090,one-off,2026-10-27,2026-10-30,13:00,pickup,1 x Bean burrito bowl (Serves 1-2),,8.85,0.00,0.00,8.85,confirmed
+LM-D00800,C100,one-off,2026-10-26,2026-10-30,12:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1); 1 x Thai green curry & rice (Serves 1)",,12.00,0.00,0.00,12.00,confirmed
+LM-D00002,C001,weekly,2026-10-27,2026-11-02,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00012,C004,weekly,2026-10-28,2026-11-02,13:30,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00024,C010,weekly,2026-10-29,2026-11-02,13:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00037,C017,weekly,2026-10-25,2026-11-02,14:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00050,C022,weekly,2026-10-30,2026-11-02,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00057,C025,weekly,2026-10-26,2026-11-02,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00068,C036,weekly,2026-10-30,2026-11-02,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00075,C039,weekly,2026-10-27,2026-11-02,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00082,C041,weekly,2026-10-29,2026-11-02,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00093,C050,weekly,2026-10-26,2026-11-02,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00102,C051,weekly,2026-10-27,2026-11-02,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00110,C052,weekly,2026-10-27,2026-11-02,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00117,C053,weekly,2026-10-29,2026-11-02,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00123,C054,weekly,2026-10-25,2026-11-02,14:00,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00132,C062,weekly,2026-10-26,2026-11-02,13:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00135,C064,weekly,2026-10-27,2026-11-02,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00138,C067,weekly,2026-10-29,2026-11-02,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00213,C015,one-off,2026-10-29,2026-11-02,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1); 1 x Thai green curry & rice (Serves 1),,11.20,0.00,0.00,11.20,confirmed
+LM-D00240,C018,one-off,2026-10-30,2026-11-02,13:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00491,C056,one-off,2026-10-29,2026-11-02,14:00,pickup,1 x Rajma chawal (Serves 1); 1 x Chana masala & roti (Serves 1),,10.60,0.00,0.00,10.60,confirmed
+LM-D00605,C077,one-off,2026-10-30,2026-11-02,12:00,delivery,1 x Vegetable khichdi kit (Serves 1-2),,6.00,0.00,1.50,7.50,confirmed
+LM-D00614,C079,one-off,2026-10-29,2026-11-02,12:30,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00789,C099,one-off,2026-10-30,2026-11-02,13:00,pickup,1 x Tofu stir-fry noodle kit (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00168,C008,one-off,2026-10-30,2026-11-03,13:00,pickup,1 x Veg hakka noodles (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00268,C024,one-off,2026-10-31,2026-11-03,12:30,pickup,1 x Chana masala & roti (Serves 1); 1 x Thai green curry & rice (Serves 1),,11.60,0.00,0.00,11.60,confirmed
+LM-D00279,C027,one-off,2026-10-30,2026-11-03,13:00,pickup,1 x Falafel & hummus bowl (Serves 2-3),,13.20,0.00,0.00,13.20,confirmed
+LM-D00287,C028,one-off,2026-11-01,2026-11-03,12:00,pickup,1 x Moong dal khichdi with ghee (Serves 1-2),,7.20,0.00,0.00,7.20,confirmed
+LM-D00340,C034,one-off,2026-10-30,2026-11-03,12:30,pickup,1 x Paneer butter masala kit (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00376,C037,one-off,2026-10-30,2026-11-03,13:00,pickup,1 x Bean taco kit (Serves 1),,4.80,0.00,0.00,4.80,cancelled
+LM-D00576,C074,one-off,2026-11-01,2026-11-03,12:30,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00610,C078,one-off,2026-11-01,2026-11-03,14:00,delivery,1 x Bean taco kit (Serves 1),,4.80,0.00,1.50,6.30,confirmed
+LM-D00636,C081,one-off,2026-10-31,2026-11-03,12:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00680,C086,one-off,2026-10-31,2026-11-03,14:00,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00805,C076,one-off,2026-11-02,2026-11-03,13:00,pickup,1 x Home-style dal & rice kit (Serves 2-3),DEMO0002,8.80,0.44,0.00,8.36,confirmed
+LM-D00806,C066,one-off,2026-10-31,2026-11-03,13:00,pickup,1 x Sambar rice & beans poriyal (Serves 1),DEMO0002,5.20,0.26,0.00,4.94,confirmed
+LM-D00807,C028,one-off,2026-11-02,2026-11-03,13:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",DEMO0002,8.70,0.44,0.00,8.26,confirmed
+LM-D00808,C021,one-off,2026-10-31,2026-11-03,13:00,pickup,1 x Bean burrito bowl (Serves 2-3),DEMO0002,12.98,0.65,0.00,12.33,confirmed
+LM-D00178,C008,one-off,2026-11-01,2026-11-04,13:00,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00276,C027,one-off,2026-11-03,2026-11-04,13:00,pickup,1 x Penne arrabbiata (Serves 2-3),,11.88,0.00,0.00,11.88,confirmed
+LM-D00292,C028,one-off,2026-10-31,2026-11-04,12:00,pickup,1 x Tofu fried rice (Serves 1-2),,8.40,0.00,0.00,8.40,confirmed
+LM-D00306,C030,one-off,2026-10-31,2026-11-04,13:00,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00357,C035,one-off,2026-11-03,2026-11-04,12:00,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00413,C043,one-off,2026-11-02,2026-11-04,12:00,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00462,C048,one-off,2026-11-01,2026-11-04,13:00,pickup,1 x Veg hakka noodles (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00490,C056,one-off,2026-11-03,2026-11-04,14:00,pickup,1 x Tomato basil pasta kit (Serves 1),,4.20,0.00,0.00,4.20,confirmed
+LM-D00521,C063,one-off,2026-11-01,2026-11-04,12:30,pickup,1 x Thai green curry & rice (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00530,C065,one-off,2026-11-03,2026-11-04,12:00,pickup,1 x Bean burrito bowl (Serves 2-3),,12.98,0.00,0.00,12.98,confirmed
+LM-D00544,C068,one-off,2026-11-03,2026-11-04,12:00,delivery,1 x Bean taco kit (Serves 1-2),,7.20,0.00,1.50,8.70,confirmed
+LM-D00585,C074,one-off,2026-11-01,2026-11-04,12:30,pickup,1 x Vegetable khichdi kit (Serves 1-2); 1 x Bean taco kit (Serves 1-2),,13.20,0.00,0.00,13.20,confirmed
+LM-D00622,C079,one-off,2026-11-01,2026-11-04,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00715,C088,one-off,2026-10-31,2026-11-04,13:00,pickup,1 x Veg hakka noodles (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00785,C099,one-off,2026-11-01,2026-11-04,13:00,pickup,1 x Falafel & hummus bowl (Serves 1-2),,9.00,0.00,0.00,9.00,confirmed
+LM-D00822,C086,one-off,2026-11-02,2026-11-04,14:00,pickup,1 x Rajma chawal (Serves 1),DEMO0007,5.20,0.26,0.00,4.94,confirmed
+LM-D00823,C049,one-off,2026-11-01,2026-11-04,14:00,pickup,1 x Veg hakka noodles (Serves 1),DEMO0007,5.50,0.28,0.00,5.22,confirmed
+LM-D00824,C015,one-off,2026-11-02,2026-11-04,14:00,pickup,1 x Tofu fried rice (Serves 1),DEMO0007,5.60,0.28,0.00,5.32,confirmed
+LM-D00825,C034,one-off,2026-10-31,2026-11-04,14:00,pickup,1 x Moong dal khichdi with ghee (Serves 1),DEMO0007,4.80,0.24,0.00,4.56,confirmed
+LM-D00192,C012,one-off,2026-11-04,2026-11-05,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00203,C014,one-off,2026-11-02,2026-11-05,13:00,pickup,1 x Home-style dal & rice kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00219,C016,one-off,2026-11-01,2026-11-05,12:00,pickup,1 x Moong dal khichdi with ghee (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00244,C018,one-off,2026-11-03,2026-11-05,13:00,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00251,C020,one-off,2026-11-03,2026-11-05,13:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00325,C031,one-off,2026-11-04,2026-11-05,13:00,pickup,1 x Home-style dal & rice kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00337,C032,one-off,2026-11-02,2026-11-05,13:00,pickup,1 x Moong dal khichdi with ghee (Serves 1-2),,7.20,0.00,0.00,7.20,confirmed
+LM-D00360,C035,one-off,2026-11-03,2026-11-05,12:00,pickup,1 x Pesto pasta & roast veg (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00449,C047,one-off,2026-11-03,2026-11-05,12:30,pickup,1 x Sambar rice & beans poriyal (Serves 1-2); 1 x Moong dal khichdi with ghee (Serves 1-2),,15.00,0.00,0.00,15.00,confirmed
+LM-D00464,C048,one-off,2026-11-04,2026-11-05,13:00,pickup,1 x Dal tadka & jeera rice (Serves 1); 1 x Pesto pasta & roast veg (Serves 1),,10.90,0.00,0.00,10.90,confirmed
+LM-D00503,C059,one-off,2026-11-04,2026-11-05,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00556,C068,one-off,2026-11-04,2026-11-05,12:00,delivery,1 x Halloumi couscous salad (Serves 1-2),,9.45,0.00,1.50,10.95,confirmed
+LM-D00567,C071,one-off,2026-11-01,2026-11-05,12:00,pickup,1 x Halloumi couscous salad (Serves 1),,6.30,0.00,0.00,6.30,confirmed
+LM-D00573,C073,one-off,2026-11-04,2026-11-05,13:00,delivery,1 x Penne arrabbiata (Serves 1),,5.40,0.00,1.50,6.90,confirmed
+LM-D00628,C080,one-off,2026-11-02,2026-11-05,12:00,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00643,C081,one-off,2026-11-03,2026-11-05,12:00,pickup,1 x Penne arrabbiata (Serves 1-2),,8.10,0.00,0.00,8.10,cancelled
+LM-D00698,C087,one-off,2026-11-03,2026-11-05,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00712,C088,one-off,2026-11-01,2026-11-05,13:00,pickup,1 x Paneer butter masala kit (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00763,C097,one-off,2026-11-03,2026-11-05,13:00,pickup,1 x Moong dal khichdi with ghee (Serves 2-3); 1 x Kadhi chawal (Serves 2-3),,21.56,0.00,0.00,21.56,confirmed
+LM-D00801,C100,one-off,2026-11-02,2026-11-05,12:00,pickup,"1 x Chana masala & roti (Serves 1); 1 x Aloo gobi, dal & roti (Serves 1)",,11.20,0.00,0.00,11.20,confirmed
+LM-D00818,C069,one-off,2026-11-01,2026-11-05,13:30,pickup,1 x Thai green curry & rice (Serves 1),DEMO0006,6.20,0.31,0.00,5.89,confirmed
+LM-D00819,C083,one-off,2026-11-04,2026-11-05,13:30,pickup,1 x Sambar rice & beans poriyal (Serves 1-2); 1 x Thai green curry & rice (Serves 1-2),DEMO0006,17.10,0.86,0.00,16.24,confirmed
+LM-D00820,C065,one-off,2026-11-03,2026-11-05,13:30,pickup,1 x Palak paneer & roti (Serves 2-3),DEMO0006,13.64,0.68,0.00,12.96,confirmed
+LM-D00821,C073,one-off,2026-11-01,2026-11-05,13:30,pickup,1 x Rajma chawal (Serves 1),DEMO0006,5.20,0.26,0.00,4.94,confirmed
+LM-D00171,C008,one-off,2026-11-05,2026-11-06,13:00,pickup,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00215,C016,one-off,2026-11-02,2026-11-06,12:00,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00286,C028,one-off,2026-11-03,2026-11-06,12:00,pickup,1 x Paneer butter masala kit (Serves 1-2),,8.25,0.00,0.00,8.25,confirmed
+LM-D00315,C030,one-off,2026-11-03,2026-11-06,13:00,pickup,1 x Tomato basil pasta kit (Serves 1),,4.20,0.00,0.00,4.20,confirmed
+LM-D00392,C040,one-off,2026-11-04,2026-11-06,12:30,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00427,C044,one-off,2026-11-04,2026-11-06,13:00,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00433,C045,one-off,2026-11-02,2026-11-06,12:00,pickup,1 x Vegetable khichdi kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00453,C047,one-off,2026-11-02,2026-11-06,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00487,C056,one-off,2026-11-04,2026-11-06,14:00,pickup,1 x Halloumi couscous salad (Serves 1); 1 x Bean burrito bowl (Serves 1),,12.20,0.00,0.00,12.20,confirmed
+LM-D00554,C068,one-off,2026-11-02,2026-11-06,12:00,delivery,1 x Paneer butter masala kit (Serves 1-2),,8.25,0.00,1.50,9.75,confirmed
+LM-D00619,C079,one-off,2026-11-02,2026-11-06,12:30,pickup,1 x Pesto pasta & roast veg (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00637,C081,one-off,2026-11-04,2026-11-06,12:00,pickup,1 x Pesto pasta & roast veg (Serves 1-2),,8.85,0.00,0.00,8.85,confirmed
+LM-D00661,C084,one-off,2026-11-04,2026-11-06,13:30,pickup,1 x Veg hakka noodles (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00664,C085,one-off,2026-11-03,2026-11-06,12:00,pickup,1 x Tomato basil pasta kit (Serves 1),,4.20,0.00,0.00,4.20,confirmed
+LM-D00676,C086,one-off,2026-11-04,2026-11-06,14:00,pickup,1 x Vegetable khichdi kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00776,C098,one-off,2026-11-05,2026-11-06,12:30,delivery,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,1.50,7.30,confirmed
+LM-D00003,C001,weekly,2026-11-01,2026-11-09,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00013,C004,weekly,2026-11-01,2026-11-09,13:30,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00025,C010,weekly,2026-11-03,2026-11-09,13:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00038,C017,weekly,2026-11-03,2026-11-09,14:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00043,C019,weekly,2026-11-06,2026-11-09,13:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00051,C022,weekly,2026-11-03,2026-11-09,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00058,C025,weekly,2026-11-05,2026-11-09,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00069,C036,weekly,2026-11-05,2026-11-09,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00076,C039,weekly,2026-11-06,2026-11-09,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00083,C041,weekly,2026-11-03,2026-11-09,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00088,C042,weekly,2026-11-05,2026-11-09,13:30,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00094,C050,weekly,2026-11-06,2026-11-09,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00103,C051,weekly,2026-11-03,2026-11-09,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00111,C052,weekly,2026-11-04,2026-11-09,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00118,C053,weekly,2026-11-05,2026-11-09,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00124,C054,weekly,2026-11-04,2026-11-09,14:00,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00127,C058,weekly,2026-11-05,2026-11-09,13:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00133,C062,weekly,2026-11-02,2026-11-09,13:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00136,C064,weekly,2026-11-01,2026-11-09,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00139,C067,weekly,2026-11-05,2026-11-09,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00141,C072,weekly,2026-11-01,2026-11-09,12:00,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00169,C008,one-off,2026-11-06,2026-11-09,13:00,pickup,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00236,C018,one-off,2026-11-08,2026-11-09,13:00,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00330,C031,one-off,2026-11-08,2026-11-09,13:00,pickup,1 x Veg hakka noodles (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00336,C032,one-off,2026-11-08,2026-11-09,13:00,pickup,1 x Palak paneer & roti (Serves 1-2),,9.30,0.00,0.00,9.30,confirmed
+LM-D00370,C037,one-off,2026-11-06,2026-11-09,13:00,pickup,1 x Bean taco kit (Serves 1); 1 x Tofu stir-fry noodle kit (Serves 1),,9.80,0.00,0.00,9.80,confirmed
+LM-D00389,C038,one-off,2026-11-06,2026-11-09,13:00,pickup,1 x Tomato basil pasta kit (Serves 1-2),,6.30,0.00,0.00,6.30,confirmed
+LM-D00394,C040,one-off,2026-11-07,2026-11-09,12:30,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00410,C043,one-off,2026-11-05,2026-11-09,12:00,pickup,1 x Thai green curry & rice (Serves 1-2),,9.30,0.00,0.00,9.30,confirmed
+LM-D00456,C047,one-off,2026-11-05,2026-11-09,12:30,pickup,1 x Vegetable khichdi kit (Serves 1-2),,6.00,0.00,0.00,6.00,cancelled
+LM-D00494,C056,one-off,2026-11-08,2026-11-09,14:00,pickup,1 x Tofu stir-fry noodle kit (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00638,C081,one-off,2026-11-05,2026-11-09,12:00,pickup,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00663,C084,one-off,2026-11-08,2026-11-09,13:30,pickup,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,0.00,5.20,cancelled
+LM-D00687,C086,one-off,2026-11-08,2026-11-09,14:00,pickup,1 x Tomato basil pasta kit (Serves 1),,4.20,0.00,0.00,4.20,confirmed
+LM-D00725,C088,one-off,2026-11-05,2026-11-09,13:00,pickup,1 x Kadhi chawal (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00788,C099,one-off,2026-11-05,2026-11-09,13:00,pickup,1 x Vegetable khichdi kit (Serves 1-2); 1 x Tomato basil pasta kit (Serves 1-2),,12.30,0.00,0.00,12.30,confirmed
+LM-D00829,C040,one-off,2026-11-06,2026-11-09,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1),DEMO0009,5.00,0.50,0.00,4.50,confirmed
+LM-D00830,C079,one-off,2026-11-06,2026-11-09,12:30,pickup,1 x Curd rice with pickle (Serves 1),DEMO0009,4.50,0.45,0.00,4.05,confirmed
+LM-D00831,C006,one-off,2026-11-08,2026-11-09,12:30,pickup,1 x Penne arrabbiata (Serves 1-2),DEMO0009,8.10,0.81,0.00,7.29,confirmed
+LM-D00832,C028,one-off,2026-11-06,2026-11-09,12:30,pickup,1 x Kadhi chawal (Serves 1-2),DEMO0009,7.50,0.75,0.00,6.75,confirmed
+LM-D00833,C027,one-off,2026-11-07,2026-11-09,12:30,pickup,1 x Kadhi chawal (Serves 2-3),DEMO0009,11.00,1.10,0.00,9.90,confirmed
+LM-D00326,C031,one-off,2026-11-07,2026-11-10,13:00,pickup,1 x Halloumi couscous salad (Serves 1),,6.30,0.00,0.00,6.30,confirmed
+LM-D00368,C037,one-off,2026-11-08,2026-11-10,13:00,pickup,1 x Bean taco kit (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00382,C038,one-off,2026-11-06,2026-11-10,13:00,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00396,C040,one-off,2026-11-09,2026-11-10,12:30,pickup,1 x Veg hakka noodles (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00506,C060,one-off,2026-11-06,2026-11-10,12:30,pickup,1 x Chana masala & roti (Serves 1-2),,8.10,0.00,0.00,8.10,confirmed
+LM-D00534,C066,one-off,2026-11-06,2026-11-10,13:30,pickup,1 x Tofu fried rice (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00548,C068,one-off,2026-11-07,2026-11-10,12:00,delivery,1 x Chana masala & roti (Serves 1-2),,8.10,0.00,1.50,9.60,confirmed
+LM-D00696,C087,one-off,2026-11-09,2026-11-10,12:30,pickup,1 x Sambar rice & beans poriyal (Serves 1-2); 1 x Moong dal khichdi with ghee (Serves 1-2),,15.00,0.00,0.00,15.00,confirmed
+LM-D00733,C094,one-off,2026-11-07,2026-11-10,13:30,delivery,1 x Curd rice with pickle (Serves 1),,4.50,0.00,1.50,6.00,confirmed
+LM-D00772,C098,one-off,2026-11-08,2026-11-10,12:30,delivery,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,1.50,6.50,confirmed
+LM-D00342,C034,one-off,2026-11-07,2026-11-11,12:30,pickup,1 x Moong dal khichdi with ghee (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00412,C043,one-off,2026-11-09,2026-11-11,12:00,pickup,1 x Home-style dal & rice kit (Serves 1-2),,6.00,0.00,0.00,6.00,confirmed
+LM-D00468,C049,one-off,2026-11-10,2026-11-11,12:30,pickup,1 x Vegetable khichdi kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00504,C060,one-off,2026-11-10,2026-11-11,12:30,pickup,1 x Chana masala & roti (Serves 1-2),,8.10,0.00,0.00,8.10,confirmed
+LM-D00515,C061,one-off,2026-11-09,2026-11-11,13:00,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00523,C063,one-off,2026-11-09,2026-11-11,12:30,pickup,1 x Curd rice with pickle (Serves 1); 1 x Chana masala & roti (Serves 1),,9.90,0.00,0.00,9.90,confirmed
+LM-D00587,C074,one-off,2026-11-10,2026-11-11,12:30,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00635,C081,one-off,2026-11-07,2026-11-11,12:00,pickup,1 x Veg hakka noodles (Serves 1-2),,8.25,0.00,0.00,8.25,confirmed
+LM-D00650,C082,one-off,2026-11-08,2026-11-11,12:30,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00656,C083,one-off,2026-11-10,2026-11-11,12:30,pickup,1 x Kadhi chawal (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00701,C087,one-off,2026-11-09,2026-11-11,12:30,pickup,1 x Curd rice with pickle (Serves 1-2),,6.75,0.00,0.00,6.75,confirmed
+LM-D00794,C099,one-off,2026-11-08,2026-11-11,13:00,pickup,1 x Veg hakka noodles (Serves 1-2),,8.25,0.00,0.00,8.25,confirmed
+LM-D00156,C007,one-off,2026-11-08,2026-11-12,12:00,pickup,1 x Veg hakka noodles (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00199,C012,one-off,2026-11-11,2026-11-12,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00295,C028,one-off,2026-11-10,2026-11-12,12:00,pickup,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,0.00,7.50,cancelled
+LM-D00323,C031,one-off,2026-11-09,2026-11-12,13:00,pickup,1 x Halloumi couscous salad (Serves 1),,6.30,0.00,0.00,6.30,confirmed
+LM-D00346,C034,one-off,2026-11-09,2026-11-12,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1); 1 x Falafel & hummus bowl (Serves 1),,11.00,0.00,0.00,11.00,confirmed
+LM-D00395,C040,one-off,2026-11-11,2026-11-12,12:30,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00436,C045,one-off,2026-11-10,2026-11-12,12:00,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00455,C047,one-off,2026-11-10,2026-11-12,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00473,C049,one-off,2026-11-11,2026-11-12,12:30,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00496,C056,one-off,2026-11-09,2026-11-12,14:00,pickup,1 x Bean burrito bowl (Serves 1),,5.90,0.00,0.00,5.90,cancelled
+LM-D00547,C068,one-off,2026-11-11,2026-11-12,12:00,delivery,1 x Halloumi couscous salad (Serves 1-2),,9.45,0.00,1.50,10.95,confirmed
+LM-D00678,C086,one-off,2026-11-10,2026-11-12,14:00,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00747,C095,one-off,2026-11-10,2026-11-12,13:30,pickup,1 x Dal tadka & jeera rice (Serves 1); 1 x Rajma chawal (Serves 1),,10.20,0.00,0.00,10.20,confirmed
+LM-D00148,C003,one-off,2026-11-09,2026-11-13,12:30,delivery,1 x Palak paneer & roti (Serves 1),,6.20,0.00,1.50,7.70,confirmed
+LM-D00150,C006,one-off,2026-11-10,2026-11-13,12:30,pickup,1 x Tomato basil pasta kit (Serves 1-2),,6.30,0.00,0.00,6.30,confirmed
+LM-D00189,C009,one-off,2026-11-09,2026-11-13,12:30,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00197,C012,one-off,2026-11-10,2026-11-13,12:30,pickup,1 x Kadhi chawal (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00242,C018,one-off,2026-11-12,2026-11-13,13:00,pickup,1 x Vegetable khichdi kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00260,C021,one-off,2026-11-12,2026-11-13,12:30,pickup,1 x Paneer butter masala kit (Serves 2-3),,12.10,0.00,0.00,12.10,confirmed
+LM-D00305,C030,one-off,2026-11-10,2026-11-13,13:00,pickup,1 x Tomato basil pasta kit (Serves 1); 1 x Tofu stir-fry noodle kit (Serves 1),,9.20,0.00,0.00,9.20,confirmed
+LM-D00358,C035,one-off,2026-11-10,2026-11-13,12:00,pickup,1 x Tofu fried rice (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00393,C040,one-off,2026-11-10,2026-11-13,12:30,pickup,1 x Paneer butter masala kit (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00450,C047,one-off,2026-11-12,2026-11-13,12:30,pickup,1 x Chana masala & roti (Serves 1-2),,8.10,0.00,0.00,8.10,confirmed
+LM-D00479,C055,one-off,2026-11-09,2026-11-13,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,0.00,7.50,cancelled
+LM-D00522,C063,one-off,2026-11-12,2026-11-13,12:30,pickup,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00578,C074,one-off,2026-11-12,2026-11-13,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00608,C077,one-off,2026-11-11,2026-11-13,12:00,delivery,1 x Pesto pasta & roast veg (Serves 1-2),,8.85,0.00,1.50,10.35,confirmed
+LM-D00649,C082,one-off,2026-11-09,2026-11-13,12:30,pickup,1 x Pesto pasta & roast veg (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00679,C086,one-off,2026-11-10,2026-11-13,14:00,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00723,C088,one-off,2026-11-09,2026-11-13,13:00,pickup,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00752,C095,one-off,2026-11-12,2026-11-13,13:30,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00761,C097,one-off,2026-11-09,2026-11-13,13:00,pickup,1 x Dal tadka & jeera rice (Serves 2-3),,11.00,0.00,0.00,11.00,confirmed
+LM-D00004,C001,weekly,2026-11-09,2026-11-16,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00008,C002,weekly,2026-11-09,2026-11-16,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00014,C004,weekly,2026-11-08,2026-11-16,13:30,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00026,C010,weekly,2026-11-08,2026-11-16,13:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00030,C011,weekly,2026-11-10,2026-11-16,13:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00039,C017,weekly,2026-11-08,2026-11-16,14:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00044,C019,weekly,2026-11-08,2026-11-16,13:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00052,C022,weekly,2026-11-12,2026-11-16,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00059,C025,weekly,2026-11-11,2026-11-16,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00070,C036,weekly,2026-11-08,2026-11-16,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00077,C039,weekly,2026-11-13,2026-11-16,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00084,C041,weekly,2026-11-11,2026-11-16,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00089,C042,weekly,2026-11-10,2026-11-16,13:30,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00095,C050,weekly,2026-11-13,2026-11-16,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00104,C051,weekly,2026-11-08,2026-11-16,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00112,C052,weekly,2026-11-11,2026-11-16,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00119,C053,weekly,2026-11-08,2026-11-16,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00125,C054,weekly,2026-11-12,2026-11-16,14:00,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00128,C058,weekly,2026-11-09,2026-11-16,13:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00137,C064,weekly,2026-11-11,2026-11-16,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00140,C067,weekly,2026-11-09,2026-11-16,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00142,C072,weekly,2026-11-09,2026-11-16,12:00,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00254,C020,one-off,2026-11-12,2026-11-16,13:30,pickup,1 x Thai green curry & rice (Serves 1-2),,9.30,0.00,0.00,9.30,confirmed
+LM-D00266,C023,one-off,2026-11-12,2026-11-16,13:00,delivery,1 x Curd rice with pickle (Serves 1-2),,6.75,0.00,1.50,8.25,confirmed
+LM-D00289,C028,one-off,2026-11-13,2026-11-16,12:00,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00343,C034,one-off,2026-11-14,2026-11-16,12:30,pickup,1 x Halloumi couscous salad (Serves 1),,6.30,0.00,0.00,6.30,confirmed
+LM-D00359,C035,one-off,2026-11-13,2026-11-16,12:00,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00377,C037,one-off,2026-11-13,2026-11-16,13:00,pickup,1 x Veggie quesadilla (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00529,C065,one-off,2026-11-15,2026-11-16,12:00,pickup,"1 x Aloo gobi, dal & roti (Serves 2-3); 1 x Rajma chawal (Serves 2-3)",,24.20,0.00,0.00,24.20,confirmed
+LM-D00559,C069,one-off,2026-11-13,2026-11-16,13:30,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,cancelled
+LM-D00582,C074,one-off,2026-11-13,2026-11-16,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00671,C085,one-off,2026-11-13,2026-11-16,12:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00748,C095,one-off,2026-11-12,2026-11-16,13:30,pickup,1 x Moong dal khichdi with ghee (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00766,C097,one-off,2026-11-13,2026-11-16,13:00,pickup,1 x Chana masala & roti (Serves 2-3),,11.88,0.00,0.00,11.88,cancelled
+LM-D00784,C099,one-off,2026-11-12,2026-11-16,13:00,pickup,1 x Home-style dal & rice kit (Serves 1-2),,6.00,0.00,0.00,6.00,confirmed
+LM-D00175,C008,one-off,2026-11-14,2026-11-17,13:00,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00183,C009,one-off,2026-11-16,2026-11-17,12:30,pickup,1 x Tofu stir-fry noodle kit (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00293,C028,one-off,2026-11-14,2026-11-17,12:00,pickup,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00408,C043,one-off,2026-11-13,2026-11-17,12:00,pickup,1 x Falafel & hummus bowl (Serves 1-2),,9.00,0.00,0.00,9.00,confirmed
+LM-D00524,C063,one-off,2026-11-15,2026-11-17,12:30,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00532,C066,one-off,2026-11-16,2026-11-17,13:30,pickup,1 x Tofu fried rice (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00606,C077,one-off,2026-11-15,2026-11-17,12:00,delivery,1 x Rajma chawal (Serves 1-2),,7.80,0.00,1.50,9.30,confirmed
+LM-D00632,C080,one-off,2026-11-16,2026-11-17,12:00,pickup,1 x Veg hakka noodles (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00699,C087,one-off,2026-11-15,2026-11-17,12:30,pickup,1 x Vegetable khichdi kit (Serves 1-2),,6.00,0.00,0.00,6.00,confirmed
+LM-D00746,C095,one-off,2026-11-13,2026-11-17,13:30,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00765,C097,one-off,2026-11-13,2026-11-17,13:00,pickup,1 x Sambar rice & beans poriyal (Serves 2-3),,11.44,0.00,0.00,11.44,confirmed
+LM-D00791,C099,one-off,2026-11-15,2026-11-17,13:00,pickup,1 x Veg hakka noodles (Serves 1-2),,8.25,0.00,0.00,8.25,confirmed
+LM-D00170,C008,one-off,2026-11-16,2026-11-18,13:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00204,C014,one-off,2026-11-14,2026-11-18,13:00,pickup,1 x Paneer butter masala kit (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00214,C015,one-off,2026-11-16,2026-11-18,12:30,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00218,C016,one-off,2026-11-16,2026-11-18,12:00,pickup,1 x Vegetable khichdi kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00311,C030,one-off,2026-11-17,2026-11-18,13:00,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00322,C031,one-off,2026-11-16,2026-11-18,13:00,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00363,C035,one-off,2026-11-15,2026-11-18,12:00,pickup,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00481,C055,one-off,2026-11-14,2026-11-18,12:30,pickup,1 x Rajma chawal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00612,C078,one-off,2026-11-14,2026-11-18,14:00,delivery,1 x Palak paneer & roti (Serves 1),,6.20,0.00,1.50,7.70,confirmed
+LM-D00642,C081,one-off,2026-11-16,2026-11-18,12:00,pickup,1 x Tofu stir-fry noodle kit (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00688,C086,one-off,2026-11-17,2026-11-18,14:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00704,C087,one-off,2026-11-16,2026-11-18,12:30,pickup,1 x Curd rice with pickle (Serves 1-2),,6.75,0.00,0.00,6.75,confirmed
+LM-D00727,C088,one-off,2026-11-15,2026-11-18,13:00,pickup,1 x Kadhi chawal (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00753,C095,one-off,2026-11-15,2026-11-18,13:30,pickup,1 x Paneer butter masala kit (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00781,C099,one-off,2026-11-16,2026-11-18,13:00,pickup,1 x Falafel & hummus bowl (Serves 1-2),,9.00,0.00,0.00,9.00,confirmed
+LM-D00799,C100,one-off,2026-11-14,2026-11-18,12:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00147,C003,one-off,2026-11-18,2026-11-19,12:30,delivery,1 x Palak paneer & roti (Serves 1),,6.20,0.00,1.50,7.70,confirmed
+LM-D00288,C028,one-off,2026-11-18,2026-11-19,12:00,pickup,1 x Moong dal khichdi with ghee (Serves 1-2),,7.20,0.00,0.00,7.20,confirmed
+LM-D00313,C030,one-off,2026-11-17,2026-11-19,13:00,pickup,1 x Tofu stir-fry noodle kit (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00352,C035,one-off,2026-11-17,2026-11-19,12:00,pickup,1 x Tofu stir-fry noodle kit (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00397,C040,one-off,2026-11-15,2026-11-19,12:30,pickup,"1 x Pesto pasta & roast veg (Serves 1); 1 x Aloo gobi, dal & roti (Serves 1)",,11.70,0.00,0.00,11.70,confirmed
+LM-D00424,C044,one-off,2026-11-15,2026-11-19,13:00,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00442,C046,one-off,2026-11-17,2026-11-19,13:30,pickup,1 x Sambar rice & beans poriyal (Serves 1); 1 x Kadhi chawal (Serves 1),,10.20,0.00,0.00,10.20,confirmed
+LM-D00474,C049,one-off,2026-11-16,2026-11-19,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00694,C087,one-off,2026-11-18,2026-11-19,12:30,pickup,1 x Vegetable khichdi kit (Serves 1-2); 1 x Paneer butter masala kit (Serves 1-2),,14.25,0.00,0.00,14.25,confirmed
+LM-D00740,C094,one-off,2026-11-15,2026-11-19,13:30,delivery,1 x Kadhi chawal (Serves 1),,5.00,0.00,1.50,6.50,confirmed
+LM-D00815,C049,one-off,2026-11-17,2026-11-19,12:30,pickup,1 x Sambar rice & beans poriyal (Serves 1); 1 x Dal tadka & jeera rice (Serves 1),DEMO0005,10.20,0.51,0.00,9.69,confirmed
+LM-D00816,C081,one-off,2026-11-17,2026-11-19,12:30,pickup,1 x Tofu fried rice (Serves 1-2); 1 x Dal tadka & jeera rice (Serves 1-2),DEMO0005,15.90,0.80,0.00,15.10,confirmed
+LM-D00817,C032,one-off,2026-11-17,2026-11-19,12:30,pickup,1 x Moong dal khichdi with ghee (Serves 1-2),DEMO0005,7.20,0.36,0.00,6.84,confirmed
+LM-D00196,C012,one-off,2026-11-19,2026-11-20,12:30,pickup,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00226,C016,one-off,2026-11-18,2026-11-20,12:00,pickup,1 x Kadhi chawal (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00265,C023,one-off,2026-11-18,2026-11-20,13:00,delivery,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,1.50,9.00,confirmed
+LM-D00294,C028,one-off,2026-11-19,2026-11-20,12:00,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00367,C037,one-off,2026-11-19,2026-11-20,13:00,pickup,1 x Bean burrito bowl (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00405,C043,one-off,2026-11-18,2026-11-20,12:00,pickup,1 x Tomato basil pasta kit (Serves 1-2),,6.30,0.00,0.00,6.30,confirmed
+LM-D00444,C046,one-off,2026-11-19,2026-11-20,13:30,pickup,1 x Thai green curry & rice (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00448,C047,one-off,2026-11-18,2026-11-20,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00472,C049,one-off,2026-11-17,2026-11-20,12:30,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00535,C066,one-off,2026-11-16,2026-11-20,13:30,pickup,1 x Vegetable khichdi kit (Serves 1),,4.00,0.00,0.00,4.00,cancelled
+LM-D00552,C068,one-off,2026-11-16,2026-11-20,12:00,delivery,1 x Falafel & hummus bowl (Serves 1-2),,9.00,0.00,1.50,10.50,confirmed
+LM-D00561,C069,one-off,2026-11-19,2026-11-20,13:30,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00589,C074,one-off,2026-11-16,2026-11-20,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00726,C088,one-off,2026-11-19,2026-11-20,13:00,pickup,1 x Kadhi chawal (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00755,C095,one-off,2026-11-16,2026-11-20,13:30,pickup,1 x Kadhi chawal (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00767,C097,one-off,2026-11-16,2026-11-20,13:00,pickup,1 x Rajma chawal (Serves 2-3),,11.44,0.00,0.00,11.44,confirmed
+LM-D00798,C100,one-off,2026-11-16,2026-11-20,12:00,pickup,1 x Tomato basil pasta kit (Serves 1); 1 x Vegetable khichdi kit (Serves 1),,8.20,0.00,0.00,8.20,confirmed
+LM-D00005,C001,weekly,2026-11-19,2026-11-23,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00009,C002,weekly,2026-11-19,2026-11-23,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00015,C004,weekly,2026-11-19,2026-11-23,13:30,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00018,C005,weekly,2026-11-18,2026-11-23,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00027,C010,weekly,2026-11-19,2026-11-23,13:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00031,C011,weekly,2026-11-16,2026-11-23,13:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00034,C013,weekly,2026-11-17,2026-11-23,14:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00040,C017,weekly,2026-11-16,2026-11-23,14:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00045,C019,weekly,2026-11-15,2026-11-23,13:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00053,C022,weekly,2026-11-18,2026-11-23,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00060,C025,weekly,2026-11-15,2026-11-23,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00063,C033,weekly,2026-11-18,2026-11-23,13:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00071,C036,weekly,2026-11-17,2026-11-23,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00078,C039,weekly,2026-11-19,2026-11-23,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00085,C041,weekly,2026-11-20,2026-11-23,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00090,C042,weekly,2026-11-15,2026-11-23,13:30,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00096,C050,weekly,2026-11-19,2026-11-23,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00105,C051,weekly,2026-11-18,2026-11-23,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00113,C052,weekly,2026-11-19,2026-11-23,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00120,C053,weekly,2026-11-18,2026-11-23,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00126,C054,weekly,2026-11-20,2026-11-23,14:00,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00129,C058,weekly,2026-11-18,2026-11-23,13:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00180,C008,one-off,2026-11-21,2026-11-23,13:00,pickup,1 x Home-style dal & rice kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00255,C020,one-off,2026-11-22,2026-11-23,13:30,pickup,1 x Bean burrito bowl (Serves 1-2),,8.85,0.00,0.00,8.85,confirmed
+LM-D00271,C026,one-off,2026-11-19,2026-11-23,12:30,delivery,1 x Vegetable khichdi kit (Serves 1),,4.00,0.00,1.50,5.50,confirmed
+LM-D00312,C030,one-off,2026-11-19,2026-11-23,13:00,pickup,1 x Veg hakka noodles (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00373,C037,one-off,2026-11-20,2026-11-23,13:00,pickup,1 x Veggie quesadilla (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00425,C044,one-off,2026-11-19,2026-11-23,13:00,pickup,1 x Tomato basil pasta kit (Serves 1),,4.20,0.00,0.00,4.20,confirmed
+LM-D00446,C047,one-off,2026-11-20,2026-11-23,12:30,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,cancelled
+LM-D00495,C056,one-off,2026-11-22,2026-11-23,14:00,pickup,1 x Halloumi couscous salad (Serves 1),,6.30,0.00,0.00,6.30,confirmed
+LM-D00583,C074,one-off,2026-11-21,2026-11-23,12:30,pickup,1 x Rajma chawal (Serves 1-2); 1 x Chana masala & roti (Serves 1-2),,15.90,0.00,0.00,15.90,confirmed
+LM-D00665,C085,one-off,2026-11-20,2026-11-23,12:00,pickup,1 x Thai green curry & rice (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00686,C086,one-off,2026-11-21,2026-11-23,14:00,pickup,1 x Veg hakka noodles (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00708,C087,one-off,2026-11-19,2026-11-23,12:30,pickup,1 x Veggie quesadilla (Serves 1-2),,8.40,0.00,0.00,8.40,confirmed
+LM-D00790,C099,one-off,2026-11-22,2026-11-23,13:00,pickup,1 x Rajma chawal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00225,C016,one-off,2026-11-21,2026-11-24,12:00,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00241,C018,one-off,2026-11-23,2026-11-24,13:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,cancelled
+LM-D00252,C020,one-off,2026-11-23,2026-11-24,13:30,pickup,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00285,C028,one-off,2026-11-20,2026-11-24,12:00,pickup,1 x Paneer butter masala kit (Serves 1-2),,8.25,0.00,0.00,8.25,confirmed
+LM-D00347,C034,one-off,2026-11-22,2026-11-24,12:30,pickup,1 x Home-style dal & rice kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00355,C035,one-off,2026-11-23,2026-11-24,12:00,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00374,C037,one-off,2026-11-22,2026-11-24,13:00,pickup,1 x Bean burrito bowl (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00430,C044,one-off,2026-11-20,2026-11-24,13:00,pickup,1 x Vegetable khichdi kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00457,C047,one-off,2026-11-21,2026-11-24,12:30,pickup,1 x Moong dal khichdi with ghee (Serves 1-2),,7.20,0.00,0.00,7.20,confirmed
+LM-D00471,C049,one-off,2026-11-20,2026-11-24,12:30,pickup,1 x Veg hakka noodles (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00511,C061,one-off,2026-11-23,2026-11-24,13:00,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00525,C063,one-off,2026-11-23,2026-11-24,12:30,pickup,1 x Thai green curry & rice (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00545,C068,one-off,2026-11-20,2026-11-24,12:00,delivery,1 x Tomato basil pasta kit (Serves 1-2),,6.30,0.00,1.50,7.80,confirmed
+LM-D00639,C081,one-off,2026-11-22,2026-11-24,12:00,pickup,1 x Thai green curry & rice (Serves 1-2),,9.30,0.00,0.00,9.30,confirmed
+LM-D00669,C085,one-off,2026-11-21,2026-11-24,12:00,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00714,C088,one-off,2026-11-22,2026-11-24,13:00,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00738,C094,one-off,2026-11-22,2026-11-24,13:30,delivery,1 x Penne arrabbiata (Serves 1),,5.40,0.00,1.50,6.90,confirmed
+LM-D00774,C098,one-off,2026-11-20,2026-11-24,12:30,delivery,1 x Home-style dal & rice kit (Serves 1),,4.00,0.00,1.50,5.50,confirmed
+LM-D00783,C099,one-off,2026-11-21,2026-11-24,13:00,pickup,1 x Thai green curry & rice (Serves 1-2),,9.30,0.00,0.00,9.30,confirmed
+LM-D00154,C007,one-off,2026-11-24,2026-11-25,12:00,pickup,1 x Thai green curry & rice (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00227,C016,one-off,2026-11-21,2026-11-25,12:00,pickup,1 x Moong dal khichdi with ghee (Serves 1),,4.80,0.00,0.00,4.80,cancelled
+LM-D00239,C018,one-off,2026-11-21,2026-11-25,13:00,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00281,C027,one-off,2026-11-23,2026-11-25,13:00,pickup,1 x Veggie quesadilla (Serves 2-3); 1 x Curd rice with pickle (Serves 2-3),,22.22,0.00,0.00,22.22,confirmed
+LM-D00297,C028,one-off,2026-11-21,2026-11-25,12:00,pickup,1 x Palak paneer & roti (Serves 1-2),,9.30,0.00,0.00,9.30,confirmed
+LM-D00385,C038,one-off,2026-11-21,2026-11-25,13:00,pickup,1 x Rajma chawal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00533,C066,one-off,2026-11-22,2026-11-25,13:30,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00543,C068,one-off,2026-11-23,2026-11-25,12:00,delivery,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,1.50,9.30,confirmed
+LM-D00577,C074,one-off,2026-11-24,2026-11-25,12:30,pickup,1 x Vegetable khichdi kit (Serves 1-2),,6.00,0.00,0.00,6.00,confirmed
+LM-D00611,C078,one-off,2026-11-23,2026-11-25,14:00,delivery,1 x Veggie quesadilla (Serves 1),,5.60,0.00,1.50,7.10,confirmed
+LM-D00732,C090,one-off,2026-11-23,2026-11-25,13:00,pickup,1 x Rajma chawal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00741,C094,one-off,2026-11-24,2026-11-25,13:30,delivery,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,1.50,6.50,confirmed
+LM-D00151,C006,one-off,2026-11-22,2026-11-26,12:30,pickup,1 x Penne arrabbiata (Serves 1-2),,8.10,0.00,0.00,8.10,confirmed
+LM-D00173,C008,one-off,2026-11-22,2026-11-26,13:00,pickup,1 x Thai green curry & rice (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00222,C016,one-off,2026-11-22,2026-11-26,12:00,pickup,1 x Curd rice with pickle (Serves 1),,4.50,0.00,0.00,4.50,confirmed
+LM-D00263,C023,one-off,2026-11-22,2026-11-26,13:00,delivery,1 x Rajma chawal (Serves 1-2),,7.80,0.00,1.50,9.30,confirmed
+LM-D00303,C029,one-off,2026-11-24,2026-11-26,13:00,delivery,1 x Tofu stir-fry noodle kit (Serves 1),,5.00,0.00,1.50,6.50,confirmed
+LM-D00335,C032,one-off,2026-11-25,2026-11-26,13:00,pickup,1 x Veg hakka noodles (Serves 1-2),,8.25,0.00,0.00,8.25,confirmed
+LM-D00348,C034,one-off,2026-11-22,2026-11-26,12:30,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00371,C037,one-off,2026-11-23,2026-11-26,13:00,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00420,C044,one-off,2026-11-22,2026-11-26,13:00,pickup,1 x Bean burrito bowl (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00546,C068,one-off,2026-11-22,2026-11-26,12:00,delivery,1 x Falafel & hummus bowl (Serves 1-2),,9.00,0.00,1.50,10.50,confirmed
+LM-D00623,C079,one-off,2026-11-23,2026-11-26,12:30,pickup,1 x Pesto pasta & roast veg (Serves 1),,5.90,0.00,0.00,5.90,cancelled
+LM-D00629,C080,one-off,2026-11-25,2026-11-26,12:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00158,C007,one-off,2026-11-25,2026-11-27,12:00,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00208,C014,one-off,2026-11-24,2026-11-27,13:00,pickup,1 x Kadhi chawal (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00221,C016,one-off,2026-11-23,2026-11-27,12:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00277,C027,one-off,2026-11-26,2026-11-27,13:00,pickup,"1 x Aloo gobi, dal & roti (Serves 2-3)",,12.76,0.00,0.00,12.76,confirmed
+LM-D00290,C028,one-off,2026-11-26,2026-11-27,12:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00324,C031,one-off,2026-11-23,2026-11-27,13:00,pickup,1 x Halloumi couscous salad (Serves 1),,6.30,0.00,0.00,6.30,confirmed
+LM-D00353,C035,one-off,2026-11-24,2026-11-27,12:00,pickup,1 x Curd rice with pickle (Serves 1),,4.50,0.00,0.00,4.50,confirmed
+LM-D00387,C038,one-off,2026-11-26,2026-11-27,13:00,pickup,1 x Halloumi couscous salad (Serves 1-2),,9.45,0.00,0.00,9.45,confirmed
+LM-D00403,C043,one-off,2026-11-25,2026-11-27,12:00,pickup,1 x Home-style dal & rice kit (Serves 1-2),,6.00,0.00,0.00,6.00,confirmed
+LM-D00501,C057,one-off,2026-11-23,2026-11-27,13:00,delivery,1 x Palak paneer & roti (Serves 1),,6.20,0.00,1.50,7.70,confirmed
+LM-D00551,C068,one-off,2026-11-24,2026-11-27,12:00,delivery,1 x Curd rice with pickle (Serves 1-2),,6.75,0.00,1.50,8.25,confirmed
+LM-D00558,C069,one-off,2026-11-23,2026-11-27,13:30,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00584,C074,one-off,2026-11-23,2026-11-27,12:30,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,cancelled
+LM-D00595,C076,one-off,2026-11-24,2026-11-27,13:00,pickup,1 x Bean taco kit (Serves 2-3),,10.56,0.00,0.00,10.56,confirmed
+LM-D00602,C077,one-off,2026-11-26,2026-11-27,12:00,delivery,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,1.50,9.30,confirmed
+LM-D00697,C087,one-off,2026-11-25,2026-11-27,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1-2); 1 x Veggie quesadilla (Serves 1-2),,15.90,0.00,0.00,15.90,cancelled
+LM-D00730,C089,one-off,2026-11-23,2026-11-27,12:00,delivery,1 x Penne arrabbiata (Serves 1),,5.40,0.00,1.50,6.90,confirmed
+LM-D00739,C094,one-off,2026-11-23,2026-11-27,13:30,delivery,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,1.50,6.70,confirmed
+LM-D00006,C001,weekly,2026-11-26,2026-11-30,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00010,C002,weekly,2026-11-23,2026-11-30,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00016,C004,weekly,2026-11-24,2026-11-30,13:30,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00019,C005,weekly,2026-11-27,2026-11-30,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00028,C010,weekly,2026-11-22,2026-11-30,13:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00032,C011,weekly,2026-11-27,2026-11-30,13:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00035,C013,weekly,2026-11-27,2026-11-30,14:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00041,C017,weekly,2026-11-25,2026-11-30,14:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00046,C019,weekly,2026-11-23,2026-11-30,13:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00054,C022,weekly,2026-11-23,2026-11-30,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00061,C025,weekly,2026-11-23,2026-11-30,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00064,C033,weekly,2026-11-22,2026-11-30,13:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00072,C036,weekly,2026-11-26,2026-11-30,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00079,C039,weekly,2026-11-27,2026-11-30,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00086,C041,weekly,2026-11-24,2026-11-30,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00091,C042,weekly,2026-11-22,2026-11-30,13:30,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00097,C050,weekly,2026-11-25,2026-11-30,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00106,C051,weekly,2026-11-25,2026-11-30,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00114,C052,weekly,2026-11-27,2026-11-30,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00121,C053,weekly,2026-11-22,2026-11-30,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00179,C008,one-off,2026-11-27,2026-11-30,13:00,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00200,C012,one-off,2026-11-29,2026-11-30,12:30,pickup,1 x Moong dal khichdi with ghee (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00415,C043,one-off,2026-11-26,2026-11-30,12:00,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00570,C071,one-off,2026-11-27,2026-11-30,12:00,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00684,C086,one-off,2026-11-26,2026-11-30,14:00,pickup,1 x Tofu fried rice (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00751,C095,one-off,2026-11-28,2026-11-30,13:30,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00809,C027,one-off,2026-11-28,2026-11-30,13:00,pickup,1 x Penne arrabbiata (Serves 2-3),DEMO0003,11.88,0.59,0.00,11.29,confirmed
+LM-D00810,C034,one-off,2026-11-29,2026-11-30,13:00,pickup,1 x Falafel & hummus bowl (Serves 1),DEMO0003,6.00,0.30,0.00,5.70,confirmed
+LM-D00811,C079,one-off,2026-11-28,2026-11-30,13:00,pickup,1 x Tomato basil pasta kit (Serves 1),DEMO0003,4.20,0.21,0.00,3.99,confirmed
+LM-D00188,C009,one-off,2026-11-30,2026-12-01,12:30,pickup,1 x Tofu fried rice (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00207,C014,one-off,2026-11-29,2026-12-01,13:00,pickup,1 x Kadhi chawal (Serves 1); 1 x Veggie quesadilla (Serves 1),,10.60,0.00,0.00,10.60,confirmed
+LM-D00220,C016,one-off,2026-11-28,2026-12-01,12:00,pickup,1 x Tofu stir-fry noodle kit (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00238,C018,one-off,2026-11-30,2026-12-01,13:00,pickup,1 x Vegetable khichdi kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00321,C031,one-off,2026-11-28,2026-12-01,13:00,pickup,1 x Halloumi couscous salad (Serves 1); 1 x Rajma chawal (Serves 1),,11.50,0.00,0.00,11.50,confirmed
+LM-D00383,C038,one-off,2026-11-29,2026-12-01,13:00,pickup,1 x Tofu stir-fry noodle kit (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00409,C043,one-off,2026-11-28,2026-12-01,12:00,pickup,1 x Rajma chawal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00418,C044,one-off,2026-11-30,2026-12-01,13:00,pickup,1 x Thai green curry & rice (Serves 1); 1 x Penne arrabbiata (Serves 1),,11.60,0.00,0.00,11.60,confirmed
+LM-D00434,C045,one-off,2026-11-29,2026-12-01,12:00,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00447,C047,one-off,2026-11-27,2026-12-01,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00480,C055,one-off,2026-11-29,2026-12-01,12:30,pickup,1 x Palak paneer & roti (Serves 1-2),,9.30,0.00,0.00,9.30,confirmed
+LM-D00528,C065,one-off,2026-11-28,2026-12-01,12:00,pickup,1 x Dal tadka & jeera rice (Serves 2-3),,11.00,0.00,0.00,11.00,confirmed
+LM-D00555,C068,one-off,2026-11-28,2026-12-01,12:00,delivery,1 x Falafel & hummus bowl (Serves 1-2),,9.00,0.00,1.50,10.50,confirmed
+LM-D00565,C071,one-off,2026-11-28,2026-12-01,12:00,pickup,1 x Curd rice with pickle (Serves 1),,4.50,0.00,0.00,4.50,confirmed
+LM-D00575,C074,one-off,2026-11-28,2026-12-01,12:30,pickup,1 x Veg hakka noodles (Serves 1-2),,8.25,0.00,0.00,8.25,confirmed
+LM-D00598,C077,one-off,2026-11-28,2026-12-01,12:00,delivery,1 x Rajma chawal (Serves 1-2),,7.80,0.00,1.50,9.30,confirmed
+LM-D00631,C080,one-off,2026-11-27,2026-12-01,12:00,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00654,C083,one-off,2026-11-28,2026-12-01,12:30,pickup,1 x Chana masala & roti (Serves 1-2),,8.10,0.00,0.00,8.10,confirmed
+LM-D00702,C087,one-off,2026-11-27,2026-12-01,12:30,pickup,1 x Thai green curry & rice (Serves 1-2),,9.30,0.00,0.00,9.30,confirmed
+LM-D00737,C094,one-off,2026-11-29,2026-12-01,13:30,delivery,1 x Curd rice with pickle (Serves 1),,4.50,0.00,1.50,6.00,confirmed
+LM-D00758,C095,one-off,2026-11-28,2026-12-01,13:30,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00834,C021,one-off,2026-11-30,2026-12-01,12:30,pickup,1 x Curd rice with pickle (Serves 2-3),DEMO0010,9.90,0.00,0.00,9.90,confirmed
+LM-D00835,C015,one-off,2026-11-29,2026-12-01,12:30,pickup,1 x Rajma chawal (Serves 1),DEMO0010,5.20,0.00,0.00,5.20,confirmed
+LM-D00248,C020,one-off,2026-11-29,2026-12-02,13:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00299,C028,one-off,2026-11-28,2026-12-02,12:00,pickup,1 x Vegetable khichdi kit (Serves 1-2); 1 x Paneer butter masala kit (Serves 1-2),,14.25,0.00,0.00,14.25,confirmed
+LM-D00309,C030,one-off,2026-11-28,2026-12-02,13:00,pickup,1 x Veg hakka noodles (Serves 1); 1 x Bean burrito bowl (Serves 1),,11.40,0.00,0.00,11.40,confirmed
+LM-D00372,C037,one-off,2026-11-28,2026-12-02,13:00,pickup,1 x Bean burrito bowl (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00492,C056,one-off,2026-12-01,2026-12-02,14:00,pickup,1 x Kadhi chawal (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00683,C086,one-off,2026-11-30,2026-12-02,14:00,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00719,C088,one-off,2026-11-28,2026-12-02,13:00,pickup,1 x Tofu fried rice (Serves 1),,5.60,0.00,0.00,5.60,cancelled
+LM-D00777,C098,one-off,2026-12-01,2026-12-02,12:30,delivery,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,1.50,7.30,confirmed
+LM-D00163,C007,one-off,2026-12-01,2026-12-03,12:00,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00181,C008,one-off,2026-11-29,2026-12-03,13:00,pickup,1 x Bean taco kit (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00228,C016,one-off,2026-12-02,2026-12-03,12:00,pickup,1 x Thai green curry & rice (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00249,C020,one-off,2026-11-30,2026-12-03,13:30,pickup,1 x Tofu stir-fry noodle kit (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00402,C043,one-off,2026-11-29,2026-12-03,12:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00443,C046,one-off,2026-12-02,2026-12-03,13:30,pickup,1 x Vegetable khichdi kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00469,C049,one-off,2026-11-29,2026-12-03,12:30,pickup,1 x Thai green curry & rice (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00513,C061,one-off,2026-11-30,2026-12-03,13:00,pickup,1 x Kadhi chawal (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00579,C074,one-off,2026-11-29,2026-12-03,12:30,pickup,1 x Chana masala & roti (Serves 1-2),,8.10,0.00,0.00,8.10,confirmed
+LM-D00620,C079,one-off,2026-11-29,2026-12-03,12:30,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00630,C080,one-off,2026-12-02,2026-12-03,12:00,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,cancelled
+LM-D00660,C084,one-off,2026-12-01,2026-12-03,13:30,pickup,1 x Tofu fried rice (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00666,C085,one-off,2026-12-01,2026-12-03,12:00,pickup,1 x Home-style dal & rice kit (Serves 1),,4.00,0.00,0.00,4.00,cancelled
+LM-D00703,C087,one-off,2026-11-30,2026-12-03,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00756,C095,one-off,2026-11-30,2026-12-03,13:30,pickup,1 x Moong dal khichdi with ghee (Serves 1); 1 x Curd rice with pickle (Serves 1),,9.30,0.00,0.00,9.30,cancelled
+LM-D00167,C008,one-off,2026-12-01,2026-12-04,13:00,pickup,1 x Tofu fried rice (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00217,C016,one-off,2026-12-02,2026-12-04,12:00,pickup,1 x Curd rice with pickle (Serves 1),,4.50,0.00,0.00,4.50,confirmed
+LM-D00243,C018,one-off,2026-11-30,2026-12-04,13:00,pickup,"1 x Dal tadka & jeera rice (Serves 1); 1 x Aloo gobi, dal & roti (Serves 1)",,10.80,0.00,0.00,10.80,confirmed
+LM-D00302,C029,one-off,2026-12-02,2026-12-04,13:00,delivery,1 x Bean burrito bowl (Serves 1),,5.90,0.00,1.50,7.40,confirmed
+LM-D00327,C031,one-off,2026-12-03,2026-12-04,13:00,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00375,C037,one-off,2026-12-01,2026-12-04,13:00,pickup,1 x Veggie quesadilla (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00386,C038,one-off,2026-12-01,2026-12-04,13:00,pickup,1 x Veg hakka noodles (Serves 1-2),,8.25,0.00,0.00,8.25,confirmed
+LM-D00431,C044,one-off,2026-12-02,2026-12-04,13:00,pickup,1 x Home-style dal & rice kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00467,C049,one-off,2026-12-02,2026-12-04,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00500,C057,one-off,2026-12-03,2026-12-04,13:00,delivery,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,1.50,7.30,confirmed
+LM-D00586,C074,one-off,2026-12-03,2026-12-04,12:30,pickup,1 x Chana masala & roti (Serves 1-2),,8.10,0.00,0.00,8.10,confirmed
+LM-D00593,C075,one-off,2026-12-01,2026-12-04,14:00,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00600,C077,one-off,2026-12-03,2026-12-04,12:00,delivery,"1 x Dal tadka & jeera rice (Serves 1-2); 1 x Aloo gobi, dal & roti (Serves 1-2)",,16.20,0.00,1.50,17.70,confirmed
+LM-D00670,C085,one-off,2026-12-02,2026-12-04,12:00,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00695,C087,one-off,2026-12-01,2026-12-04,12:30,pickup,1 x Palak paneer & roti (Serves 1-2),,9.30,0.00,0.00,9.30,confirmed
+LM-D00720,C088,one-off,2026-12-01,2026-12-04,13:00,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00759,C095,one-off,2026-12-01,2026-12-04,13:30,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00838,C016,one-off,2026-12-01,2026-12-04,12:00,pickup,1 x Bean burrito bowl (Serves 1),DEMO0012,5.90,0.59,0.00,5.31,confirmed
+LM-D00839,C035,one-off,2026-11-30,2026-12-04,12:00,pickup,1 x Tomato basil pasta kit (Serves 1),DEMO0012,4.20,0.42,0.00,3.78,confirmed
+LM-D00840,C065,one-off,2026-12-03,2026-12-04,12:00,pickup,1 x Sambar rice & beans poriyal (Serves 2-3),DEMO0012,11.44,1.14,0.00,10.30,confirmed
+LM-D00841,C026,one-off,2026-12-02,2026-12-04,12:00,pickup,1 x Rajma chawal (Serves 1),DEMO0012,5.20,0.52,0.00,4.68,confirmed
+LM-D00842,C018,one-off,2026-11-30,2026-12-04,12:00,pickup,1 x Rajma chawal (Serves 1),DEMO0012,5.20,0.52,0.00,4.68,confirmed
+LM-D00843,C088,one-off,2026-12-03,2026-12-04,12:00,pickup,1 x Chana masala & roti (Serves 1),DEMO0012,5.40,0.54,0.00,4.86,confirmed
+LM-D00007,C001,weekly,2026-12-03,2026-12-07,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00011,C002,weekly,2026-12-02,2026-12-07,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00017,C004,weekly,2026-12-04,2026-12-07,13:30,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00020,C005,weekly,2026-11-29,2026-12-07,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00029,C010,weekly,2026-12-02,2026-12-07,13:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00033,C011,weekly,2026-12-03,2026-12-07,13:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00036,C013,weekly,2026-11-29,2026-12-07,14:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00042,C017,weekly,2026-11-30,2026-12-07,14:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00047,C019,weekly,2026-12-04,2026-12-07,13:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00055,C022,weekly,2026-11-29,2026-12-07,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00062,C025,weekly,2026-12-04,2026-12-07,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00065,C033,weekly,2026-12-03,2026-12-07,13:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00073,C036,weekly,2026-11-30,2026-12-07,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00080,C039,weekly,2026-11-30,2026-12-07,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00087,C041,weekly,2026-11-30,2026-12-07,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00092,C042,weekly,2026-12-04,2026-12-07,13:30,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00098,C050,weekly,2026-12-01,2026-12-07,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00107,C051,weekly,2026-12-01,2026-12-07,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00115,C052,weekly,2026-11-30,2026-12-07,13:00,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00122,C053,weekly,2026-12-01,2026-12-07,12:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00211,C014,one-off,2026-12-06,2026-12-07,13:00,pickup,1 x Tomato basil pasta kit (Serves 1),,4.20,0.00,0.00,4.20,confirmed
+LM-D00258,C020,one-off,2026-12-06,2026-12-07,13:30,pickup,1 x Falafel & hummus bowl (Serves 1-2),,9.00,0.00,0.00,9.00,confirmed
+LM-D00274,C026,one-off,2026-12-04,2026-12-07,12:30,delivery,1 x Chana masala & roti (Serves 1),,5.40,0.00,1.50,6.90,confirmed
+LM-D00300,C028,one-off,2026-12-06,2026-12-07,12:00,pickup,1 x Rajma chawal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00333,C031,one-off,2026-12-03,2026-12-07,13:00,pickup,1 x Moong dal khichdi with ghee (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00378,C037,one-off,2026-12-05,2026-12-07,13:00,pickup,1 x Veggie quesadilla (Serves 1); 1 x Palak paneer & roti (Serves 1),,11.80,0.00,0.00,11.80,confirmed
+LM-D00390,C038,one-off,2026-12-05,2026-12-07,13:00,pickup,1 x Veg hakka noodles (Serves 1-2),,8.25,0.00,0.00,8.25,confirmed
+LM-D00541,C066,one-off,2026-12-03,2026-12-07,13:30,pickup,"1 x Dal tadka & jeera rice (Serves 1); 1 x Aloo gobi, dal & roti (Serves 1)",,10.80,0.00,0.00,10.80,confirmed
+LM-D00613,C078,one-off,2026-12-05,2026-12-07,14:00,delivery,1 x Palak paneer & roti (Serves 1),,6.20,0.00,1.50,7.70,confirmed
+LM-D00626,C079,one-off,2026-12-03,2026-12-07,12:30,pickup,1 x Paneer butter masala kit (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00768,C097,one-off,2026-12-03,2026-12-07,13:00,pickup,1 x Chana masala & roti (Serves 2-3),,11.88,0.00,0.00,11.88,confirmed
+LM-D00796,C099,one-off,2026-12-05,2026-12-07,13:00,pickup,1 x Tofu stir-fry noodle kit (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00365,C035,one-off,2026-12-07,2026-12-08,12:00,pickup,1 x Sambar rice & beans poriyal (Serves 1); 1 x Dal tadka & jeera rice (Serves 1),,10.20,0.00,0.00,10.20,confirmed
+LM-D00432,C044,one-off,2026-12-05,2026-12-08,13:00,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00439,C045,one-off,2026-12-07,2026-12-08,12:00,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,cancelled
+LM-D00486,C055,one-off,2026-12-06,2026-12-08,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00510,C060,one-off,2026-12-06,2026-12-08,12:30,pickup,1 x Home-style dal & rice kit (Serves 1-2),,6.00,0.00,0.00,6.00,confirmed
+LM-D00572,C071,one-off,2026-12-06,2026-12-08,12:00,pickup,1 x Paneer butter masala kit (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00574,C073,one-off,2026-12-04,2026-12-08,13:00,delivery,1 x Bean taco kit (Serves 1); 1 x Tomato basil pasta kit (Serves 1),,9.00,0.00,1.50,10.50,confirmed
+LM-D00153,C006,one-off,2026-12-07,2026-12-09,12:30,pickup,1 x Thai green curry & rice (Serves 1-2),,9.30,0.00,0.00,9.30,confirmed
+LM-D00230,C016,one-off,2026-12-07,2026-12-09,12:00,pickup,1 x Sambar rice & beans poriyal (Serves 1); 1 x Curd rice with pickle (Serves 1),,9.70,0.00,0.00,9.70,confirmed
+LM-D00246,C018,one-off,2026-12-07,2026-12-09,13:00,pickup,"1 x Dal tadka & jeera rice (Serves 1); 1 x Aloo gobi, dal & roti (Serves 1)",,10.80,0.00,0.00,10.80,confirmed
+LM-D00257,C020,one-off,2026-12-07,2026-12-09,13:30,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00262,C021,one-off,2026-12-07,2026-12-09,12:30,pickup,1 x Veggie quesadilla (Serves 2-3),,12.32,0.00,0.00,12.32,confirmed
+LM-D00484,C055,one-off,2026-12-07,2026-12-09,12:30,pickup,1 x Pesto pasta & roast veg (Serves 1-2),,8.85,0.00,0.00,8.85,confirmed
+LM-D00542,C066,one-off,2026-12-07,2026-12-09,13:30,pickup,1 x Home-style dal & rice kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00591,C074,one-off,2026-12-06,2026-12-09,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1-2); 1 x Rajma chawal (Serves 1-2),,15.30,0.00,0.00,15.30,confirmed
+LM-D00634,C080,one-off,2026-12-07,2026-12-09,12:00,pickup,1 x Home-style dal & rice kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00658,C083,one-off,2026-12-06,2026-12-09,12:30,pickup,1 x Home-style dal & rice kit (Serves 1-2),,6.00,0.00,0.00,6.00,confirmed
+LM-D00709,C087,one-off,2026-12-05,2026-12-09,12:30,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00728,C088,one-off,2026-12-07,2026-12-09,13:00,pickup,1 x Curd rice with pickle (Serves 1),,4.50,0.00,0.00,4.50,confirmed
+LM-D00797,C099,one-off,2026-12-05,2026-12-09,13:00,pickup,1 x Veg hakka noodles (Serves 1-2),,8.25,0.00,0.00,8.25,confirmed
+LM-D00166,C007,one-off,2026-12-07,2026-12-10,12:00,pickup,1 x Curd rice with pickle (Serves 1),,4.50,0.00,0.00,4.50,confirmed
+LM-D00247,C018,one-off,2026-12-07,2026-12-10,13:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00318,C030,one-off,2026-12-07,2026-12-10,13:00,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00351,C034,one-off,2026-12-07,2026-12-10,12:30,pickup,1 x Halloumi couscous salad (Serves 1),,6.30,0.00,0.00,6.30,confirmed
+LM-D00475,C049,one-off,2026-12-07,2026-12-10,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00745,C094,one-off,2026-12-06,2026-12-10,13:30,delivery,1 x Moong dal khichdi with ghee (Serves 1),,4.80,0.00,1.50,6.30,confirmed
+LM-D00190,C009,one-off,2026-12-07,2026-12-11,12:30,pickup,1 x Tofu fried rice (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00304,C029,one-off,2026-12-07,2026-12-11,13:00,delivery,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,1.50,7.50,confirmed
+LM-D00319,C030,one-off,2026-12-07,2026-12-11,13:00,pickup,1 x Tofu stir-fry noodle kit (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00334,C031,one-off,2026-12-07,2026-12-11,13:00,pickup,1 x Veg hakka noodles (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00339,C032,one-off,2026-12-07,2026-12-11,13:00,pickup,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00379,C037,one-off,2026-12-07,2026-12-11,13:00,pickup,1 x Veg hakka noodles (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00399,C040,one-off,2026-12-07,2026-12-11,12:30,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00460,C047,one-off,2026-12-07,2026-12-11,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00502,C057,one-off,2026-12-07,2026-12-11,13:00,delivery,1 x Curd rice with pickle (Serves 1),,4.50,0.00,1.50,6.00,confirmed
+LM-D00517,C061,one-off,2026-12-07,2026-12-11,13:00,pickup,1 x Bean taco kit (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00571,C071,one-off,2026-12-07,2026-12-11,12:00,pickup,1 x Rajma chawal (Serves 1); 1 x Kadhi chawal (Serves 1),,10.20,0.00,0.00,10.20,confirmed
+LM-D00627,C079,one-off,2026-12-07,2026-12-11,12:30,pickup,1 x Penne arrabbiata (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00647,C081,one-off,2026-12-07,2026-12-11,12:00,pickup,1 x Penne arrabbiata (Serves 1-2),,8.10,0.00,0.00,8.10,confirmed
+LM-D00856,C098,one-off,2026-12-07,2026-12-11,12:30,delivery,1 x Rajma chawal (Serves 1),DEMO0016,5.20,0.52,0.00,4.68,confirmed
+LM-D00857,C070,one-off,2026-12-07,2026-12-11,12:30,delivery,1 x Vegetable khichdi kit (Serves 1),DEMO0016,4.00,0.40,0.00,3.60,confirmed
+LM-D00858,C030,one-off,2026-12-07,2026-12-11,12:30,delivery,1 x Sambar rice & beans poriyal (Serves 1),DEMO0016,5.20,0.52,0.00,4.68,confirmed
+LM-D00859,C069,one-off,2026-12-07,2026-12-11,12:30,delivery,1 x Chana masala & roti (Serves 1),DEMO0016,5.40,0.54,0.00,4.86,confirmed
+LM-D00860,C057,one-off,2026-12-07,2026-12-11,12:30,delivery,1 x Dal tadka & jeera rice (Serves 1),DEMO0016,5.00,0.50,0.00,4.50,confirmed
+LM-D00861,C068,one-off,2026-12-07,2026-12-11,12:30,delivery,1 x Falafel & hummus bowl (Serves 1-2),DEMO0016,9.00,0.90,0.00,8.10,confirmed
+LM-D00143,C091,weekly,2026-12-07,2026-12-14,13:00,pickup,Vegan weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00144,C092,weekly,2026-12-07,2026-12-14,12:30,pickup,Vegetarian weekly set menu (Serves 1),,22.50,0.00,0.00,22.50,confirmed
+LM-D00145,C093,weekly,2026-12-07,2026-12-14,12:00,delivery,Vegetarian weekly set menu (Serves 1),,22.50,0.00,5.00,27.50,confirmed
+LM-D00146,C096,weekly,2026-12-07,2026-12-14,13:30,pickup,Vegetarian weekly set menu (Serves 1-2),,33.75,0.00,0.00,33.75,confirmed
+LM-D00349,C034,one-off,2026-12-07,2026-12-14,12:30,pickup,1 x Bean taco kit (Serves 1),,4.80,0.00,0.00,4.80,confirmed
+LM-D00391,C038,one-off,2026-12-07,2026-12-14,13:00,pickup,1 x Tofu stir-fry noodle kit (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00417,C043,one-off,2026-12-07,2026-12-14,12:00,pickup,1 x Sambar rice & beans poriyal (Serves 1-2),,7.80,0.00,0.00,7.80,confirmed
+LM-D00465,C048,one-off,2026-12-07,2026-12-14,13:00,pickup,1 x Pesto pasta & roast veg (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00497,C056,one-off,2026-12-07,2026-12-14,14:00,pickup,1 x Palak paneer & roti (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00557,C068,one-off,2026-12-07,2026-12-14,12:00,delivery,1 x Veg hakka noodles (Serves 1-2),,8.25,0.00,1.50,9.75,confirmed
+LM-D00564,C070,one-off,2026-12-07,2026-12-14,13:00,pickup,1 x Tofu fried rice (Serves 1),,5.60,0.00,0.00,5.60,cancelled
+LM-D00710,C087,one-off,2026-12-07,2026-12-14,12:30,pickup,1 x Chana masala & roti (Serves 1-2),,8.10,0.00,0.00,8.10,confirmed
+LM-D00282,C027,one-off,2026-12-07,2026-12-15,13:00,pickup,"1 x Aloo gobi, dal & roti (Serves 2-3)",,12.76,0.00,0.00,12.76,confirmed
+LM-D00317,C030,one-off,2026-12-07,2026-12-15,13:00,pickup,1 x Tofu fried rice (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00350,C034,one-off,2026-12-07,2026-12-15,12:30,pickup,1 x Thai green curry & rice (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00531,C065,one-off,2026-12-07,2026-12-15,12:00,pickup,1 x Sambar rice & beans poriyal (Serves 2-3),,11.44,0.00,0.00,11.44,confirmed
+LM-D00540,C066,one-off,2026-12-07,2026-12-15,13:30,pickup,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00562,C069,one-off,2026-12-07,2026-12-15,13:30,pickup,1 x Bean burrito bowl (Serves 1); 1 x Thai green curry & rice (Serves 1),,12.10,0.00,0.00,12.10,confirmed
+LM-D00646,C081,one-off,2026-12-07,2026-12-15,12:00,pickup,1 x Bean burrito bowl (Serves 1-2),,8.85,0.00,0.00,8.85,confirmed
+LM-D00844,C079,one-off,2026-12-07,2026-12-15,12:30,pickup,1 x Penne arrabbiata (Serves 1),DEMO0013,5.40,0.27,0.00,5.13,confirmed
+LM-D00845,C028,one-off,2026-12-07,2026-12-15,12:30,pickup,1 x Home-style dal & rice kit (Serves 1-2),DEMO0013,6.00,0.30,0.00,5.70,confirmed
+LM-D00846,C044,one-off,2026-12-07,2026-12-15,12:30,pickup,1 x Falafel & hummus bowl (Serves 1),DEMO0013,6.00,0.30,0.00,5.70,confirmed
+LM-D00847,C100,one-off,2026-12-07,2026-12-15,12:00,pickup,1 x Chana masala & roti (Serves 1),DEMO0014,5.40,0.27,0.00,5.13,confirmed
+LM-D00848,C037,one-off,2026-12-07,2026-12-15,12:00,pickup,1 x Bean burrito bowl (Serves 1),DEMO0014,5.90,0.30,0.00,5.60,confirmed
+LM-D00849,C075,one-off,2026-12-07,2026-12-15,12:00,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",DEMO0014,5.80,0.29,0.00,5.51,confirmed
+LM-D00850,C076,one-off,2026-12-07,2026-12-15,12:00,pickup,1 x Dal tadka & jeera rice (Serves 2-3),DEMO0014,11.00,0.55,0.00,10.45,confirmed
+LM-D00202,C012,one-off,2026-12-07,2026-12-16,12:30,pickup,1 x Halloumi couscous salad (Serves 1),,6.30,0.00,0.00,6.30,confirmed
+LM-D00210,C014,one-off,2026-12-07,2026-12-16,13:00,pickup,1 x Rajma chawal (Serves 1); 1 x Kadhi chawal (Serves 1),,10.20,0.00,0.00,10.20,confirmed
+LM-D00364,C035,one-off,2026-12-07,2026-12-16,12:00,pickup,1 x Halloumi couscous salad (Serves 1),,6.30,0.00,0.00,6.30,confirmed
+LM-D00400,C040,one-off,2026-12-07,2026-12-16,12:30,pickup,1 x Tofu fried rice (Serves 1),,5.60,0.00,0.00,5.60,confirmed
+LM-D00416,C043,one-off,2026-12-07,2026-12-16,12:00,pickup,1 x Falafel & hummus bowl (Serves 1-2),,9.00,0.00,0.00,9.00,confirmed
+LM-D00440,C045,one-off,2026-12-07,2026-12-16,12:00,pickup,1 x Home-style dal & rice kit (Serves 1); 1 x Bean taco kit (Serves 1),,8.80,0.00,0.00,8.80,confirmed
+LM-D00485,C055,one-off,2026-12-07,2026-12-16,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1-2)",,8.70,0.00,0.00,8.70,confirmed
+LM-D00526,C063,one-off,2026-12-07,2026-12-16,12:30,pickup,"1 x Aloo gobi, dal & roti (Serves 1)",,5.80,0.00,0.00,5.80,confirmed
+LM-D00594,C075,one-off,2026-12-07,2026-12-16,14:00,pickup,1 x Home-style dal & rice kit (Serves 1),,4.00,0.00,0.00,4.00,confirmed
+LM-D00645,C081,one-off,2026-12-07,2026-12-16,12:00,pickup,1 x Tofu fried rice (Serves 1-2),,8.40,0.00,0.00,8.40,confirmed
+LM-D00659,C083,one-off,2026-12-07,2026-12-16,12:30,pickup,1 x Dal tadka & jeera rice (Serves 1-2),,7.50,0.00,0.00,7.50,confirmed
+LM-D00675,C085,one-off,2026-12-07,2026-12-16,12:00,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00691,C086,one-off,2026-12-07,2026-12-16,14:00,pickup,1 x Rajma chawal (Serves 1),,5.20,0.00,0.00,5.20,confirmed
+LM-D00729,C088,one-off,2026-12-07,2026-12-16,13:00,pickup,1 x Paneer butter masala kit (Serves 1),,5.50,0.00,0.00,5.50,confirmed
+LM-D00760,C095,one-off,2026-12-07,2026-12-16,13:30,pickup,"1 x Moong dal khichdi with ghee (Serves 1); 1 x Aloo gobi, dal & roti (Serves 1)",,10.60,0.00,0.00,10.60,confirmed
+LM-D00779,C098,one-off,2026-12-07,2026-12-16,12:30,delivery,1 x Penne arrabbiata (Serves 1),,5.40,0.00,1.50,6.90,confirmed
+LM-D00795,C099,one-off,2026-12-07,2026-12-16,13:00,pickup,1 x Falafel & hummus bowl (Serves 1-2),,9.00,0.00,0.00,9.00,confirmed
+LM-D00149,C003,one-off,2026-12-07,2026-12-17,12:30,delivery,1 x Moong dal khichdi with ghee (Serves 1),,4.80,0.00,1.50,6.30,confirmed
+LM-D00283,C027,one-off,2026-12-07,2026-12-17,13:00,pickup,1 x Tofu fried rice (Serves 2-3),,12.32,0.00,0.00,12.32,confirmed
+LM-D00332,C031,one-off,2026-12-07,2026-12-17,13:00,pickup,1 x Halloumi couscous salad (Serves 1),,6.30,0.00,0.00,6.30,confirmed
+LM-D00498,C056,one-off,2026-12-07,2026-12-17,14:00,pickup,1 x Bean burrito bowl (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00609,C077,one-off,2026-12-07,2026-12-17,12:00,delivery,1 x Curd rice with pickle (Serves 1-2); 1 x Halloumi couscous salad (Serves 1-2),,16.20,0.00,1.50,17.70,confirmed
+LM-D00692,C086,one-off,2026-12-07,2026-12-17,14:00,pickup,1 x Thai green curry & rice (Serves 1),,6.20,0.00,0.00,6.20,confirmed
+LM-D00711,C087,one-off,2026-12-07,2026-12-17,12:30,pickup,1 x Vegetable khichdi kit (Serves 1-2); 1 x Tofu stir-fry noodle kit (Serves 1-2),,13.50,0.00,0.00,13.50,confirmed
+LM-D00851,C014,one-off,2026-12-07,2026-12-17,13:00,pickup,1 x Curd rice with pickle (Serves 1),DEMO0015,4.50,0.45,0.00,4.05,confirmed
+LM-D00852,C029,one-off,2026-12-07,2026-12-17,13:00,pickup,1 x Halloumi couscous salad (Serves 1),DEMO0015,6.30,0.63,0.00,5.67,confirmed
+LM-D00853,C080,one-off,2026-12-07,2026-12-17,13:00,pickup,1 x Kadhi chawal (Serves 1),DEMO0015,5.00,0.50,0.00,4.50,confirmed
+LM-D00854,C031,one-off,2026-12-07,2026-12-17,13:00,pickup,1 x Tofu fried rice (Serves 1),DEMO0015,5.60,0.56,0.00,5.04,confirmed
+LM-D00855,C086,one-off,2026-12-07,2026-12-17,13:00,pickup,1 x Sambar rice & beans poriyal (Serves 1),DEMO0015,5.20,0.52,0.00,4.68,confirmed
+LM-D00182,C008,one-off,2026-12-07,2026-12-18,13:00,pickup,1 x Dal tadka & jeera rice (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00245,C018,one-off,2026-12-07,2026-12-18,13:00,pickup,1 x Sambar rice & beans poriyal (Serves 1),,5.20,0.00,0.00,5.20,cancelled
+LM-D00256,C020,one-off,2026-12-07,2026-12-18,13:30,pickup,1 x Falafel & hummus bowl (Serves 1-2),,9.00,0.00,0.00,9.00,confirmed
+LM-D00301,C028,one-off,2026-12-07,2026-12-18,12:00,pickup,1 x Dal tadka & jeera rice (Serves 1-2); 1 x Tofu fried rice (Serves 1-2),,15.90,0.00,0.00,15.90,confirmed
+LM-D00366,C035,one-off,2026-12-07,2026-12-18,12:00,pickup,1 x Pesto pasta & roast veg (Serves 1),,5.90,0.00,0.00,5.90,confirmed
+LM-D00518,C061,one-off,2026-12-07,2026-12-18,13:00,pickup,1 x Falafel & hummus bowl (Serves 1),,6.00,0.00,0.00,6.00,confirmed
+LM-D00527,C063,one-off,2026-12-07,2026-12-18,12:30,pickup,1 x Chana masala & roti (Serves 1),,5.40,0.00,0.00,5.40,confirmed
+LM-D00625,C079,one-off,2026-12-07,2026-12-18,12:30,pickup,1 x Tofu stir-fry noodle kit (Serves 1),,5.00,0.00,0.00,5.00,confirmed
+LM-D00744,C094,one-off,2026-12-07,2026-12-18,13:30,delivery,1 x Home-style dal & rice kit (Serves 1),,4.00,0.00,1.50,5.50,confirmed

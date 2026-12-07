@@ -1,0 +1,101 @@
+customer_id,name,email,joined,customer_type,diet,usual_size,favourite_cuisine,usual_time,handover,pickup_point,delivery_address,subscription,confirmed_orders,total_spend_gbp
+C001,Daniel Evans,customer001@example.com,2026-09-21,subscriber,vegetarian,Serves 1,Italian,12:30,pickup,City centre halls reception,,active,7,157.50
+C002,Kavya Hall,customer002@example.com,2026-10-01,subscriber,vegetarian,Serves 1,Mexican,13:00,pickup,Library entrance,,active,4,90.00
+C003,Pooja Thomas,customer003@example.com,2026-10-08,occasional,vegetarian,Serves 1,Indian,12:30,delivery,,"Flat 5, 71 Demo Mews, Coventry",none,3,21.70
+C004,Priya Rao,customer004@example.com,2026-08-23,subscriber,vegan,Serves 1,Mexican,13:30,pickup,Students' Union foyer,,active,6,135.00
+C005,Varun Gupta,customer005@example.com,2026-08-21,subscriber,vegetarian,Serves 1,Mediterranean,13:00,pickup,Library entrance,,active,3,67.50
+C006,Chen Sen,customer006@example.com,2026-09-13,occasional,vegan,Serves 1-2,Italian,12:30,pickup,Students' Union foyer,,none,5,39.99
+C007,Grace Brown,customer007@example.com,2026-09-09,regular,vegetarian,Serves 1,Thai,12:00,pickup,Students' Union foyer,,none,12,70.20
+C008,Shreya Hussain,customer008@example.com,2026-10-03,regular,vegan,Serves 1,Italian,13:00,pickup,Students' Union foyer,,none,16,84.29
+C009,Tara Bhat,customer009@example.com,2026-10-05,regular,vegan,Serves 1,Mediterranean,12:30,pickup,Library entrance,,none,8,44.10
+C010,Ruby Martin,customer010@example.com,2026-09-29,subscriber,vegetarian,Serves 1-2,Thai,13:30,pickup,City centre halls reception,,active,9,303.75
+C011,Mohammed Thomas,customer011@example.com,2026-09-27,subscriber,vegan,Serves 1,Indian,13:00,pickup,City centre halls reception,,active,4,90.00
+C012,Sam Taylor,customer012@example.com,2026-09-04,regular,vegetarian,Serves 1,Indian,12:30,pickup,Students' Union foyer,,none,12,77.40
+C013,Rohan Rossi,customer013@example.com,2026-10-04,subscriber,vegan,Serves 1,Mexican,14:00,pickup,Library entrance,,active,3,67.50
+C014,Omar Thomas,customer014@example.com,2026-09-20,regular,vegetarian,Serves 1,Indian,13:00,pickup,City centre halls reception,,none,10,58.75
+C015,Sara Brown,customer015@example.com,2026-10-10,occasional,vegan,Serves 1,Indian,12:30,pickup,Library entrance,,none,6,39.21
+C016,Nikhil Patel,customer016@example.com,2026-09-25,regular,vegetarian,Serves 1,Indian,12:00,pickup,Library entrance,,none,16,90.31
+C017,Hana Li,customer017@example.com,2026-09-02,subscriber,vegetarian,Serves 1,Mexican,14:00,delivery,,"Flat 23, 41 Demo Mews, Coventry",active,6,165.00
+C018,Aarav Gupta,customer018@example.com,2026-09-11,regular,vegan,Serves 1,Indian,13:00,pickup,City centre halls reception,,none,16,90.88
+C019,Sofia Kim,customer019@example.com,2026-09-16,subscriber,vegan,Serves 1,Indian,13:00,pickup,Students' Union foyer,,active,5,112.50
+C020,Arjun Thomas,customer020@example.com,2026-08-27,regular,vegan,Serves 1-2,Indian,13:30,pickup,Students' Union foyer,,none,11,90.45
+C021,Chloe Lewis,customer021@example.com,2026-09-20,occasional,vegetarian,Serves 2-3,Mexican,12:30,pickup,Students' Union foyer,,none,6,71.95
+C022,Jacob Mehta,customer022@example.com,2026-10-03,subscriber,vegetarian,Serves 1,Indian,12:00,delivery,,"Flat 8, 21 Specimen Lane, Coventry",active,8,220.00
+C023,Chen Kapoor,customer023@example.com,2026-10-02,occasional,vegetarian,Serves 1-2,Indian,13:00,delivery,,"Flat 2, 55 Specimen Lane, Coventry",none,4,36.15
+C024,Noah Kapoor,customer024@example.com,2026-09-29,occasional,vegan,Serves 1,Italian,12:30,pickup,Library entrance,,none,2,16.60
+C025,Aarav Wright,customer025@example.com,2026-08-21,subscriber,vegetarian,Serves 1-2,Indian,12:30,pickup,Students' Union foyer,,active,7,236.25
+C026,Yusuf Li,customer026@example.com,2026-10-05,occasional,vegan,Serves 1,Mediterranean,12:30,delivery,,"Flat 21, 18 Specimen Lane, Coventry",none,6,50.58
+C027,Omar Smith,customer027@example.com,2026-09-19,regular,vegetarian,Serves 2-3,Mexican,13:00,pickup,Students' Union foyer,,none,11,144.61
+C028,Yara Wilson,customer028@example.com,2026-09-10,regular,vegetarian,Serves 1-2,Indian,12:00,pickup,Library entrance,,none,21,174.22
+C029,Kabir Singh,customer029@example.com,2026-09-05,occasional,vegetarian,Serves 1,Mediterranean,13:00,delivery,,"Flat 26, 47 Sample Street, Coventry",none,4,27.07
+C030,Farah Wang,customer030@example.com,2026-08-20,regular,vegan,Serves 1,Italian,13:00,pickup,City centre halls reception,,none,17,99.78
+C031,Meera Verma,customer031@example.com,2026-09-09,regular,vegetarian,Serves 1,Mediterranean,13:00,pickup,Library entrance,,none,16,95.84
+C032,Harsh Li,customer032@example.com,2026-08-31,occasional,vegetarian,Serves 1-2,Indian,13:00,pickup,Library entrance,,none,6,45.84
+C033,Lara Rao,customer033@example.com,2026-09-27,subscriber,vegetarian,Serves 1,Mediterranean,13:00,delivery,,"Flat 7, 3 Specimen Lane, Coventry",active,3,82.50
+C034,Leo Kumar,customer034@example.com,2026-09-07,regular,vegetarian,Serves 1,Mediterranean,12:30,pickup,City centre halls reception,,none,14,81.86
+C035,Maya Clark,customer035@example.com,2026-09-19,regular,vegetarian,Serves 1,Italian,12:00,pickup,Students' Union foyer,,none,16,96.08
+C036,Priya Singh,customer036@example.com,2026-09-22,subscriber,vegetarian,Serves 1-2,Italian,12:30,pickup,Students' Union foyer,,active,8,270.00
+C037,Tom Kumar,customer037@example.com,2026-09-02,regular,vegetarian,Serves 1,Mexican,13:00,pickup,Library entrance,,none,13,83.80
+C038,Arjun Mehta,customer038@example.com,2026-09-30,regular,vegetarian,Serves 1-2,Chinese,13:00,pickup,City centre halls reception,,none,12,90.90
+C039,Lara Brown,customer039@example.com,2026-09-17,subscriber,vegetarian,Serves 1,Indian,12:00,delivery,,"Flat 8, 66 Example Court, Coventry",active,7,192.50
+C040,Ben Pillai,customer040@example.com,2026-09-20,regular,vegetarian,Serves 1,Italian,12:30,pickup,Library entrance,,none,10,60.80
+C041,Ruby Nair,customer041@example.com,2026-10-03,subscriber,vegetarian,Serves 1,Indian,13:00,pickup,City centre halls reception,,active,7,157.50
+C042,Riya Verma,customer042@example.com,2026-08-19,subscriber,vegan,Serves 1,Italian,13:30,pickup,City centre halls reception,,active,5,112.50
+C043,Jacob Walker,customer043@example.com,2026-08-22,regular,vegan,Serves 1-2,Indian,12:00,pickup,Students' Union foyer,,none,17,131.10
+C044,Jacob Mishra,customer044@example.com,2026-09-20,regular,vegan,Serves 1,Mediterranean,13:00,pickup,Students' Union foyer,,none,16,92.50
+C045,Nora Bhat,customer045@example.com,2026-09-26,regular,vegetarian,Serves 1,Mediterranean,12:00,pickup,Students' Union foyer,,none,7,41.78
+C046,Dev Bhat,customer046@example.com,2026-09-16,occasional,vegetarian,Serves 1,Indian,13:30,pickup,City centre halls reception,,none,4,25.60
+C047,Varun Bhat,customer047@example.com,2026-10-03,regular,vegetarian,Serves 1-2,Indian,12:30,pickup,Students' Union foyer,,none,14,129.45
+C048,Sana Hussain,customer048@example.com,2026-09-19,occasional,vegetarian,Serves 1,Thai,13:00,pickup,Library entrance,,none,6,45.10
+C049,Kabir Kapoor,customer049@example.com,2026-09-15,regular,vegan,Serves 1,Indian,12:30,pickup,Students' Union foyer,,none,12,66.81
+C050,Aisha Clark,customer050@example.com,2026-08-28,subscriber,vegetarian,Serves 1,Mediterranean,13:00,pickup,Students' Union foyer,,active,6,135.00
+C051,Lina Li,customer051@example.com,2026-08-30,subscriber,vegetarian,Serves 1,Indian,12:30,pickup,Students' Union foyer,,active,9,202.50
+C052,Lina Bhat,customer052@example.com,2026-10-02,subscriber,vegetarian,Serves 1,Indian,13:00,pickup,Students' Union foyer,,active,8,180.00
+C053,Nora Joshi,customer053@example.com,2026-09-19,subscriber,vegetarian,Serves 1-2,Indian,12:30,pickup,Students' Union foyer,,active,7,236.25
+C054,Neha Bhat,customer054@example.com,2026-10-09,subscriber,vegetarian,Serves 1-2,Chinese,14:00,pickup,Students' Union foyer,,stopped,4,135.00
+C055,Ben Rossi,customer055@example.com,2026-08-27,regular,vegetarian,Serves 1-2,Indian,12:30,pickup,City centre halls reception,,none,9,75.60
+C056,Mei Bhat,customer056@example.com,2026-09-27,regular,vegetarian,Serves 1,Mexican,14:00,pickup,Students' Union foyer,,none,11,70.30
+C057,Sana Wright,customer057@example.com,2026-10-04,occasional,vegetarian,Serves 1,Indian,13:00,delivery,,"Flat 38, 72 Sample Street, Coventry",none,5,32.60
+C058,Ruby Jain,customer058@example.com,2026-09-10,subscriber,vegan,Serves 1,Mexican,13:00,pickup,Library entrance,,stopped,3,67.50
+C059,Pooja Menon,customer059@example.com,2026-09-24,occasional,vegetarian,Serves 1-2,Indian,12:30,pickup,Students' Union foyer,,none,1,8.70
+C060,Chloe Walker,customer060@example.com,2026-09-28,regular,vegan,Serves 1-2,Indian,12:30,pickup,Students' Union foyer,,none,6,50.40
+C061,Neha Iyer,customer061@example.com,2026-10-06,regular,vegetarian,Serves 1,Chinese,13:00,pickup,Students' Union foyer,,none,8,42.20
+C062,Priya Gupta,customer062@example.com,2026-09-01,subscriber,vegetarian,Serves 1,Indian,13:30,pickup,Students' Union foyer,,stopped,4,90.00
+C063,Shreya Gupta,customer063@example.com,2026-09-17,regular,vegetarian,Serves 1,Indian,12:30,pickup,Students' Union foyer,,none,9,54.50
+C064,Omar Verma,customer064@example.com,2026-09-07,subscriber,vegetarian,Serves 1,Mediterranean,12:30,pickup,City centre halls reception,,stopped,4,90.00
+C065,Meera Wilson,customer065@example.com,2026-09-27,occasional,vegetarian,Serves 2-3,Indian,12:00,pickup,Library entrance,,none,6,82.88
+C066,Rahul Sen,customer066@example.com,2026-09-09,regular,vegan,Serves 1,Indian,13:30,pickup,City centre halls reception,,none,11,63.74
+C067,Ibrahim Carter,customer067@example.com,2026-09-01,subscriber,vegetarian,Serves 1,Chinese,13:00,pickup,City centre halls reception,,stopped,3,67.50
+C068,Mohammed Smith,customer068@example.com,2026-10-07,regular,vegetarian,Serves 1-2,Mediterranean,12:00,delivery,,"Flat 10, 17 Specimen Lane, Coventry",none,15,141.19
+C069,Sam Das,customer069@example.com,2026-09-23,occasional,vegan,Serves 1,Thai,13:30,pickup,Library entrance,,none,6,39.25
+C070,Oliver Thomas,customer070@example.com,2026-08-28,occasional,vegan,Serves 1,Indian,13:00,pickup,Library entrance,,none,2,9.50
+C071,Priya Shah,customer071@example.com,2026-09-08,regular,vegetarian,Serves 1,Indian,12:00,pickup,Library entrance,,none,8,46.30
+C072,Rahul Garcia,customer072@example.com,2026-10-01,subscriber,vegetarian,Serves 1-2,Chinese,12:00,pickup,Students' Union foyer,,stopped,2,67.50
+C073,Aisha Evans,customer073@example.com,2026-09-30,occasional,vegan,Serves 1,Italian,13:00,delivery,,"Flat 17, 43 Example Court, Coventry",none,3,22.34
+C074,Sana Clark,customer074@example.com,2026-09-25,regular,vegan,Serves 1-2,Indian,12:30,pickup,Library entrance,,none,17,153.46
+C075,Grace Evans,customer075@example.com,2026-08-25,occasional,vegan,Serves 1,Indian,14:00,pickup,Students' Union foyer,,none,4,20.31
+C076,Deepa Ahmed,customer076@example.com,2026-09-05,occasional,vegetarian,Serves 2-3,Mexican,13:00,pickup,Students' Union foyer,,none,3,29.37
+C077,Amara Fernandes,customer077@example.com,2026-08-27,regular,vegetarian,Serves 1-2,Indian,12:00,delivery,,"Flat 6, 46 Specimen Lane, Coventry",none,14,149.10
+C078,Rahul Pillai,customer078@example.com,2026-10-01,occasional,vegetarian,Serves 1,Mexican,14:00,delivery,,"Flat 28, 4 Specimen Lane, Coventry",none,4,28.80
+C079,Yara Gupta,customer079@example.com,2026-09-10,regular,vegetarian,Serves 1,Italian,12:30,pickup,Library entrance,,none,16,85.27
+C080,Tara Chopra,customer080@example.com,2026-09-05,regular,vegetarian,Serves 1,Indian,12:00,pickup,Library entrance,,none,7,35.70
+C081,Neha Patel,customer081@example.com,2026-08-29,regular,vegetarian,Serves 1-2,Italian,12:00,pickup,City centre halls reception,,none,13,114.25
+C082,Oliver Clark,customer082@example.com,2026-08-19,occasional,vegetarian,Serves 1,Chinese,12:30,pickup,City centre halls reception,,none,3,16.60
+C083,Dev Evans,customer083@example.com,2026-09-03,regular,vegetarian,Serves 1-2,Indian,12:30,pickup,Library entrance,,none,10,82.84
+C084,Omar Das,customer084@example.com,2026-09-11,occasional,vegetarian,Serves 1,Mexican,13:30,pickup,City centre halls reception,,none,3,17.00
+C085,Grace Menon,customer085@example.com,2026-10-05,regular,vegan,Serves 1,Indian,12:00,pickup,Students' Union foyer,,none,11,62.00
+C086,Daniel Kim,customer086@example.com,2026-09-07,regular,vegan,Serves 1,Indian,14:00,pickup,City centre halls reception,,none,20,105.56
+C087,Tara Li,customer087@example.com,2026-09-25,regular,vegetarian,Serves 1-2,Indian,12:30,pickup,Students' Union foyer,,none,19,167.11
+C088,Zoya Sharma,customer088@example.com,2026-09-14,regular,vegetarian,Serves 1,Indian,13:00,pickup,Students' Union foyer,,none,18,105.66
+C089,Noah Wright,customer089@example.com,2026-09-10,occasional,vegan,Serves 1,Italian,12:00,delivery,,"Flat 31, 76 Demo Mews, Coventry",none,1,6.90
+C090,Yara Menon,customer090@example.com,2026-09-22,occasional,vegan,Serves 1-2,Indian,13:00,pickup,Library entrance,,none,2,16.65
+C091,Oliver Brown,customer091@example.com,2026-09-18,subscriber,vegan,Serves 1,Mexican,13:00,pickup,Library entrance,,active,1,22.50
+C092,Rohan Mishra,customer092@example.com,2026-09-03,subscriber,vegetarian,Serves 1,Indian,12:30,pickup,Library entrance,,active,1,22.50
+C093,Harsh Kumar,customer093@example.com,2026-09-25,subscriber,vegetarian,Serves 1,Indian,12:00,delivery,,"Flat 27, 52 Example Court, Coventry",active,1,27.50
+C094,Ruby Sen,customer094@example.com,2026-10-08,regular,vegetarian,Serves 1,Indian,13:30,delivery,,"Flat 6, 33 Sample Street, Coventry",none,13,89.80
+C095,Mei Iyer,customer095@example.com,2026-08-29,regular,vegetarian,Serves 1,Indian,13:30,pickup,City centre halls reception,,none,13,88.80
+C096,Yara Evans,customer096@example.com,2026-08-31,subscriber,vegetarian,Serves 1-2,Thai,13:30,pickup,City centre halls reception,,active,1,33.75
+C097,Kabir Hall,customer097@example.com,2026-10-07,regular,vegetarian,Serves 2-3,Indian,13:00,pickup,Students' Union foyer,,none,6,78.32
+C098,Rohan Shah,customer098@example.com,2026-10-06,regular,vegan,Serves 1,Mediterranean,12:30,delivery,,"Flat 3, 61 Placeholder Road, Coventry",none,12,84.08
+C099,Varun Garcia,customer099@example.com,2026-09-09,regular,vegan,Serves 1-2,Mediterranean,13:00,pickup,Library entrance,,none,18,162.60
+C100,Pooja Singh,customer100@example.com,2026-10-10,occasional,vegan,Serves 1,Indian,12:00,pickup,Library entrance,,none,5,42.33

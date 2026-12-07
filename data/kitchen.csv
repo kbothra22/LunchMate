@@ -1,0 +1,452 @@
+date,day,dish,type,cuisine,diet,serves_1,serves_1_2,serves_2_3,ordered,made,wasted,ingredient_cost_gbp,sales_gbp
+2026-10-12,Mon,Home-style dal & rice kit,box,Indian,vegan,1,0,0,1,1,0,1.40,4.00
+2026-10-12,Mon,Paneer butter masala kit,box,Indian,vegetarian,1,0,0,1,1,0,2.07,5.50
+2026-10-12,Mon,Bean taco kit,box,Mexican,vegan,2,0,0,2,2,0,3.53,9.60
+2026-10-12,Mon,"Aloo gobi, dal & roti",meal,Indian,vegan,0,1,0,1,1,0,3.03,8.70
+2026-10-12,Mon,Bean burrito bowl,meal,Mexican,vegan,1,0,0,1,3,2,7.32,5.90
+2026-10-12,Mon,Curd rice with pickle,meal,Indian,vegetarian,1,0,0,1,1,0,1.74,4.50
+2026-10-12,Mon,Dal tadka & jeera rice,meal,Indian,vegan,2,1,0,3,3,0,6.59,16.25
+2026-10-12,Mon,Thai green curry & rice,meal,Thai,vegan,1,0,0,1,2,1,4.44,6.20
+2026-10-12,Mon,Palak paneer & roti,meal,Indian,vegetarian,1,0,0,1,2,1,5.15,6.20
+2026-10-12,Mon,Pesto pasta & roast veg,meal,Italian,vegetarian,0,1,0,1,1,0,3.62,8.85
+2026-10-12,Mon,Tofu fried rice,meal,Chinese,vegan,1,0,0,1,2,1,4.55,5.60
+2026-10-13,Tue,Paneer butter masala kit,box,Indian,vegetarian,0,1,0,1,1,0,2.98,8.25
+2026-10-13,Tue,Chana masala & roti,meal,Indian,vegan,2,0,0,2,2,0,3.95,10.80
+2026-10-13,Tue,Curd rice with pickle,meal,Indian,vegetarian,1,0,0,1,3,2,5.18,4.50
+2026-10-13,Tue,Dal tadka & jeera rice,meal,Indian,vegan,1,0,0,1,1,0,1.96,5.00
+2026-10-13,Tue,Falafel & hummus bowl,meal,Mediterranean,vegan,1,0,0,1,2,1,4.66,6.00
+2026-10-13,Tue,Thai green curry & rice,meal,Thai,vegan,1,0,0,1,1,0,2.51,6.20
+2026-10-13,Tue,Moong dal khichdi with ghee,meal,Indian,vegetarian,0,1,0,1,1,0,2.75,7.20
+2026-10-13,Tue,Palak paneer & roti,meal,Indian,vegetarian,2,1,0,3,3,0,7.49,17.45
+2026-10-13,Tue,Veggie quesadilla,meal,Mexican,vegetarian,2,0,0,2,2,0,4.14,11.20
+2026-10-13,Tue,Rajma chawal,meal,Indian,vegan,1,1,0,2,2,0,5.23,13.00
+2026-10-13,Tue,Sambar rice & beans poriyal,meal,Indian,vegan,0,1,0,1,1,0,3.00,7.80
+2026-10-14,Wed,Home-style dal & rice kit,box,Indian,vegan,1,0,0,1,1,0,1.59,4.00
+2026-10-14,Wed,Tomato basil pasta kit,box,Italian,vegan,1,0,0,1,1,0,1.68,4.20
+2026-10-14,Wed,"Aloo gobi, dal & roti",meal,Indian,vegan,2,1,0,3,4,1,9.75,20.30
+2026-10-14,Wed,Penne arrabbiata,meal,Italian,vegan,2,1,0,3,5,2,10.61,16.65
+2026-10-14,Wed,Bean burrito bowl,meal,Mexican,vegan,0,0,1,1,1,0,4.65,12.98
+2026-10-14,Wed,Dal tadka & jeera rice,meal,Indian,vegan,1,2,0,3,3,0,7.52,20.00
+2026-10-14,Wed,Falafel & hummus bowl,meal,Mediterranean,vegan,0,1,0,1,1,0,3.08,9.00
+2026-10-14,Wed,Halloumi couscous salad,meal,Mediterranean,vegetarian,3,0,0,3,3,0,7.69,18.90
+2026-10-14,Wed,Kadhi chawal,meal,Indian,vegetarian,2,0,0,2,2,0,3.44,10.00
+2026-10-14,Wed,Pesto pasta & roast veg,meal,Italian,vegetarian,1,0,0,1,1,0,2.19,5.90
+2026-10-14,Wed,Veggie quesadilla,meal,Mexican,vegetarian,1,0,0,1,1,0,2.22,5.60
+2026-10-14,Wed,Sambar rice & beans poriyal,meal,Indian,vegan,0,1,0,1,2,1,4.63,7.80
+2026-10-15,Thu,Vegetable khichdi kit,box,Indian,vegan,1,1,0,2,2,0,4.17,10.00
+2026-10-15,Thu,"Aloo gobi, dal & roti",meal,Indian,vegan,1,0,0,1,3,2,6.63,5.80
+2026-10-15,Thu,Dal tadka & jeera rice,meal,Indian,vegan,1,1,0,2,2,0,4.83,12.50
+2026-10-15,Thu,Falafel & hummus bowl,meal,Mediterranean,vegan,2,0,0,2,4,2,9.85,12.00
+2026-10-15,Thu,Kadhi chawal,meal,Indian,vegetarian,2,1,0,3,4,1,8.41,16.25
+2026-10-15,Thu,Veggie quesadilla,meal,Mexican,vegetarian,0,0,1,1,1,0,4.78,12.32
+2026-10-15,Thu,Rajma chawal,meal,Indian,vegan,1,1,0,2,2,0,5.23,13.00
+2026-10-15,Thu,Sambar rice & beans poriyal,meal,Indian,vegan,1,0,0,1,3,2,5.45,5.20
+2026-10-15,Thu,Tofu fried rice,meal,Chinese,vegan,1,0,0,1,3,2,6.38,5.60
+2026-10-16,Fri,Tomato basil pasta kit,box,Italian,vegan,1,0,0,1,1,0,1.68,3.99
+2026-10-16,Fri,"Aloo gobi, dal & roti",meal,Indian,vegan,1,0,0,1,1,0,2.33,5.80
+2026-10-16,Fri,Bean burrito bowl,meal,Mexican,vegan,1,1,0,2,2,0,5.54,11.25
+2026-10-16,Fri,Chana masala & roti,meal,Indian,vegan,1,0,0,1,1,0,1.98,5.40
+2026-10-16,Fri,Curd rice with pickle,meal,Indian,vegetarian,0,1,0,1,2,1,4.48,6.75
+2026-10-16,Fri,Dal tadka & jeera rice,meal,Indian,vegan,2,2,0,4,6,2,12.91,25.00
+2026-10-16,Fri,Moong dal khichdi with ghee,meal,Indian,vegetarian,0,1,0,1,2,1,4.33,7.20
+2026-10-16,Fri,Rajma chawal,meal,Indian,vegan,1,0,0,1,1,0,1.91,4.94
+2026-10-16,Fri,Sambar rice & beans poriyal,meal,Indian,vegan,0,1,0,1,1,0,3.05,7.41
+2026-10-16,Fri,Tofu fried rice,meal,Chinese,vegan,1,0,0,1,3,2,6.89,5.60
+2026-10-19,Mon,Vegetable khichdi kit,box,Indian,vegan,0,1,0,1,1,0,2.08,6.00
+2026-10-19,Mon,Paneer butter masala kit,box,Indian,vegetarian,1,0,0,1,1,0,2.29,5.50
+2026-10-19,Mon,Tofu stir-fry noodle kit,box,Chinese,vegan,1,0,0,1,1,0,1.96,5.00
+2026-10-19,Mon,"Aloo gobi, dal & roti",meal,Indian,vegan,0,1,0,1,2,1,5.16,8.70
+2026-10-19,Mon,Penne arrabbiata,meal,Italian,vegan,3,0,0,3,3,0,6.53,16.20
+2026-10-19,Mon,Bean burrito bowl,meal,Mexican,vegan,3,1,1,5,7,2,18.67,39.53
+2026-10-19,Mon,Chana masala & roti,meal,Indian,vegan,1,0,0,1,2,1,4.11,5.40
+2026-10-19,Mon,Curd rice with pickle,meal,Indian,vegetarian,2,0,0,2,2,0,3.67,9.00
+2026-10-19,Mon,Thai green curry & rice,meal,Thai,vegan,0,1,0,1,1,0,3.24,9.30
+2026-10-19,Mon,Palak paneer & roti,meal,Indian,vegetarian,1,0,0,1,1,0,2.16,6.20
+2026-10-19,Mon,Pesto pasta & roast veg,meal,Italian,vegetarian,1,0,0,1,2,1,4.76,5.90
+2026-10-19,Mon,Rajma chawal,meal,Indian,vegan,4,2,0,6,6,0,13.70,31.50
+2026-10-20,Tue,Home-style dal & rice kit,box,Indian,vegan,1,0,0,1,1,0,1.49,4.00
+2026-10-20,Tue,Vegetable khichdi kit,box,Indian,vegan,1,1,0,2,2,0,4.15,10.00
+2026-10-20,Tue,Paneer butter masala kit,box,Indian,vegetarian,1,0,0,1,1,0,2.10,5.50
+2026-10-20,Tue,Tomato basil pasta kit,box,Italian,vegan,0,1,0,1,1,0,2.19,6.30
+2026-10-20,Tue,Penne arrabbiata,meal,Italian,vegan,1,1,0,2,3,1,6.98,13.50
+2026-10-20,Tue,Chana masala & roti,meal,Indian,vegan,1,0,0,1,3,2,5.80,5.40
+2026-10-20,Tue,Curd rice with pickle,meal,Indian,vegetarian,4,2,0,6,6,0,13.02,31.50
+2026-10-20,Tue,Dal tadka & jeera rice,meal,Indian,vegan,1,0,0,1,1,0,1.89,5.00
+2026-10-20,Tue,Thai green curry & rice,meal,Thai,vegan,1,0,0,1,1,0,2.55,6.20
+2026-10-20,Tue,Kadhi chawal,meal,Indian,vegetarian,0,1,0,1,1,0,2.99,7.50
+2026-10-20,Tue,Moong dal khichdi with ghee,meal,Indian,vegetarian,0,1,0,1,2,1,4.30,7.20
+2026-10-20,Tue,Veg hakka noodles,meal,Chinese,vegan,1,0,0,1,3,2,5.92,5.50
+2026-10-20,Tue,Rajma chawal,meal,Indian,vegan,0,2,0,2,3,1,8.27,15.60
+2026-10-20,Tue,Sambar rice & beans poriyal,meal,Indian,vegan,2,0,0,2,2,0,3.67,10.40
+2026-10-21,Wed,Vegetable khichdi kit,box,Indian,vegan,1,0,0,1,1,0,1.55,4.00
+2026-10-21,Wed,Paneer butter masala kit,box,Indian,vegetarian,1,0,0,1,1,0,1.93,5.50
+2026-10-21,Wed,Bean taco kit,box,Mexican,vegan,1,0,0,1,1,0,1.64,4.80
+2026-10-21,Wed,"Aloo gobi, dal & roti",meal,Indian,vegan,3,0,0,3,3,0,6.56,17.40
+2026-10-21,Wed,Bean burrito bowl,meal,Mexican,vegan,1,0,0,1,1,0,2.31,5.90
+2026-10-21,Wed,Chana masala & roti,meal,Indian,vegan,2,1,0,3,4,1,9.81,18.90
+2026-10-21,Wed,Curd rice with pickle,meal,Indian,vegetarian,2,1,0,3,3,0,5.65,15.75
+2026-10-21,Wed,Falafel & hummus bowl,meal,Mediterranean,vegan,2,1,0,3,3,0,7.88,21.00
+2026-10-21,Wed,Thai green curry & rice,meal,Thai,vegan,1,1,0,2,2,0,5.69,15.50
+2026-10-21,Wed,Halloumi couscous salad,meal,Mediterranean,vegetarian,0,0,1,1,1,0,5.57,13.86
+2026-10-21,Wed,Moong dal khichdi with ghee,meal,Indian,vegetarian,1,1,0,2,4,2,7.60,12.00
+2026-10-21,Wed,Veg hakka noodles,meal,Chinese,vegan,4,2,0,6,7,1,18.38,31.50
+2026-10-21,Wed,Palak paneer & roti,meal,Indian,vegetarian,1,0,0,1,1,0,2.22,6.20
+2026-10-21,Wed,Rajma chawal,meal,Indian,vegan,1,0,0,1,1,0,1.80,5.20
+2026-10-22,Thu,Penne arrabbiata,meal,Italian,vegan,0,1,0,1,2,1,5.61,8.10
+2026-10-22,Thu,Bean burrito bowl,meal,Mexican,vegan,1,1,0,2,2,0,5.37,14.31
+2026-10-22,Thu,Chana masala & roti,meal,Indian,vegan,1,1,0,2,2,0,4.79,13.50
+2026-10-22,Thu,Halloumi couscous salad,meal,Mediterranean,vegetarian,2,1,0,3,5,2,13.04,21.73
+2026-10-22,Thu,Palak paneer & roti,meal,Indian,vegetarian,4,2,0,6,7,1,18.50,31.50
+2026-10-22,Thu,Pesto pasta & roast veg,meal,Italian,vegetarian,0,1,0,1,1,0,3.56,8.41
+2026-10-22,Thu,Rajma chawal,meal,Indian,vegan,1,0,0,1,1,0,1.77,5.20
+2026-10-22,Thu,Sambar rice & beans poriyal,meal,Indian,vegan,1,0,1,2,2,0,6.22,16.64
+2026-10-23,Fri,Home-style dal & rice kit,box,Indian,vegan,0,1,0,1,1,0,2.29,6.00
+2026-10-23,Fri,Penne arrabbiata,meal,Italian,vegan,1,0,0,1,3,2,6.46,5.40
+2026-10-23,Fri,Chana masala & roti,meal,Indian,vegan,2,0,0,2,3,1,6.54,10.80
+2026-10-23,Fri,Curd rice with pickle,meal,Indian,vegetarian,0,2,0,2,4,2,7.89,13.50
+2026-10-23,Fri,Dal tadka & jeera rice,meal,Indian,vegan,0,0,1,1,1,0,4.60,11.00
+2026-10-23,Fri,Halloumi couscous salad,meal,Mediterranean,vegetarian,4,2,0,6,7,1,19.61,31.50
+2026-10-23,Fri,Moong dal khichdi with ghee,meal,Indian,vegetarian,1,1,0,2,3,1,6.40,12.00
+2026-10-26,Mon,Vegetable khichdi kit,box,Indian,vegan,0,1,0,1,1,0,2.41,6.00
+2026-10-26,Mon,"Aloo gobi, dal & roti",meal,Indian,vegan,1,1,0,2,3,1,8.34,14.50
+2026-10-26,Mon,Bean burrito bowl,meal,Mexican,vegan,1,0,0,1,1,0,2.28,5.90
+2026-10-26,Mon,Chana masala & roti,meal,Indian,vegan,9,5,0,14,14,0,32.32,76.50
+2026-10-26,Mon,Dal tadka & jeera rice,meal,Indian,vegan,2,0,0,2,2,0,3.88,10.00
+2026-10-26,Mon,Falafel & hummus bowl,meal,Mediterranean,vegan,2,0,0,2,2,0,4.17,11.70
+2026-10-26,Mon,Thai green curry & rice,meal,Thai,vegan,3,0,0,3,4,1,8.43,18.29
+2026-10-26,Mon,Kadhi chawal,meal,Indian,vegetarian,0,1,0,1,1,0,2.69,7.50
+2026-10-26,Mon,Veg hakka noodles,meal,Chinese,vegan,0,1,0,1,2,1,5.17,7.84
+2026-10-26,Mon,Palak paneer & roti,meal,Indian,vegetarian,1,0,0,1,2,1,4.82,6.20
+2026-10-26,Mon,Pesto pasta & roast veg,meal,Italian,vegetarian,1,0,0,1,1,0,2.43,5.90
+2026-10-26,Mon,Rajma chawal,meal,Indian,vegan,1,0,0,1,1,0,1.82,5.20
+2026-10-27,Tue,Home-style dal & rice kit,box,Indian,vegan,0,1,0,1,1,0,2.48,6.00
+2026-10-27,Tue,"Aloo gobi, dal & roti",meal,Indian,vegan,1,1,0,2,2,0,5.81,14.50
+2026-10-27,Tue,Curd rice with pickle,meal,Indian,vegetarian,1,0,0,1,2,1,3.71,4.50
+2026-10-27,Tue,Dal tadka & jeera rice,meal,Indian,vegan,2,0,0,2,3,1,5.34,10.00
+2026-10-27,Tue,Kadhi chawal,meal,Indian,vegetarian,1,0,0,1,1,0,1.85,5.00
+2026-10-27,Tue,Moong dal khichdi with ghee,meal,Indian,vegetarian,10,4,0,14,15,1,30.12,72.60
+2026-10-27,Tue,Rajma chawal,meal,Indian,vegan,3,1,0,4,5,1,10.88,23.40
+2026-10-27,Tue,Sambar rice & beans poriyal,meal,Indian,vegan,2,1,0,3,5,2,10.40,18.20
+2026-10-28,Wed,Home-style dal & rice kit,box,Indian,vegan,0,1,0,1,1,0,2.41,6.00
+2026-10-28,Wed,Vegetable khichdi kit,box,Indian,vegan,0,1,0,1,1,0,2.19,6.00
+2026-10-28,Wed,"Aloo gobi, dal & roti",meal,Indian,vegan,0,1,0,1,2,1,5.93,8.70
+2026-10-28,Wed,Penne arrabbiata,meal,Italian,vegan,1,0,0,1,2,1,4.40,5.40
+2026-10-28,Wed,Bean burrito bowl,meal,Mexican,vegan,1,0,0,1,2,1,4.94,5.90
+2026-10-28,Wed,Chana masala & roti,meal,Indian,vegan,1,0,0,1,2,1,4.32,5.40
+2026-10-28,Wed,Curd rice with pickle,meal,Indian,vegetarian,2,0,0,2,2,0,3.51,9.00
+2026-10-28,Wed,Falafel & hummus bowl,meal,Mediterranean,vegan,1,0,0,1,1,0,2.10,6.00
+2026-10-28,Wed,Thai green curry & rice,meal,Thai,vegan,9,4,0,13,13,0,36.65,69.20
+2026-10-28,Wed,Kadhi chawal,meal,Indian,vegetarian,0,1,0,1,2,1,4.57,7.50
+2026-10-28,Wed,Moong dal khichdi with ghee,meal,Indian,vegetarian,2,0,0,2,3,1,5.93,9.60
+2026-10-28,Wed,Rajma chawal,meal,Indian,vegan,1,0,0,1,1,0,2.00,5.20
+2026-10-29,Thu,Home-style dal & rice kit,box,Indian,vegan,1,0,0,1,1,0,1.48,4.00
+2026-10-29,Thu,"Aloo gobi, dal & roti",meal,Indian,vegan,9,6,0,15,15,0,41.81,86.20
+2026-10-29,Thu,Chana masala & roti,meal,Indian,vegan,1,0,0,1,3,2,6.05,5.40
+2026-10-29,Thu,Curd rice with pickle,meal,Indian,vegetarian,0,2,0,2,2,0,5.45,13.50
+2026-10-29,Thu,Falafel & hummus bowl,meal,Mediterranean,vegan,3,0,0,3,4,1,9.59,18.00
+2026-10-29,Thu,Moong dal khichdi with ghee,meal,Indian,vegetarian,0,1,0,1,1,0,2.61,7.20
+2026-10-29,Thu,Rajma chawal,meal,Indian,vegan,1,1,0,2,2,0,5.02,13.00
+2026-10-30,Fri,Home-style dal & rice kit,box,Indian,vegan,0,1,0,1,1,0,2.12,6.00
+2026-10-30,Fri,Vegetable khichdi kit,box,Indian,vegan,0,1,0,1,1,0,2.41,6.00
+2026-10-30,Fri,Tomato basil pasta kit,box,Italian,vegan,1,0,0,1,1,0,1.46,4.20
+2026-10-30,Fri,Tofu stir-fry noodle kit,box,Chinese,vegan,1,0,0,1,1,0,1.99,5.00
+2026-10-30,Fri,"Aloo gobi, dal & roti",meal,Indian,vegan,1,0,0,1,1,0,2.25,5.80
+2026-10-30,Fri,Penne arrabbiata,meal,Italian,vegan,4,0,0,4,4,0,9.01,21.60
+2026-10-30,Fri,Bean burrito bowl,meal,Mexican,vegan,1,1,0,2,3,1,8.56,14.75
+2026-10-30,Fri,Curd rice with pickle,meal,Indian,vegetarian,0,1,0,1,2,1,4.42,6.75
+2026-10-30,Fri,Falafel & hummus bowl,meal,Mediterranean,vegan,1,1,0,2,3,1,7.45,15.00
+2026-10-30,Fri,Thai green curry & rice,meal,Thai,vegan,1,1,0,2,4,2,10.09,15.50
+2026-10-30,Fri,Halloumi couscous salad,meal,Mediterranean,vegetarian,0,1,0,1,1,0,3.33,9.45
+2026-10-30,Fri,Moong dal khichdi with ghee,meal,Indian,vegetarian,1,2,0,3,3,0,6.93,19.20
+2026-10-30,Fri,Pesto pasta & roast veg,meal,Italian,vegetarian,8,4,0,12,12,0,32.90,63.00
+2026-10-30,Fri,Sambar rice & beans poriyal,meal,Indian,vegan,1,0,0,1,1,0,1.92,5.20
+2026-11-02,Mon,Vegetable khichdi kit,box,Indian,vegan,0,1,0,1,1,0,2.05,6.00
+2026-11-02,Mon,Tofu stir-fry noodle kit,box,Chinese,vegan,0,1,0,1,1,0,2.88,7.50
+2026-11-02,Mon,"Aloo gobi, dal & roti",meal,Indian,vegan,1,0,0,1,1,0,2.43,5.80
+2026-11-02,Mon,Chana masala & roti,meal,Indian,vegan,1,0,0,1,1,0,1.97,5.40
+2026-11-02,Mon,Dal tadka & jeera rice,meal,Indian,vegan,1,0,0,1,3,2,6.13,5.00
+2026-11-02,Mon,Thai green curry & rice,meal,Thai,vegan,1,0,0,1,1,0,2.21,6.20
+2026-11-02,Mon,Palak paneer & roti,meal,Indian,vegetarian,1,0,0,1,1,0,2.22,6.20
+2026-11-02,Mon,Rajma chawal,meal,Indian,vegan,2,0,0,2,2,0,3.88,9.70
+2026-11-02,Mon,Sambar rice & beans poriyal,meal,Indian,vegan,11,5,0,16,16,0,34.49,83.25
+2026-11-03,Tue,Home-style dal & rice kit,box,Indian,vegan,0,0,1,1,1,0,3.55,8.36
+2026-11-03,Tue,Paneer butter masala kit,box,Indian,vegetarian,1,0,0,1,1,0,1.91,5.50
+2026-11-03,Tue,Bean taco kit,box,Mexican,vegan,1,0,0,1,1,0,1.94,4.80
+2026-11-03,Tue,"Aloo gobi, dal & roti",meal,Indian,vegan,0,2,0,2,3,1,8.01,16.96
+2026-11-03,Tue,Bean burrito bowl,meal,Mexican,vegan,0,0,1,1,1,0,5.00,12.33
+2026-11-03,Tue,Chana masala & roti,meal,Indian,vegan,2,0,0,2,3,1,6.28,10.80
+2026-11-03,Tue,Dal tadka & jeera rice,meal,Indian,vegan,1,0,0,1,1,0,2.03,4.50
+2026-11-03,Tue,Falafel & hummus bowl,meal,Mediterranean,vegan,0,0,1,1,1,0,4.56,13.20
+2026-11-03,Tue,Thai green curry & rice,meal,Thai,vegan,1,0,0,1,2,1,4.56,6.20
+2026-11-03,Tue,Kadhi chawal,meal,Indian,vegetarian,11,5,0,16,16,0,38.34,83.25
+2026-11-03,Tue,Moong dal khichdi with ghee,meal,Indian,vegetarian,0,1,0,1,1,0,2.58,7.20
+2026-11-03,Tue,Veg hakka noodles,meal,Chinese,vegan,1,0,0,1,1,0,2.31,5.50
+2026-11-03,Tue,Sambar rice & beans poriyal,meal,Indian,vegan,1,1,0,2,2,0,4.88,12.74
+2026-11-04,Wed,Vegetable khichdi kit,box,Indian,vegan,0,1,0,1,1,0,2.36,6.00
+2026-11-04,Wed,Tomato basil pasta kit,box,Italian,vegan,1,0,0,1,1,0,1.76,4.20
+2026-11-04,Wed,Bean taco kit,box,Mexican,vegan,0,2,0,2,2,0,5.98,14.40
+2026-11-04,Wed,Penne arrabbiata,meal,Italian,vegan,2,0,1,3,4,1,11.71,22.68
+2026-11-04,Wed,Bean burrito bowl,meal,Mexican,vegan,0,0,1,1,3,2,10.02,12.98
+2026-11-04,Wed,Dal tadka & jeera rice,meal,Indian,vegan,2,0,0,2,3,1,5.29,10.00
+2026-11-04,Wed,Falafel & hummus bowl,meal,Mediterranean,vegan,12,6,0,18,19,1,45.60,96.75
+2026-11-04,Wed,Thai green curry & rice,meal,Thai,vegan,1,0,0,1,2,1,4.67,6.20
+2026-11-04,Wed,Moong dal khichdi with ghee,meal,Indian,vegetarian,1,0,0,1,3,2,5.03,4.56
+2026-11-04,Wed,Veg hakka noodles,meal,Chinese,vegan,3,0,0,3,3,0,5.82,16.22
+2026-11-04,Wed,Rajma chawal,meal,Indian,vegan,1,0,0,1,1,0,1.82,4.94
+2026-11-04,Wed,Sambar rice & beans poriyal,meal,Indian,vegan,0,1,0,1,1,0,3.07,7.80
+2026-11-04,Wed,Tofu fried rice,meal,Chinese,vegan,1,1,0,2,2,0,4.94,13.72
+2026-11-05,Thu,Home-style dal & rice kit,box,Indian,vegan,2,0,0,2,2,0,2.94,8.00
+2026-11-05,Thu,Paneer butter masala kit,box,Indian,vegetarian,1,0,0,1,1,0,2.03,5.50
+2026-11-05,Thu,"Aloo gobi, dal & roti",meal,Indian,vegan,2,3,0,5,5,0,13.85,37.70
+2026-11-05,Thu,Penne arrabbiata,meal,Italian,vegan,2,0,0,2,4,2,8.76,10.80
+2026-11-05,Thu,Chana masala & roti,meal,Indian,vegan,2,0,0,2,2,0,4.08,9.90
+2026-11-05,Thu,Dal tadka & jeera rice,meal,Indian,vegan,2,0,0,2,2,0,3.74,10.00
+2026-11-05,Thu,Thai green curry & rice,meal,Thai,vegan,1,1,0,2,3,1,7.75,14.72
+2026-11-05,Thu,Halloumi couscous salad,meal,Mediterranean,vegetarian,1,1,0,2,2,0,5.87,15.75
+2026-11-05,Thu,Kadhi chawal,meal,Indian,vegetarian,0,0,1,1,1,0,4.46,11.00
+2026-11-05,Thu,Moong dal khichdi with ghee,meal,Indian,vegetarian,1,2,1,4,4,0,12.41,29.76
+2026-11-05,Thu,Palak paneer & roti,meal,Indian,vegetarian,11,5,1,17,18,1,53.95,96.21
+2026-11-05,Thu,Pesto pasta & roast veg,meal,Italian,vegetarian,2,0,0,2,3,1,6.17,11.80
+2026-11-05,Thu,Rajma chawal,meal,Indian,vegan,1,0,0,1,1,0,2.18,4.94
+2026-11-05,Thu,Sambar rice & beans poriyal,meal,Indian,vegan,0,2,0,2,4,2,10.31,15.21
+2026-11-06,Fri,Vegetable khichdi kit,box,Indian,vegan,2,0,0,2,2,0,3.19,8.00
+2026-11-06,Fri,Paneer butter masala kit,box,Indian,vegetarian,0,2,0,2,2,0,5.72,16.50
+2026-11-06,Fri,Tomato basil pasta kit,box,Italian,vegan,2,0,0,2,2,0,3.36,8.40
+2026-11-06,Fri,"Aloo gobi, dal & roti",meal,Indian,vegan,1,0,0,1,2,1,4.09,5.80
+2026-11-06,Fri,Penne arrabbiata,meal,Italian,vegan,1,0,0,1,1,0,2.04,4.50
+2026-11-06,Fri,Bean burrito bowl,meal,Mexican,vegan,1,0,0,1,1,0,2.31,5.90
+2026-11-06,Fri,Dal tadka & jeera rice,meal,Indian,vegan,0,1,0,1,1,0,2.61,7.50
+2026-11-06,Fri,Falafel & hummus bowl,meal,Mediterranean,vegan,1,0,0,1,2,1,4.66,6.00
+2026-11-06,Fri,Halloumi couscous salad,meal,Mediterranean,vegetarian,1,0,0,1,1,0,2.31,6.30
+2026-11-06,Fri,Veg hakka noodles,meal,Chinese,vegan,1,0,0,1,2,1,4.26,5.50
+2026-11-06,Fri,Palak paneer & roti,meal,Indian,vegetarian,2,0,0,2,3,1,6.42,12.40
+2026-11-06,Fri,Pesto pasta & roast veg,meal,Italian,vegetarian,1,1,0,2,3,1,7.22,14.75
+2026-11-06,Fri,Veggie quesadilla,meal,Mexican,vegetarian,11,5,0,16,16,0,36.05,83.25
+2026-11-06,Fri,Sambar rice & beans poriyal,meal,Indian,vegan,1,0,0,1,2,1,3.69,5.20
+2026-11-09,Mon,Vegetable khichdi kit,box,Indian,vegan,0,1,0,1,1,0,2.41,6.00
+2026-11-09,Mon,Tomato basil pasta kit,box,Italian,vegan,1,2,0,3,3,0,6.05,16.80
+2026-11-09,Mon,Tofu stir-fry noodle kit,box,Chinese,vegan,2,0,0,2,2,0,3.48,10.00
+2026-11-09,Mon,Bean taco kit,box,Mexican,vegan,1,0,0,1,1,0,1.82,4.80
+2026-11-09,Mon,Penne arrabbiata,meal,Italian,vegan,1,1,0,2,2,0,4.68,12.69
+2026-11-09,Mon,Curd rice with pickle,meal,Indian,vegetarian,1,0,0,1,1,0,1.56,4.05
+2026-11-09,Mon,Dal tadka & jeera rice,meal,Indian,vegan,17,7,0,24,25,1,57.88,125.00
+2026-11-09,Mon,Thai green curry & rice,meal,Thai,vegan,0,1,0,1,2,1,6.36,9.30
+2026-11-09,Mon,Kadhi chawal,meal,Indian,vegetarian,1,1,1,3,4,1,11.92,21.65
+2026-11-09,Mon,Veg hakka noodles,meal,Chinese,vegan,1,0,0,1,2,1,3.97,5.50
+2026-11-09,Mon,Palak paneer & roti,meal,Indian,vegetarian,0,1,0,1,2,1,5.56,9.30
+2026-11-09,Mon,Sambar rice & beans poriyal,meal,Indian,vegan,1,0,0,1,3,2,6.15,5.20
+2026-11-10,Tue,Bean taco kit,box,Mexican,vegan,1,0,0,1,1,0,1.75,4.80
+2026-11-10,Tue,Chana masala & roti,meal,Indian,vegan,4,2,0,6,6,0,14.91,34.20
+2026-11-10,Tue,Curd rice with pickle,meal,Indian,vegetarian,1,0,0,1,2,1,3.34,4.50
+2026-11-10,Tue,Dal tadka & jeera rice,meal,Indian,vegan,1,0,0,1,1,0,2.04,5.00
+2026-11-10,Tue,Halloumi couscous salad,meal,Mediterranean,vegetarian,1,0,0,1,3,2,7.91,6.30
+2026-11-10,Tue,Moong dal khichdi with ghee,meal,Indian,vegetarian,0,1,0,1,1,0,2.60,7.20
+2026-11-10,Tue,Veg hakka noodles,meal,Chinese,vegan,1,0,0,1,3,2,6.11,5.50
+2026-11-10,Tue,Palak paneer & roti,meal,Indian,vegetarian,11,6,0,17,17,0,42.26,90.00
+2026-11-10,Tue,Sambar rice & beans poriyal,meal,Indian,vegan,0,2,0,2,4,2,9.57,15.60
+2026-11-10,Tue,Tofu fried rice,meal,Chinese,vegan,1,0,0,1,3,2,6.91,5.60
+2026-11-11,Wed,Home-style dal & rice kit,box,Indian,vegan,0,1,0,1,1,0,2.10,6.00
+2026-11-11,Wed,Vegetable khichdi kit,box,Indian,vegan,1,0,0,1,1,0,1.48,4.00
+2026-11-11,Wed,Penne arrabbiata,meal,Italian,vegan,15,6,0,21,21,0,52.87,108.00
+2026-11-11,Wed,Chana masala & roti,meal,Indian,vegan,2,1,0,3,4,1,9.97,18.90
+2026-11-11,Wed,Curd rice with pickle,meal,Indian,vegetarian,1,1,0,2,2,0,4.65,11.25
+2026-11-11,Wed,Kadhi chawal,meal,Indian,vegetarian,0,1,0,1,3,2,6.11,7.50
+2026-11-11,Wed,Moong dal khichdi with ghee,meal,Indian,vegetarian,1,0,0,1,2,1,3.75,4.80
+2026-11-11,Wed,Veg hakka noodles,meal,Chinese,vegan,0,2,0,2,2,0,5.61,16.50
+2026-11-11,Wed,Palak paneer & roti,meal,Indian,vegetarian,1,0,0,1,2,1,4.25,6.20
+2026-11-11,Wed,Sambar rice & beans poriyal,meal,Indian,vegan,0,1,0,1,1,0,3.05,7.80
+2026-11-12,Thu,"Aloo gobi, dal & roti",meal,Indian,vegan,1,1,0,2,2,0,5.99,14.50
+2026-11-12,Thu,Chana masala & roti,meal,Indian,vegan,2,0,0,2,2,0,4.38,10.80
+2026-11-12,Thu,Dal tadka & jeera rice,meal,Indian,vegan,2,0,0,2,4,2,7.61,10.00
+2026-11-12,Thu,Falafel & hummus bowl,meal,Mediterranean,vegan,1,0,0,1,1,0,2.23,6.00
+2026-11-12,Thu,Halloumi couscous salad,meal,Mediterranean,vegetarian,1,1,0,2,4,2,9.91,15.75
+2026-11-12,Thu,Kadhi chawal,meal,Indian,vegetarian,11,6,0,17,17,0,35.50,90.00
+2026-11-12,Thu,Veg hakka noodles,meal,Chinese,vegan,1,0,0,1,2,1,4.24,5.50
+2026-11-12,Thu,Palak paneer & roti,meal,Indian,vegetarian,1,0,0,1,1,0,2.47,6.20
+2026-11-12,Thu,Rajma chawal,meal,Indian,vegan,2,0,0,2,2,0,3.78,10.40
+2026-11-12,Thu,Sambar rice & beans poriyal,meal,Indian,vegan,4,0,0,4,4,0,8.26,18.00
+2026-11-13,Fri,Vegetable khichdi kit,box,Indian,vegan,1,0,0,1,1,0,1.40,4.00
+2026-11-13,Fri,Paneer butter masala kit,box,Indian,vegetarian,1,0,1,2,2,0,6.10,17.60
+2026-11-13,Fri,Tomato basil pasta kit,box,Italian,vegan,1,1,0,2,2,0,4.38,10.50
+2026-11-13,Fri,Tofu stir-fry noodle kit,box,Chinese,vegan,1,0,0,1,1,0,1.90,5.00
+2026-11-13,Fri,Bean burrito bowl,meal,Mexican,vegan,15,6,0,21,22,1,54.87,108.00
+2026-11-13,Fri,Chana masala & roti,meal,Indian,vegan,0,1,0,1,1,0,3.34,8.10
+2026-11-13,Fri,Dal tadka & jeera rice,meal,Indian,vegan,0,1,1,2,2,0,7.30,18.50
+2026-11-13,Fri,Falafel & hummus bowl,meal,Mediterranean,vegan,1,0,0,1,2,1,4.70,6.00
+2026-11-13,Fri,Kadhi chawal,meal,Indian,vegetarian,1,0,0,1,2,1,4.18,5.00
+2026-11-13,Fri,Palak paneer & roti,meal,Indian,vegetarian,2,0,0,2,3,1,6.39,12.40
+2026-11-13,Fri,Pesto pasta & roast veg,meal,Italian,vegetarian,1,1,0,2,2,0,5.29,14.75
+2026-11-13,Fri,Rajma chawal,meal,Indian,vegan,1,0,0,1,2,1,3.95,5.20
+2026-11-13,Fri,Sambar rice & beans poriyal,meal,Indian,vegan,2,0,0,2,2,0,3.90,10.40
+2026-11-13,Fri,Tofu fried rice,meal,Chinese,vegan,1,0,0,1,1,0,1.91,5.60
+2026-11-16,Mon,Home-style dal & rice kit,box,Indian,vegan,0,1,0,1,1,0,2.14,6.00
+2026-11-16,Mon,"Aloo gobi, dal & roti",meal,Indian,vegan,1,1,1,3,4,1,13.23,27.26
+2026-11-16,Mon,Penne arrabbiata,meal,Italian,vegan,1,0,0,1,1,0,2.21,5.40
+2026-11-16,Mon,Curd rice with pickle,meal,Indian,vegetarian,0,1,0,1,2,1,4.13,6.75
+2026-11-16,Mon,Thai green curry & rice,meal,Thai,vegan,0,1,0,1,3,2,7.71,9.30
+2026-11-16,Mon,Halloumi couscous salad,meal,Mediterranean,vegetarian,1,0,0,1,1,0,2.57,6.30
+2026-11-16,Mon,Moong dal khichdi with ghee,meal,Indian,vegetarian,1,0,0,1,1,0,1.77,4.80
+2026-11-16,Mon,Veggie quesadilla,meal,Mexican,vegetarian,1,0,0,1,1,0,2.30,5.60
+2026-11-16,Mon,Rajma chawal,meal,Indian,vegan,16,6,1,23,23,0,50.52,123.94
+2026-11-16,Mon,Sambar rice & beans poriyal,meal,Indian,vegan,0,1,0,1,1,0,3.06,7.80
+2026-11-17,Tue,Vegetable khichdi kit,box,Indian,vegan,0,1,0,1,1,0,2.30,6.00
+2026-11-17,Tue,Tofu stir-fry noodle kit,box,Chinese,vegan,1,0,0,1,1,0,1.85,5.00
+2026-11-17,Tue,"Aloo gobi, dal & roti",meal,Indian,vegan,5,0,0,5,5,0,10.39,22.50
+2026-11-17,Tue,Penne arrabbiata,meal,Italian,vegan,2,0,0,2,2,0,4.22,10.80
+2026-11-17,Tue,Chana masala & roti,meal,Indian,vegan,1,0,0,1,2,1,4.48,5.40
+2026-11-17,Tue,Curd rice with pickle,meal,Indian,vegetarian,11,6,0,17,19,2,37.09,90.00
+2026-11-17,Tue,Dal tadka & jeera rice,meal,Indian,vegan,0,1,0,1,1,0,2.75,7.50
+2026-11-17,Tue,Falafel & hummus bowl,meal,Mediterranean,vegan,0,1,0,1,1,0,3.09,9.00
+2026-11-17,Tue,Veg hakka noodles,meal,Chinese,vegan,1,1,0,2,2,0,5.05,13.75
+2026-11-17,Tue,Rajma chawal,meal,Indian,vegan,0,1,0,1,1,0,2.95,7.80
+2026-11-17,Tue,Sambar rice & beans poriyal,meal,Indian,vegan,0,0,1,1,1,0,4.65,11.44
+2026-11-17,Tue,Tofu fried rice,meal,Chinese,vegan,1,0,0,1,3,2,6.38,5.60
+2026-11-18,Wed,Vegetable khichdi kit,box,Indian,vegan,1,0,0,1,1,0,1.44,4.00
+2026-11-18,Wed,Paneer butter masala kit,box,Indian,vegetarian,2,0,0,2,2,0,4.12,11.00
+2026-11-18,Wed,Tofu stir-fry noodle kit,box,Chinese,vegan,0,1,0,1,1,0,2.76,7.50
+2026-11-18,Wed,"Aloo gobi, dal & roti",meal,Indian,vegan,3,0,0,3,4,1,8.44,17.40
+2026-11-18,Wed,Penne arrabbiata,meal,Italian,vegan,1,0,0,1,2,1,4.53,5.40
+2026-11-18,Wed,Chana masala & roti,meal,Indian,vegan,1,0,0,1,1,0,2.22,5.40
+2026-11-18,Wed,Curd rice with pickle,meal,Indian,vegetarian,0,1,0,1,1,0,2.45,6.75
+2026-11-18,Wed,Falafel & hummus bowl,meal,Mediterranean,vegan,1,1,0,2,2,0,5.52,15.00
+2026-11-18,Wed,Kadhi chawal,meal,Indian,vegetarian,1,0,0,1,2,1,4.16,5.00
+2026-11-18,Wed,Veg hakka noodles,meal,Chinese,vegan,16,6,0,22,22,0,49.51,112.50
+2026-11-18,Wed,Palak paneer & roti,meal,Indian,vegetarian,1,0,0,1,1,0,2.13,6.20
+2026-11-18,Wed,Rajma chawal,meal,Indian,vegan,0,1,0,1,2,1,5.43,7.80
+2026-11-18,Wed,Sambar rice & beans poriyal,meal,Indian,vegan,1,0,0,1,2,1,3.86,5.20
+2026-11-19,Thu,Vegetable khichdi kit,box,Indian,vegan,0,1,0,1,1,0,2.12,6.00
+2026-11-19,Thu,Paneer butter masala kit,box,Indian,vegetarian,0,1,0,1,1,0,2.85,8.25
+2026-11-19,Thu,Tofu stir-fry noodle kit,box,Chinese,vegan,2,0,0,2,2,0,3.64,10.00
+2026-11-19,Thu,"Aloo gobi, dal & roti",meal,Indian,vegan,1,0,0,1,2,1,4.71,5.80
+2026-11-19,Thu,Penne arrabbiata,meal,Italian,vegan,1,0,0,1,2,1,4.05,5.40
+2026-11-19,Thu,Dal tadka & jeera rice,meal,Indian,vegan,7,1,0,8,8,0,14.63,39.37
+2026-11-19,Thu,Kadhi chawal,meal,Indian,vegetarian,2,0,0,2,3,1,5.55,10.00
+2026-11-19,Thu,Moong dal khichdi with ghee,meal,Indian,vegetarian,0,2,0,2,4,2,9.11,14.04
+2026-11-19,Thu,Palak paneer & roti,meal,Indian,vegetarian,12,6,0,18,18,0,52.23,96.20
+2026-11-19,Thu,Pesto pasta & roast veg,meal,Italian,vegetarian,1,0,0,1,1,0,2.24,5.90
+2026-11-19,Thu,Sambar rice & beans poriyal,meal,Indian,vegan,2,0,0,2,2,0,3.99,10.14
+2026-11-19,Thu,Tofu fried rice,meal,Chinese,vegan,0,1,0,1,3,2,7.13,7.98
+2026-11-20,Fri,Vegetable khichdi kit,box,Indian,vegan,1,0,0,1,1,0,1.68,4.00
+2026-11-20,Fri,Tomato basil pasta kit,box,Italian,vegan,1,1,0,2,2,0,4.30,10.50
+2026-11-20,Fri,"Aloo gobi, dal & roti",meal,Indian,vegan,0,2,0,2,2,0,7.22,17.40
+2026-11-20,Fri,Bean burrito bowl,meal,Mexican,vegan,1,0,0,1,1,0,2.22,5.90
+2026-11-20,Fri,Dal tadka & jeera rice,meal,Indian,vegan,0,1,0,1,2,1,4.96,7.50
+2026-11-20,Fri,Falafel & hummus bowl,meal,Mediterranean,vegan,6,1,0,7,8,1,20.21,37.50
+2026-11-20,Fri,Thai green curry & rice,meal,Thai,vegan,1,0,0,1,3,2,6.54,6.20
+2026-11-20,Fri,Halloumi couscous salad,meal,Mediterranean,vegetarian,11,6,0,17,18,1,45.31,90.00
+2026-11-20,Fri,Kadhi chawal,meal,Indian,vegetarian,3,0,0,3,4,1,8.21,15.00
+2026-11-20,Fri,Rajma chawal,meal,Indian,vegan,1,0,1,2,3,1,8.54,16.64
+2026-11-20,Fri,Sambar rice & beans poriyal,meal,Indian,vegan,1,1,0,2,3,1,6.61,13.00
+2026-11-23,Mon,Home-style dal & rice kit,box,Indian,vegan,1,0,0,1,1,0,1.37,4.00
+2026-11-23,Mon,Vegetable khichdi kit,box,Indian,vegan,1,0,0,1,1,0,1.39,4.00
+2026-11-23,Mon,Tomato basil pasta kit,box,Italian,vegan,1,0,0,1,1,0,1.55,4.20
+2026-11-23,Mon,Bean burrito bowl,meal,Mexican,vegan,0,1,0,1,1,0,3.22,8.85
+2026-11-23,Mon,Chana masala & roti,meal,Indian,vegan,17,6,0,23,23,0,48.06,118.35
+2026-11-23,Mon,Thai green curry & rice,meal,Thai,vegan,1,0,0,1,2,1,4.91,6.20
+2026-11-23,Mon,Halloumi couscous salad,meal,Mediterranean,vegetarian,1,0,0,1,1,0,2.22,6.30
+2026-11-23,Mon,Veg hakka noodles,meal,Chinese,vegan,2,0,0,2,3,1,6.08,11.00
+2026-11-23,Mon,Veggie quesadilla,meal,Mexican,vegetarian,1,1,0,2,3,1,6.89,14.00
+2026-11-23,Mon,Rajma chawal,meal,Indian,vegan,0,2,0,2,2,0,6.42,15.60
+2026-11-24,Tue,Home-style dal & rice kit,box,Indian,vegan,2,0,0,2,2,0,3.28,8.00
+2026-11-24,Tue,Vegetable khichdi kit,box,Indian,vegan,1,0,0,1,1,0,1.52,4.00
+2026-11-24,Tue,Paneer butter masala kit,box,Indian,vegetarian,0,1,0,1,1,0,3.45,8.25
+2026-11-24,Tue,Tomato basil pasta kit,box,Italian,vegan,0,1,0,1,1,0,2.26,6.30
+2026-11-24,Tue,Penne arrabbiata,meal,Italian,vegan,2,0,0,2,3,1,6.16,10.80
+2026-11-24,Tue,Bean burrito bowl,meal,Mexican,vegan,1,0,0,1,3,2,6.96,5.90
+2026-11-24,Tue,Chana masala & roti,meal,Indian,vegan,1,0,0,1,2,1,3.82,5.40
+2026-11-24,Tue,Dal tadka & jeera rice,meal,Indian,vegan,0,1,0,1,1,0,2.93,7.50
+2026-11-24,Tue,Falafel & hummus bowl,meal,Mediterranean,vegan,2,0,0,2,4,2,8.68,12.00
+2026-11-24,Tue,Thai green curry & rice,meal,Thai,vegan,1,2,0,3,3,0,9.56,24.80
+2026-11-24,Tue,Moong dal khichdi with ghee,meal,Indian,vegetarian,11,6,0,17,19,2,42.81,90.45
+2026-11-24,Tue,Veg hakka noodles,meal,Chinese,vegan,1,0,0,1,2,1,3.78,5.50
+2026-11-24,Tue,Palak paneer & roti,meal,Indian,vegetarian,1,0,0,1,2,1,4.61,6.20
+2026-11-24,Tue,Sambar rice & beans poriyal,meal,Indian,vegan,6,0,0,6,6,0,10.97,27.00
+2026-11-25,Wed,Vegetable khichdi kit,box,Indian,vegan,0,1,0,1,1,0,2.08,6.00
+2026-11-25,Wed,Chana masala & roti,meal,Indian,vegan,2,0,0,2,2,0,4.37,10.80
+2026-11-25,Wed,Curd rice with pickle,meal,Indian,vegetarian,0,0,1,1,1,0,4.08,9.90
+2026-11-25,Wed,Dal tadka & jeera rice,meal,Indian,vegan,1,0,0,1,2,1,4.16,5.00
+2026-11-25,Wed,Thai green curry & rice,meal,Thai,vegan,18,5,0,23,25,2,67.95,116.45
+2026-11-25,Wed,Palak paneer & roti,meal,Indian,vegetarian,0,1,0,1,1,0,3.42,9.30
+2026-11-25,Wed,Veggie quesadilla,meal,Mexican,vegetarian,1,0,1,2,3,1,9.49,17.92
+2026-11-25,Wed,Rajma chawal,meal,Indian,vegan,0,2,0,2,2,0,5.79,15.60
+2026-11-25,Wed,Sambar rice & beans poriyal,meal,Indian,vegan,0,1,0,1,1,0,3.20,7.80
+2026-11-26,Thu,Tofu stir-fry noodle kit,box,Chinese,vegan,1,0,0,1,1,0,1.79,5.00
+2026-11-26,Thu,"Aloo gobi, dal & roti",meal,Indian,vegan,18,5,0,23,25,2,54.56,116.05
+2026-11-26,Thu,Penne arrabbiata,meal,Italian,vegan,0,1,0,1,1,0,2.77,8.10
+2026-11-26,Thu,Bean burrito bowl,meal,Mexican,vegan,1,0,0,1,1,0,2.07,5.90
+2026-11-26,Thu,Curd rice with pickle,meal,Indian,vegetarian,1,0,0,1,2,1,3.54,4.50
+2026-11-26,Thu,Falafel & hummus bowl,meal,Mediterranean,vegan,0,1,0,1,2,1,5.29,9.00
+2026-11-26,Thu,Thai green curry & rice,meal,Thai,vegan,1,0,0,1,2,1,5.06,6.20
+2026-11-26,Thu,Veg hakka noodles,meal,Chinese,vegan,0,1,0,1,1,0,2.91,8.25
+2026-11-26,Thu,Palak paneer & roti,meal,Indian,vegetarian,1,0,0,1,2,1,4.93,6.20
+2026-11-26,Thu,Rajma chawal,meal,Indian,vegan,1,1,0,2,4,2,8.96,13.00
+2026-11-27,Fri,Home-style dal & rice kit,box,Indian,vegan,0,1,0,1,1,0,2.19,6.00
+2026-11-27,Fri,Bean taco kit,box,Mexican,vegan,0,0,1,1,1,0,4.07,10.56
+2026-11-27,Fri,"Aloo gobi, dal & roti",meal,Indian,vegan,1,1,1,3,4,1,13.34,27.26
+2026-11-27,Fri,Penne arrabbiata,meal,Italian,vegan,1,0,0,1,1,0,2.12,5.40
+2026-11-27,Fri,Curd rice with pickle,meal,Indian,vegetarian,1,1,0,2,2,0,4.59,11.25
+2026-11-27,Fri,Dal tadka & jeera rice,meal,Indian,vegan,1,0,0,1,2,1,3.40,5.00
+2026-11-27,Fri,Halloumi couscous salad,meal,Mediterranean,vegetarian,1,1,0,2,2,0,5.56,15.75
+2026-11-27,Fri,Kadhi chawal,meal,Indian,vegetarian,1,0,0,1,2,1,3.71,5.00
+2026-11-27,Fri,Palak paneer & roti,meal,Indian,vegetarian,1,0,0,1,3,2,7.40,6.20
+2026-11-27,Fri,Pesto pasta & roast veg,meal,Italian,vegetarian,11,5,0,16,17,1,43.31,83.25
+2026-11-27,Fri,Rajma chawal,meal,Indian,vegan,1,0,0,1,2,1,4.21,5.20
+2026-11-27,Fri,Sambar rice & beans poriyal,meal,Indian,vegan,1,1,0,2,2,0,5.17,13.00
+2026-11-27,Fri,Tofu fried rice,meal,Chinese,vegan,6,0,0,6,7,1,14.63,27.00
+2026-11-30,Mon,Tomato basil pasta kit,box,Italian,vegan,1,0,0,1,1,0,1.56,3.99
+2026-11-30,Mon,Penne arrabbiata,meal,Italian,vegan,0,0,1,1,1,0,4.24,11.29
+2026-11-30,Mon,Dal tadka & jeera rice,meal,Indian,vegan,1,0,0,1,3,2,5.67,5.00
+2026-11-30,Mon,Falafel & hummus bowl,meal,Mediterranean,vegan,2,0,0,2,3,1,7.19,11.70
+2026-11-30,Mon,Moong dal khichdi with ghee,meal,Indian,vegetarian,1,0,0,1,2,1,3.32,4.80
+2026-11-30,Mon,Palak paneer & roti,meal,Indian,vegetarian,1,0,0,1,3,2,6.33,6.20
+2026-11-30,Mon,Rajma chawal,meal,Indian,vegan,5,0,0,5,5,0,10.86,22.50
+2026-11-30,Mon,Sambar rice & beans poriyal,meal,Indian,vegan,11,5,0,16,16,0,36.85,84.30
+2026-11-30,Mon,Tofu fried rice,meal,Chinese,vegan,1,0,0,1,1,0,1.95,5.60
+2026-12-01,Tue,Vegetable khichdi kit,box,Indian,vegan,1,0,0,1,1,0,1.62,4.00
+2026-12-01,Tue,Tofu stir-fry noodle kit,box,Chinese,vegan,1,1,0,2,2,0,5.09,12.50
+2026-12-01,Tue,"Aloo gobi, dal & roti",meal,Indian,vegan,0,1,0,1,1,0,3.59,8.70
+2026-12-01,Tue,Penne arrabbiata,meal,Italian,vegan,1,0,0,1,1,0,2.16,5.40
+2026-12-01,Tue,Chana masala & roti,meal,Indian,vegan,1,1,0,2,3,1,7.59,13.50
+2026-12-01,Tue,Curd rice with pickle,meal,Indian,vegetarian,2,0,1,3,4,1,8.75,18.90
+2026-12-01,Tue,Dal tadka & jeera rice,meal,Indian,vegan,5,0,1,6,6,0,14.88,33.50
+2026-12-01,Tue,Falafel & hummus bowl,meal,Mediterranean,vegan,0,1,0,1,1,0,3.75,9.00
+2026-12-01,Tue,Thai green curry & rice,meal,Thai,vegan,1,1,0,2,2,0,6.11,15.50
+2026-12-01,Tue,Halloumi couscous salad,meal,Mediterranean,vegetarian,1,0,0,1,2,1,5.14,6.30
+2026-12-01,Tue,Kadhi chawal,meal,Indian,vegetarian,12,4,0,16,16,0,32.38,81.50
+2026-12-01,Tue,Veg hakka noodles,meal,Chinese,vegan,0,1,0,1,3,2,7.16,8.25
+2026-12-01,Tue,Palak paneer & roti,meal,Indian,vegetarian,1,1,0,2,2,0,6.07,15.50
+2026-12-01,Tue,Veggie quesadilla,meal,Mexican,vegetarian,1,0,0,1,2,1,4.40,5.60
+2026-12-01,Tue,Rajma chawal,meal,Indian,vegan,3,2,0,5,6,1,14.79,31.20
+2026-12-01,Tue,Tofu fried rice,meal,Chinese,vegan,1,0,0,1,3,2,5.99,5.60
+2026-12-02,Wed,Vegetable khichdi kit,box,Indian,vegan,0,1,0,1,1,0,2.39,6.00
+2026-12-02,Wed,Paneer butter masala kit,box,Indian,vegetarian,0,1,0,1,1,0,3.35,8.25
+2026-12-02,Wed,"Aloo gobi, dal & roti",meal,Indian,vegan,1,1,0,2,4,2,10.70,14.50
+2026-12-02,Wed,Bean burrito bowl,meal,Mexican,vegan,2,0,0,2,2,0,4.49,11.80
+2026-12-02,Wed,Falafel & hummus bowl,meal,Mediterranean,vegan,17,4,0,21,21,0,55.94,105.00
+2026-12-02,Wed,Kadhi chawal,meal,Indian,vegetarian,1,0,0,1,1,0,1.94,5.00
+2026-12-02,Wed,Veg hakka noodles,meal,Chinese,vegan,1,0,0,1,1,0,1.94,5.50
+2026-12-03,Thu,Vegetable khichdi kit,box,Indian,vegan,1,0,0,1,1,0,1.50,4.00
+2026-12-03,Thu,Tofu stir-fry noodle kit,box,Chinese,vegan,0,1,0,1,1,0,2.65,7.50
+2026-12-03,Thu,Bean taco kit,box,Mexican,vegan,1,0,0,1,1,0,1.65,4.80
+2026-12-03,Thu,"Aloo gobi, dal & roti",meal,Indian,vegan,0,1,0,1,1,0,3.33,8.70
+2026-12-03,Thu,Chana masala & roti,meal,Indian,vegan,5,1,0,6,7,1,14.01,30.60
+2026-12-03,Thu,Dal tadka & jeera rice,meal,Indian,vegan,0,1,0,1,1,0,3.10,7.50
+2026-12-03,Thu,Thai green curry & rice,meal,Thai,vegan,2,0,0,2,3,1,6.54,12.40
+2026-12-03,Thu,Kadhi chawal,meal,Indian,vegetarian,1,0,0,1,1,0,1.82,5.00
+2026-12-03,Thu,Palak paneer & roti,meal,Indian,vegetarian,12,4,0,16,16,0,40.54,82.70
+2026-12-03,Thu,Rajma chawal,meal,Indian,vegan,1,0,0,1,1,0,1.91,5.20
+2026-12-03,Thu,Tofu fried rice,meal,Chinese,vegan,1,0,0,1,1,0,2.17,5.60
+2026-12-04,Fri,Home-style dal & rice kit,box,Indian,vegan,1,0,0,1,1,0,1.40,4.00
+2026-12-04,Fri,Tomato basil pasta kit,box,Italian,vegan,1,0,0,1,1,0,1.62,3.78
+2026-12-04,Fri,"Aloo gobi, dal & roti",meal,Indian,vegan,2,1,0,3,3,0,8.52,20.30
+2026-12-04,Fri,Penne arrabbiata,meal,Italian,vegan,6,0,0,6,6,0,12.25,27.90
+2026-12-04,Fri,Bean burrito bowl,meal,Mexican,vegan,2,0,0,2,2,0,4.88,11.21
+2026-12-04,Fri,Chana masala & roti,meal,Indian,vegan,1,1,0,2,2,0,4.66,12.96
+2026-12-04,Fri,Curd rice with pickle,meal,Indian,vegetarian,1,0,0,1,2,1,3.76,4.50
+2026-12-04,Fri,Dal tadka & jeera rice,meal,Indian,vegan,2,1,0,3,3,0,6.75,17.50
+2026-12-04,Fri,Veg hakka noodles,meal,Chinese,vegan,0,1,0,1,1,0,3.08,8.25
+2026-12-04,Fri,Palak paneer & roti,meal,Indian,vegetarian,1,1,0,2,2,0,5.58,15.50
+2026-12-04,Fri,Veggie quesadilla,meal,Mexican,vegetarian,12,4,0,16,17,1,41.14,82.10
+2026-12-04,Fri,Rajma chawal,meal,Indian,vegan,5,0,0,5,6,1,11.67,24.96
+2026-12-04,Fri,Sambar rice & beans poriyal,meal,Indian,vegan,0,0,1,1,1,0,4.30,10.30
+2026-12-04,Fri,Tofu fried rice,meal,Chinese,vegan,1,0,0,1,2,1,3.99,5.60

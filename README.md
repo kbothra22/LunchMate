@@ -8,8 +8,9 @@ dashboard for the kitchen. All dishes, people, prices and allergens are made up.
 | Folder | Contents |
 |---|---|
 | `docs/` | The website, student app (`app/`) and signed-in website (`web/`). GitHub Pages serves this folder |
-| `supabase/` | `schema.sql` (tables, security, rules), `menu.sql` (starting menu), `demo-history.sql` (optional) |
-| `scripts/` | Rewrites the starting menu in both places |
+| `data/` | Made-up datasets: `customers.csv`, `orders.csv`, `kitchen.csv` (what was made, wasted, spent and sold) |
+| `supabase/` | `schema.sql` (tables, security, rules), `menu.sql` (starting menu), `demo-data.sql` and `demo-history.sql` (optional) |
+| `scripts/` | Rewrite the starting menu and the made-up datasets |
 
 Nothing in this folder is secret.
 
@@ -61,6 +62,16 @@ must never go into any file here.
 
 To let students sign up without a confirmation email, open **Authentication → Sign In / Providers →
 Email**, turn **Confirm email** off and save. This is for the prototype only.
+
+### Optional: load the sample data
+
+To fill the dashboard with 100 made-up customers, their orders and feedback, run all of
+`supabase/demo-data.sql` once in the SQL Editor, after the two scripts above. The customers have no
+password, so nobody can sign in as them. Remove them before real students join:
+
+```sql
+delete from auth.users where email ~ '^customer[0-9]{3}@example\.com$';
+```
 
 ## 2. Publish on GitHub Pages
 

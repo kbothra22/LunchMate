@@ -66,7 +66,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
   // ---------------------------------------------------------------- meals and boxes
 
   function dishCard(p) {
-    return `<article class="card dish">
+    return `<article class="card dish" data-cuisine="${esc(p.cuisine)}">
       <div class="dish-top"><span class="dish-icon" aria-hidden="true">${esc(p.icon)}</span>
         <div class="grow"><h3>${esc(p.name)}</h3>
           <div class="row wrap tight">${LM.diet(p.diet)}<span class="tag">${esc(p.cuisine)}</span>
