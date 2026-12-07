@@ -37,6 +37,32 @@ window.LM = window.LM || {};
   LM.openWeeks = () => Array.from({ length: 5 }, (_, i) => LM.addDays(LM.mondayOf(LM.today()), 7 * (i + 1)))
     .filter((w) => LM.isOpen("week", w) && w <= LM.addDays(LM.today(), 28));
 
+  LM.ALLERGENS = ["celery", "eggs", "gluten", "lupin", "milk", "mustard", "peanuts", "sesame", "soya",
+    "sulphites", "tree nuts"];
+
+  // A week with closed days costs less: one fifth off for each.
+  LM.openDays = (week, closed) => [0, 1, 2, 3, 4].filter((i) => !closed.has(LM.addDays(week, i))).length;
+  LM.weekPrice = (size, open = 5) => Math.round((LM.sizePrice(LM.WEEK_PRICE, size) * open) / 5);
+  LM.weekFee = (open = 5) => Math.round((LM.WEEK_DELIVERY * open) / 5);
+
+  // Lunches in the week starting on "monday", for the budget bar.
+  LM.weekSpend = (orders, monday) => orders
+    .filter((o) => o.status === "confirmed" && LM.mondayOf(o.for_date) === monday)
+    .reduce((t, o) => t + o.total_pence, 0);
+
+  // Why a dish does not fit someone's preferences. An empty list means it fits.
+  LM.clashes = (p, prefs) => {
+    if (!prefs) return [];
+    const found = (p.allergens || []).filter((a) => (prefs.avoid || []).includes(a));
+    const why = found.length ? [`contains ${found.join(", ")}`] : [];
+    if (prefs.diet === "vegan" && p.diet !== "vegan") why.push("not vegan");
+    return why;
+  };
+
+  LM.stageLabel = (stage, handover) => ({
+    preparing: "Preparing", ready: "Ready", collected: handover === "delivery" ? "Delivered" : "Collected",
+  })[stage] || "Received";
+
   // Which of the four rotating menus a week uses when the kitchen has not changed it.
   LM.rotationWeek = (monday) => {
     const weeks = Math.round((at(monday) - at("2026-01-05")) / (7 * 864e5));

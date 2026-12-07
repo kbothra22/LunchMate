@@ -1,14 +1,21 @@
-// The student screens: meals, boxes, weekly plan, friends group, orders and feedback.
+// The student screens: meals, boxes, weekly plan, friends group, orders, feedback and profile.
 window.LM.startStudent = async function (root, api, me, logOut) {
   const LM = window.LM;
   const { esc, money } = LM;
   const state = {
     tab: "meals", cuisine: "All", vegan: false, basket: [], group: null,
-    diet: "vegetarian", topic: "cuisine", found: null,
+    diet: "vegetarian", topic: "cuisine", found: null, again: null,
   };
   let products = [];
   let points = [];
+  let prefs = null;         // optional: budget, food preferences and usual order
+  let closed = new Map();   // closed day -> reason
 
+  const SHORT = { s1: "1", s12: "1–2", s23: "2–3" };
+  const STAGES = ["", "preparing", "ready", "collected"];
+  const STATUS = {
+    received: ["Received", ""], planned: ["Planned", "warm"], done: ["Done", "good"], declined: ["Not possible", "bad"],
+  };
   const TABS = [
     ["meals", "Meals", '<path d="M3 12h18a9 9 0 0 1-18 0zM9 8c-1-2 1-3 0-5M15 8c-1-2 1-3 0-5"/>'],
     ["boxes", "Boxes", '<path d="M3 8l9-4 9 4v9l-9 4-9-4zM3 8l9 4 9-4M12 12v9"/>'],
@@ -21,8 +28,17 @@ window.LM.startStudent = async function (root, api, me, logOut) {
   const product = (id) => products.find((p) => p.id === id);
   const linePrice = (l) => LM.sizePrice(product(l.product_id).price_pence, l.size_id) * l.quantity;
   const subtotal = () => state.basket.reduce((t, l) => t + linePrice(l), 0);
+  const lunchDays = () => LM.lunchDays().filter((d) => !closed.has(d));
+  const budget = () => (prefs && prefs.weekly_budget_pence) || 0;
+  const usual = () => prefs || {};
+  const usualSize = () => usual().size_id || "s1";
+
+  const loadClosed = async () => { closed = new Map((await api.closedDays()).map((c) => [c.day, c.reason])); };
 
   ({ products, points } = await api.catalogue());
+  prefs = await api.preferences();
+  if (prefs && prefs.diet) { state.diet = prefs.diet; state.vegan = prefs.diet === "vegan"; }
+  await loadClosed();
   await api.renew();
   renderShell();
   await show(state.tab);
@@ -30,7 +46,9 @@ window.LM.startStudent = async function (root, api, me, logOut) {
   function renderShell() {
     root.innerHTML = `
       <header class="topbar"><span class="brand">${LM.logo}<span>LunchMate</span></span>
-        <span class="row"><span class="muted small">Hi, ${esc(me.name.split(" ")[0])}</span>
+        <span class="row"><button class="profile-btn" data-profile aria-label="My profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5.5 15-5.5 16 0"/></svg>
+          ${esc(me.name.split(" ")[0])}</button>
         <button class="link" id="out">Log out</button></span></header>
       <main class="screen" id="screen"></main>
       <div id="basket-bar"></div>
@@ -38,6 +56,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         `<button data-tab="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${label}</button>`).join("")}
       </nav>`;
     root.querySelector("#out").onclick = logOut;
+    root.querySelector("[data-profile]").onclick = () => show("profile");
     root.querySelector(".tabbar").onclick = (e) => {
       const button = e.target.closest("[data-tab]");
       if (button) show(button.dataset.tab);
@@ -51,6 +70,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       b.classList.toggle("active", b.dataset.tab === tab);
       b.setAttribute("aria-current", b.dataset.tab === tab ? "page" : "false");
     });
+    root.querySelector("[data-profile]").classList.toggle("active", tab === "profile");
     const screen = root.querySelector("#screen");
     screen.onclick = null;
     screen.onchange = null;
@@ -58,74 +78,147 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     drawBasketBar();
     const views = {
       meals: (s) => viewShop(s, "meal"), boxes: (s) => viewShop(s, "box"), weekly: viewWeekly,
-      group: viewGroup, orders: viewOrders, feedback: viewFeedback,
+      group: viewGroup, orders: viewOrders, feedback: viewFeedback, profile: viewProfile,
     };
-    await LM.try(() => views[tab](screen));
+    await LM.try(async () => {
+      if (moved) await loadClosed();
+      await views[tab](screen);
+    });
+  }
+
+  // ---------------------------------------------------------------- budget
+
+  function budgetBar(orders, monday) {
+    const limit = budget();
+    const spent = LM.weekSpend(orders, monday);
+    const over = spent > limit;
+    const week = monday === LM.mondayOf(LM.today()) ? "This week" : "Week of " + LM.date(monday);
+    return `<div class="budget ${over ? "over" : ""}">
+      <div class="row between tight"><span>${week}: ${money(spent)} of ${money(limit)}</span>
+        <b>${over ? money(spent - limit) + " over" : money(limit - spent) + " left"}</b></div>
+      <div class="bar"><i style="width:${Math.min(100, (spent / limit) * 100)}%"></i></div></div>`;
+  }
+
+  // A warning, never a block.
+  function budgetWarning(orders, monday, extra) {
+    if (!budget()) return "";
+    const over = LM.weekSpend(orders, monday) + extra - budget();
+    return over > 0 ? `<p class="note warn">This puts you ${money(over)} over your ${money(budget())} budget for the
+      week of ${LM.date(monday)}. You can still order.</p>` : "";
   }
 
   // ---------------------------------------------------------------- meals and boxes
 
   function dishCard(p) {
-    return `<article class="card dish">
-      ${LM.picture(p)}
-      <h3>${esc(p.name)}</h3>
-      <div class="row wrap tight dish-tags">${LM.diet(p.diet)}<span class="tag">${esc(p.cuisine)}</span>
-        ${p.cook_minutes ? `<span class="tag">${p.cook_minutes} min cook</span>` : ""}</div>
-      <p class="small">${esc(p.description)}</p>
-      <p class="muted small">${esc(LM.allergens(p.allergens))}</p>
-      ${p.kind === "box" ? `<details class="small"><summary>What's in the box and how to cook it</summary>
-        <p><b>In the box:</b> ${esc(p.ingredients)}</p><p><b>Method:</b> ${esc(p.steps)}</p></details>` : ""}
-      <div class="row buy">
-        <select aria-label="Size of ${esc(p.name)}" data-size="${esc(p.id)}">${LM.options(LM.SIZES.map((s) =>
-          [s.id, `${s.label} · ${money(LM.sizePrice(p.price_pence, s.id))}`]))}</select>
-        <button class="btn primary" data-add="${esc(p.id)}">Add</button>
+    const clashes = LM.clashes(p, prefs);
+    return `<article class="card dish ${clashes.length ? "clash" : ""}">
+      <button class="dish-media" data-info="${esc(p.id)}" aria-label="Details of ${esc(p.name)}">${LM.picture(p)}</button>
+      <div class="dish-body">
+        <h3>${esc(p.name)}</h3>
+        <p class="dish-meta"><span class="diet ${p.diet}">${p.diet === "vegan" ? "Vegan" : "Vegetarian"}</span>
+          ${esc(p.cuisine)}${p.cook_minutes ? ` · ${p.cook_minutes} min` : ""}</p>
+        <p class="dish-desc">${esc(p.description)}</p>
+        <p class="dish-allergens">${esc(LM.allergens(p.allergens))}</p>
+        ${clashes.length ? `<p class="dish-warning">Not for you: ${esc(clashes.join(", "))}</p>` : ""}
+      </div>
+      <div class="dish-buy">
+        <div class="sizes" role="radiogroup" aria-label="How many it serves"><span>Serves</span>${LM.SIZES.map((s) => `
+          <label><input type="radio" name="size-${esc(p.id)}" value="${s.id}" ${s.id === usualSize() ? "checked" : ""}
+            aria-label="${s.label}"><span>${SHORT[s.id]}</span></label>`).join("")}</div>
+        <b class="price" data-price="${esc(p.id)}">${money(LM.sizePrice(p.price_pence, usualSize()))}</b>
+        <button class="btn primary add" data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)}">Add</button>
       </div>
     </article>`;
   }
 
+  function details(p) {
+    const clashes = LM.clashes(p, prefs);
+    LM.sheet(p.name, `
+      <div class="sheet-photo">${LM.picture(p)}</div>
+      <p>${esc(p.description)}</p>
+      <p class="muted small">${esc(LM.allergens(p.allergens))}</p>
+      ${clashes.length ? `<p class="note warn">Not for you: ${esc(clashes.join(", "))}</p>` : ""}
+      ${p.kind === "box" ? `<p><b>In the box:</b> ${esc(p.ingredients)}</p><p><b>Method:</b> ${esc(p.steps)}</p>` : ""}
+      <ul class="list">${LM.SIZES.map((s) => `<li class="row between"><span>${s.label}</span>
+        <b>${money(LM.sizePrice(p.price_pence, s.id))}</b></li>`).join("")}</ul>`);
+  }
+
   async function viewShop(screen, kind) {
+    const orders = budget() ? await api.myOrders() : [];
+    if (state.tab !== (kind === "meal" ? "meals" : "boxes")) return;
+    const favourites = usual().cuisines || [];
+    const liked = (c) => favourites.includes(c);
     const mine = products.filter((p) => p.active && p.kind === kind);
-    const cuisines = ["All", ...new Set(mine.map((p) => p.cuisine))]
-      .sort((a, b) => (b === "All") - (a === "All") || (b === "Indian") - (a === "Indian") || a.localeCompare(b));
+    const cuisines = ["All", ...new Set(mine.map((p) => p.cuisine))].sort((a, b) => (b === "All") - (a === "All")
+      || liked(b) - liked(a) || (b === "Indian") - (a === "Indian") || a.localeCompare(b));
     if (!cuisines.includes(state.cuisine)) state.cuisine = "All";
+    // favourites first, anything that clashes last
     const shown = mine.filter((p) => (state.cuisine === "All" || p.cuisine === state.cuisine)
-      && (!state.vegan || p.diet === "vegan"));
+      && (!state.vegan || p.diet === "vegan"))
+      .sort((a, b) => (LM.clashes(a, prefs).length > 0) - (LM.clashes(b, prefs).length > 0)
+        || liked(b.cuisine) - liked(a.cuisine));
+    const days = lunchDays();
+    const soon = LM.lunchDays().filter((d) => closed.has(d));
 
     screen.innerHTML = `
-      <h1>${kind === "meal" ? "Ready-to-eat meals" : "Ingredient boxes"}</h1>
-      <p class="muted">${kind === "meal" ? "Order by the end of the day before."
-        : "Everything measured out for you to cook. Order by the end of the day before."}</p>
+      <div class="screen-head"><h1>${kind === "meal" ? "Ready-to-eat meals" : "Ingredient boxes"}</h1>
+        <p class="muted small">Order by the end of the day before</p></div>
+      ${soon.length ? `<p class="note">Closed ${soon.map((d) => LM.date(d)
+        + (closed.get(d) ? ` (${esc(closed.get(d))})` : "")).join(", ")}</p>` : ""}
       ${state.group ? `<p class="note">Ordering with group <b>${esc(state.group.code)}</b> for
         ${LM.date(state.group.date)} at ${esc(state.group.slot)}.
         <button class="link" data-leave>Order on my own instead</button></p>` : ""}
-      <div class="chips scroll">${cuisines.map((c) =>
-        `<button class="chip ${c === state.cuisine ? "on" : ""}" data-cuisine="${esc(c)}">${esc(c)}</button>`).join("")}
-        <button class="chip ${state.vegan ? "on" : ""}" data-vegan aria-pressed="${state.vegan}">Vegan only</button>
+      ${budget() && days.length ? budgetBar(orders, LM.mondayOf(state.group ? state.group.date : days[0])) : ""}
+      ${!prefs && kind === "meal" ? `<p class="note">Set a weekly budget and food preferences in
+        <button class="link" data-setup>My profile</button>.</p>` : ""}
+      <div class="chips scroll filters"><button class="chip vegan-chip ${state.vegan ? "on" : ""}" data-vegan
+          aria-pressed="${state.vegan}">Vegan only</button>${cuisines.map((c) =>
+        `<button class="chip ${c === state.cuisine ? "on" : ""}" data-cuisine="${esc(c)}">${liked(c) ? "★ " : ""}${esc(c)}</button>`).join("")}
       </div>
       ${shown.length ? shown.map(dishCard).join("") : `<p class="empty">Nothing matches. Try another cuisine.</p>`}
       <p class="muted small">Photos are for illustration. <a href="../credits.html">Photo credits</a></p>`;
 
+    const size = (id) => screen.querySelector(`input[name="size-${id}"]:checked`).value;
+    screen.onchange = (e) => {
+      if (!e.target.name.startsWith("size-")) return;
+      const id = e.target.name.slice(5);
+      screen.querySelector(`[data-price="${id}"]`).textContent = money(LM.sizePrice(product(id).price_pence, e.target.value));
+    };
     screen.onclick = (e) => {
       const cuisine = e.target.closest("[data-cuisine]");
       if (cuisine) { state.cuisine = cuisine.dataset.cuisine; return show(state.tab); }
       if (e.target.closest("[data-vegan]")) { state.vegan = !state.vegan; return show(state.tab); }
       if (e.target.closest("[data-leave]")) { state.group = null; return show(state.tab); }
+      if (e.target.closest("[data-setup]")) return show("profile");
+      const info = e.target.closest("[data-info]");
+      if (info) return details(product(info.dataset.info));
       const add = e.target.closest("[data-add]");
-      if (add) addToBasket(add.dataset.add, screen.querySelector(`[data-size="${add.dataset.add}"]`).value);
-      return undefined;
+      if (!add) return undefined;
+      const clashes = LM.clashes(product(add.dataset.add), prefs);
+      if (clashes.length && !add.dataset.sure) {
+        add.dataset.sure = "1";
+        add.textContent = "Add anyway";
+        return LM.toast(`Check first: ${clashes.join(", ")}`, true);
+      }
+      return addToBasket(add.dataset.add, size(add.dataset.add));
     };
   }
 
-  function addToBasket(productId, sizeId) {
+  function addLine(productId, sizeId, quantity) {
     const same = state.basket.find((l) => l.product_id === productId && l.size_id === sizeId);
     if (same) {
-      if (same.quantity >= 10) return LM.toast("10 is the most of one item", true);
-      same.quantity += 1;
+      if (same.quantity >= 10) return false;
+      same.quantity = Math.min(10, same.quantity + quantity);
     } else if (state.basket.length >= 10) {
-      return LM.toast("Your basket is full", true);
+      return false;
     } else {
-      state.basket.push({ product_id: productId, size_id: sizeId, quantity: 1 });
+      state.basket.push({ product_id: productId, size_id: sizeId, quantity });
     }
+    return true;
+  }
+
+  function addToBasket(productId, sizeId) {
+    if (!addLine(productId, sizeId, 1)) return LM.toast("That is the most your basket can hold", true);
     LM.toast(`Added ${product(productId).name}`);
     return drawBasketBar();
   }
@@ -136,13 +229,17 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     const visible = count && (state.tab === "meals" || state.tab === "boxes");
     root.classList.toggle("has-basket", Boolean(visible));
     bar.innerHTML = visible ? `<button class="btn primary wide basket-button">
-      View basket · ${count} item${count > 1 ? "s" : ""} · ${money(subtotal())}</button>` : "";
-    if (visible) bar.firstElementChild.onclick = checkout;
+      <span>${count} item${count > 1 ? "s" : ""} · ${money(subtotal())}</span><span>View basket ›</span></button>` : "";
+    if (visible) bar.firstElementChild.onclick = () => LM.try(checkout);
   }
 
-  function checkout() {
+  async function checkout() {
     const group = state.group;
-    const days = LM.lunchDays();
+    const orders = budget() ? await api.myOrders() : [];
+    await loadClosed();
+    const days = lunchDays();
+    const clashing = state.basket.map((l) => [product(l.product_id), LM.clashes(product(l.product_id), prefs)])
+      .filter(([, why]) => why.length);
     const body = LM.sheet("Your basket", `
       <ul class="list">${state.basket.map((l, i) => `<li class="row between">
         <span>${l.quantity} × ${esc(product(l.product_id).name)}<br>
@@ -150,31 +247,35 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         <span class="row tight">${money(linePrice(l))}
           <button class="icon-btn" data-remove="${i}" aria-label="Remove ${esc(product(l.product_id).name)}">&times;</button></span>
       </li>`).join("")}</ul>
+      ${clashing.length ? `<p class="note warn">${clashing.map(([p, why]) =>
+        `<b>${esc(p.name)}</b>: ${esc(why.join(", "))}`).join("<br>")}</p>` : ""}
       <form id="checkout" novalidate>
         ${group ? `<p class="note">Group <b>${esc(group.code)}</b>: ${LM.date(group.date)} at ${esc(group.slot)},
           ${group.handover === "pickup" ? esc(group.point) : "delivered to " + esc(group.address)}.</p>`
           : `<label>Day<select name="date">${LM.options(days.map((d) => [d, LM.date(d)]), days[0])}</select></label>
-             ${LM.handoverFields(points)}`}
+             ${LM.handoverFields(points, usual())}`}
         <div id="totals"></div>
         <p class="muted small">Demo checkout: no card details and no real payment.</p>
-        <button class="btn primary wide" type="submit">Place order</button>
+        <button class="btn primary wide" type="submit" ${group || days.length ? "" : "disabled"}>Place order</button>
       </form>`);
     const form = body.querySelector("#checkout");
 
     function totals() {
       const delivery = group ? group.handover === "delivery" : new FormData(form).get("handover") === "delivery";
+      const date = group ? group.date : new FormData(form).get("date");
       const people = group ? group.people + 1 : 1;
       const percent = group ? LM.groupPercent(people) : 0;
       const off = Math.round((subtotal() * percent) / 100);
       const fee = delivery && people < 3 ? LM.DELIVERY : 0;
+      const total = subtotal() - off + fee;
       body.querySelector("#totals").innerHTML = `
         ${off ? `<p class="row between"><span>Group discount ${percent}%</span><span>-${money(off)}</span></p>` : ""}
         ${delivery ? `<p class="row between"><span>Delivery</span><span>${fee ? money(fee) : "Free"}</span></p>` : ""}
-        <p class="total"><span>Total</span><b>${money(subtotal() - off + fee)}</b></p>
+        <p class="total"><span>Total</span><b>${money(total)}</b></p>
+        ${date ? budgetWarning(orders, LM.mondayOf(date), total) : `<p class="note">No days are open to order right now.</p>`}
         ${group ? `<p class="muted small">The final discount depends on how many friends are in when the group
           closes at the end of ${LM.date(LM.cutoff("single", group.date))}.</p>`
-          : `<p class="muted small">You can cancel until the end of ${
-            LM.date(LM.cutoff("single", new FormData(form).get("date")))}.</p>`}`;
+          : date ? `<p class="muted small">You can cancel until the end of ${LM.date(LM.cutoff("single", date))}.</p>` : ""}`;
     }
     if (!group) LM.wireHandover(form, totals);
     totals();
@@ -184,7 +285,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       if (!remove) return;
       state.basket.splice(Number(remove.dataset.remove), 1);
       drawBasketBar();
-      if (state.basket.length) checkout(); else LM.closeSheet();
+      if (state.basket.length) LM.try(checkout); else LM.closeSheet();
     };
 
     form.onsubmit = async (e) => {
@@ -212,8 +313,12 @@ window.LM.startStudent = async function (root, api, me, logOut) {
   async function viewWeekly(screen) {
     const [subscription, orders] = await Promise.all([api.mySubscription(), api.myOrders()]);
     if (state.tab !== "weekly") return;
-    const weeks = LM.openWeeks();
+    const shut = new Set(closed.keys());
+    const weeks = LM.openWeeks().filter((w) => LM.openDays(w, shut) > 0);
     if (subscription) state.diet = subscription.diet;
+    const again = state.again;
+    state.again = null;
+    if (again && !subscription) state.diet = again.diet;
 
     let current = "";
     if (subscription) {
@@ -229,24 +334,28 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       </article>`;
     }
 
+    const weekLabel = (w) => {
+      const open = LM.openDays(w, shut);
+      return LM.date(w) + (open < 5 ? ` · ${open} days (closures)` : "");
+    };
     screen.innerHTML = `
       <h1>Weekly set menu</h1>
       <p class="muted">Five lunches, Monday to Friday, from ${money(LM.WEEK_PRICE)} a week.
         Choose at least 3 days before the week starts.</p>
       ${current}
       <form id="plan" novalidate>
-        <label>Week starting<select name="week">${LM.options(weeks.map((w) => [w, LM.date(w)]), weeks[0])}</select></label>
+        <label>Week starting<select name="week">${LM.options(weeks.map((w) => [w, weekLabel(w)]), weeks[0])}</select></label>
         <fieldset><legend>Diet</legend>
           ${LM.picks("diet", [["vegetarian", "Vegetarian"], ["vegan", "Vegan"]], state.diet)}</fieldset>
         <div id="menu"></div>
         <label>Size<select name="size_id">${LM.options(LM.SIZES.map((s) =>
-          [s.id, `${s.label} · ${money(LM.sizePrice(LM.WEEK_PRICE, s.id))} a week`]))}</select></label>
-        ${LM.handoverFields(points)}
+          [s.id, `${s.label} · ${money(LM.weekPrice(s.id))} a week`]), again ? again.size_id : usualSize())}</select></label>
+        ${LM.handoverFields(points, usual())}
         <label class="check"><input type="checkbox" name="repeat" ${subscription ? "disabled" : "checked"}>
           <span>Renew every week until I stop${subscription ? " (you already have a subscription)" : ""}</span></label>
         <div id="week-total"></div>
         <p class="muted small">Demo checkout: no card details and no real payment.</p>
-        <button class="btn primary wide" type="submit">Reserve this week</button>
+        <button class="btn primary wide" type="submit" ${weeks.length ? "" : "disabled"}>Reserve this week</button>
       </form>`;
 
     const form = screen.querySelector("#plan");
@@ -254,19 +363,36 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     async function refresh() {
       const f = new FormData(form);
       const week = f.get("week");
+      if (!week) {
+        screen.querySelector("#menu").innerHTML = `<p class="note">No weeks are open to reserve right now.</p>`;
+        return;
+      }
       state.diet = f.get("diet");
-      const price = LM.sizePrice(LM.WEEK_PRICE, f.get("size_id"));
-      const fee = f.get("handover") === "delivery" ? LM.WEEK_DELIVERY : 0;
+      const open = LM.openDays(week, shut);
+      const price = LM.weekPrice(f.get("size_id"), open);
+      const fee = f.get("handover") === "delivery" ? LM.weekFee(open) : 0;
       screen.querySelector("#week-total").innerHTML = `
+        ${open < 5 ? `<p class="note">Closed for ${5 - open} day${open < 4 ? "s" : ""}, so you pay for ${open}.</p>` : ""}
         ${fee ? `<p class="row between"><span>Delivery for the week</span><span>${money(fee)}</span></p>` : ""}
         <p class="total"><span>This week</span><b>${money(price + fee)}</b></p>
+        ${budgetWarning(orders, week, price + fee)}
         <p class="muted small">Choose or cancel by the end of ${LM.date(LM.cutoff("week", week))}.</p>`;
       const ticket = ++latest;
       const menu = await api.weekMenu(week, state.diet);
       if (ticket !== latest || !screen.querySelector("#menu")) return;
-      screen.querySelector("#menu").innerHTML = menu.length === 5 ? `<ul class="list card">${menu.map((p, i) => `
-        <li class="menu-day">${LM.picture(p, true)}<span><b>${LM.date(LM.addDays(week, i))}</b> · ${esc(p.name)}<br>
-          <span class="muted small">${esc(p.cuisine)} · ${esc(LM.allergens(p.allergens))}</span></span></li>`).join("")}</ul>`
+      const clashDays = menu.filter((p, i) => !shut.has(LM.addDays(week, i)) && LM.clashes(p, prefs).length).length;
+      screen.querySelector("#menu").innerHTML = menu.length === 5 ? `
+        ${clashDays ? `<p class="note warn">${clashDays} day${clashDays > 1 ? "s" : ""} this week
+          ${clashDays > 1 ? "have" : "has"} something you avoid.</p>` : ""}
+        <ul class="list card">${menu.map((p, i) => {
+          const day = LM.addDays(week, i);
+          const why = LM.clashes(p, prefs);
+          return `<li class="menu-day ${shut.has(day) ? "shut" : ""}">${LM.picture(p, true)}<span>
+            <b>${LM.date(day)}</b> · ${shut.has(day) ? "Closed" : esc(p.name)}<br>
+            <span class="muted small">${shut.has(day) ? esc(closed.get(day) || "No lunch this day")
+              : `${esc(p.cuisine)} · ${esc(LM.allergens(p.allergens))}`}</span>
+            ${why.length && !shut.has(day) ? `<span class="dish-warning">Not for you: ${esc(why.join(", "))}</span>` : ""}</span></li>`;
+        }).join("")}</ul>`
         : `<p class="note">The menu for this week is not published yet.</p>`;
     }
     LM.wireHandover(form, () => LM.try(refresh));
@@ -307,6 +433,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
   }
 
   function groupCard(g) {
+    const open = g.open && !closed.has(g.date);
     return `<article class="card">
       <div class="row between"><h3 class="code">${esc(g.code)}</h3>
         <button class="btn" data-copy="${esc(g.code)}">Copy code</button></div>
@@ -316,7 +443,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       <ul class="list">${g.members.length ? g.members.map((m) => `<li class="small"><b>${esc(m.name)}${m.me ? " (you)" : ""}</b>:
         ${esc(m.items)}</li>`).join("") : `<li class="muted small">No meals added yet</li>`}</ul>
       ${g.joined ? `<p class="muted small">You're in. To change your meal, cancel it in Orders and add it again.</p>`
-        : g.open ? `<button class="btn primary wide" data-join="${esc(g.code)}">Add my meal</button>`
+        : open ? `<button class="btn primary wide" data-join="${esc(g.code)}">Add my meal</button>`
           : `<p class="muted small">This group has closed.</p>`}
     </article>`;
   }
@@ -325,7 +452,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     const groups = await api.myGroups();
     if (state.tab !== "group") return;
     if (state.found) state.found = await LM.try(() => api.groupSummary(state.found.code)) || null;
-    const days = LM.lunchDays();
+    const days = lunchDays();
     const shown = [...groups];
     if (state.found && !shown.some((g) => g.code === state.found.code)) shown.unshift(state.found);
 
@@ -342,7 +469,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       <details class="card"><summary><b>Start a new group</b></summary>
         <form id="start" novalidate>
           <label>Day<select name="date">${LM.options(days.map((d) => [d, LM.date(d)]), days[0])}</select></label>
-          ${LM.handoverFields(points)}
+          ${LM.handoverFields(points, usual())}
           <button class="btn primary wide" type="submit">Create group code</button>
         </form>
       </details>`;
@@ -389,21 +516,51 @@ window.LM.startStudent = async function (root, api, me, logOut) {
 
   // ---------------------------------------------------------------- orders
 
-  function orderCard(o) {
+  function stepper(stage, handover) {
+    const at = STAGES.indexOf(stage || "");
+    return `<ol class="steps" aria-label="Order status: ${LM.stageLabel(stage, handover)}">${STAGES.map((s, i) =>
+      `<li class="${i <= at ? "done" : ""}">${LM.stageLabel(s, handover)}</li>`).join("")}</ol>`;
+  }
+
+  function orderCard(o, upcoming) {
     const week = o.type === "week";
+    const progress = o.progress || {};
     return `<article class="card">
       <div class="row between"><h3>${week ? "Week of " + LM.date(o.for_date) : LM.date(o.for_date)} · ${esc(o.slot)}</h3>
         ${o.status === "cancelled" ? `<span class="tag bad">Cancelled</span>`
           : `<span class="tag">${week ? "Weekly plan" : o.group_code ? "Group " + esc(o.group_code) : "One-off"}</span>`}</div>
-      <ul class="list">${(o.items || []).map((i) => `<li class="small">${week
-        ? LM.date(LM.addDays(o.for_date, i.day - 1)) + ": " : i.quantity + " × "}${esc(i.name)}
-        <span class="muted">· ${LM.sizeLabel(i.size_id)}</span></li>`).join("")}</ul>
+      ${upcoming && !week ? stepper(progress[o.for_date], o.handover) : ""}
+      <ul class="list">${(o.items || []).map((i) => {
+        const day = week ? LM.addDays(o.for_date, i.day - 1) : null;
+        return `<li class="small">${week ? LM.date(day) + ": " : i.quantity + " × "}${i.closed ? "Closed" : esc(i.name)}
+          <span class="muted">· ${LM.sizeLabel(i.size_id)}</span>
+          ${week && progress[day] ? `<span class="tag good">${LM.stageLabel(progress[day], o.handover)}</span>` : ""}</li>`;
+      }).join("")}</ul>
       <p class="small">${o.handover === "pickup" ? "Pickup: " + esc(o.point) : "Delivery: " + esc(o.address)}</p>
       <div class="row between"><span class="muted small">${esc(o.reference)}${
         o.discount_pence ? " · saved " + money(o.discount_pence) : ""}</span><b>${money(o.total_pence)}</b></div>
       ${o.can_cancel ? `<div class="row between"><span class="muted small">Cancel by the end of ${LM.date(o.cutoff)}</span>
-        <button class="btn danger" data-cancel="${esc(o.id)}">Cancel order</button></div>` : ""}
+        <button class="btn danger small-btn" data-cancel="${esc(o.id)}">Cancel order</button></div>` : ""}
+      ${upcoming ? "" : `<button class="btn wide" data-again="${esc(o.id)}">Order again</button>`}
     </article>`;
+  }
+
+  async function orderAgain(order) {
+    if (order.type === "week") {
+      state.again = { diet: order.diet, size_id: order.size_id };
+      return show("weekly");
+    }
+    let missing = 0;
+    state.group = null;
+    (order.items || []).forEach((i) => {
+      const found = products.find((p) => p.active && (p.id === i.product_id || p.name === i.name));
+      if (!found || !addLine(found.id, i.size_id, i.quantity)) missing += 1;
+    });
+    if (!state.basket.length) return LM.toast("Those items are not on sale any more", true);
+    await show("meals");
+    await checkout();
+    if (missing) LM.toast("Some items could not be added", true);
+    return undefined;
   }
 
   async function viewOrders(screen) {
@@ -413,11 +570,17 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     const coming = orders.filter((o) => o.status === "confirmed" && ends(o) >= LM.today());
     const past = orders.filter((o) => !coming.includes(o)).reverse();
     screen.innerHTML = `
-      <h1>My orders</h1>
+      <div class="screen-head"><h1>My orders</h1><button class="btn small-btn" data-refresh>Refresh status</button></div>
       <h2>Coming up</h2>
-      ${coming.length ? coming.map(orderCard).join("") : `<p class="empty">Nothing coming up.</p>`}
-      ${past.length ? `<h2>Past and cancelled</h2>${past.map(orderCard).join("")}` : ""}`;
+      ${coming.length ? coming.map((o) => orderCard(o, true)).join("") : `<p class="empty">Nothing coming up.</p>`}
+      ${past.length ? `<h2>Past and cancelled</h2>${past.map((o) => orderCard(o, false)).join("")}` : ""}`;
     screen.onclick = async (e) => {
+      if (e.target.closest("[data-refresh]")) {
+        await show("orders");
+        return LM.toast("Up to date");
+      }
+      const again = e.target.closest("[data-again]");
+      if (again) return LM.try(() => orderAgain(orders.find((o) => o.id === again.dataset.again)));
       const cancel = e.target.closest("[data-cancel]");
       if (cancel && LM.confirmTap(cancel)) {
         await LM.busy(cancel, async () => {
@@ -426,14 +589,69 @@ window.LM.startStudent = async function (root, api, me, logOut) {
           await show("orders");
         });
       }
+      return undefined;
+    };
+  }
+
+  // ---------------------------------------------------------------- profile
+
+  async function viewProfile(screen) {
+    const orders = budget() ? await api.myOrders() : [];
+    if (state.tab !== "profile") return;
+    const was = usual();
+    const cuisines = [...new Set(products.map((p) => p.cuisine))].sort();
+    const checks = (name, list, chosen) => `<div class="chips">${list.map((v) => `<label class="pick">
+      <input type="checkbox" name="${name}" value="${esc(v)}" ${(chosen || []).includes(v) ? "checked" : ""}>
+      <span>${esc(v)}</span></label>`).join("")}</div>`;
+
+    screen.innerHTML = `
+      <h1>My profile</h1>
+      <p class="muted">Everything here is optional. It makes ordering quicker.</p>
+      <form id="profile" novalidate>
+        <section class="card"><h3>Weekly budget</h3>
+          <label>Most I want to spend on lunches each week (£)
+            <input name="budget" type="number" inputmode="decimal" min="1" max="1000" step="0.01"
+              value="${was.weekly_budget_pence ? (was.weekly_budget_pence / 100).toFixed(2) : ""}" placeholder="No limit"></label>
+          ${budget() ? budgetBar(orders, LM.mondayOf(LM.today())) : ""}
+          <p class="muted small">We warn you before you go over. We never stop you ordering.</p>
+        </section>
+        <section class="card"><h3>Food preferences</h3>
+          <fieldset><legend>I eat</legend>
+            ${LM.picks("diet", [["vegetarian", "Vegetarian"], ["vegan", "Vegan only"]], was.diet || "vegetarian")}</fieldset>
+          <fieldset><legend>Warn me about</legend>${checks("avoid", LM.ALLERGENS, was.avoid)}</fieldset>
+          <fieldset><legend>Favourite cuisines</legend>${checks("cuisines", cuisines, was.cuisines)}</fieldset>
+          <p class="note">Only you can see this. The kitchen cannot, so for a serious allergy check with them before ordering.</p>
+        </section>
+        <section class="card"><h3>My usual order</h3>
+          <label>Size<select name="size_id">${LM.options(LM.SIZES.map((s) => [s.id, s.label]), usualSize())}</select></label>
+          ${LM.handoverFields(points, was)}
+        </section>
+        <button class="btn primary wide" type="submit">Save my profile</button>
+      </form>`;
+
+    const form = screen.querySelector("#profile");
+    LM.wireHandover(form);
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const f = new FormData(form);
+      const way = LM.readHandover(form);
+      await LM.busy(form.querySelector("button[type=submit]"), async () => {
+        await api.savePreferences({
+          weekly_budget_pence: f.get("budget") ? Math.round(Number(f.get("budget")) * 100) : null,
+          diet: f.get("diet"), avoid: f.getAll("avoid"), cuisines: f.getAll("cuisines"), size_id: f.get("size_id"),
+          slot: way.slot, handover: way.handover, pickup_point_id: way.point, address: way.address,
+        });
+        prefs = await api.preferences();
+        state.vegan = Boolean(prefs && prefs.diet === "vegan");
+        state.diet = (prefs && prefs.diet) || "vegetarian";
+        LM.toast("Profile saved");
+        await show("profile");
+      });
     };
   }
 
   // ---------------------------------------------------------------- feedback
-
-  const STATUS = {
-    received: ["Received", ""], planned: ["Planned", "warm"], done: ["Done", "good"], declined: ["Not possible", "bad"],
-  };
 
   function subjects(topic) {
     const names = topic === "cuisine" ? [...new Set(products.map((p) => p.cuisine))].sort()

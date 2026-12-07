@@ -10,6 +10,7 @@ dashboard for the kitchen. All dishes, people, prices and allergens are made up.
 | `docs/` | The website, student app (`app/`) and signed-in website (`web/`). GitHub Pages serves this folder |
 | `data/` | Made-up datasets: `customers.csv`, `orders.csv`, `kitchen.csv` (what was made, wasted, spent and sold) |
 | `supabase/` | `schema.sql` (tables, security, rules), `menu.sql` (starting menu), `demo-data.sql` and `demo-history.sql` (optional) |
+| `docs/images/` | Dish photos from Wikimedia Commons, credited in `docs/credits.html`. Name new ones after the dish id and add the id to `docs/js/photos.js` |
 | `scripts/` | Rewrite the starting menu and the made-up datasets |
 
 Nothing in this folder is secret.
@@ -34,6 +35,15 @@ and changes are saved only in your browser.
 
 The demo friends group has the code `LUNCH123`.
 
+## What students and the kitchen can do
+
+- **My profile** (optional, private to the student): weekly budget, food preferences, allergens to be warned
+  about, favourite cuisines and the usual size, time and place. Budgets warn; they never block.
+- **Order again** on any past order.
+- **Order status**: the kitchen sets Preparing, Ready, then Collected or Delivered.
+- **Closed days**: the kitchen blocks holidays. One-off orders for the day are cancelled, and weekly plans pay
+  a fifth less for each closed day.
+
 ## The rules
 
 | | Rule |
@@ -54,6 +64,7 @@ copy for the screens and demo mode. Change both together.
 1. Create a free project at <https://supabase.com>.
 2. Open **SQL Editor**, paste all of `supabase/schema.sql` and press **Run**.
 3. In a new query, paste all of `supabase/menu.sql` and press **Run**.
+   Then do the same with `supabase/update-2.sql` (profiles, order status and closed days).
 4. From the project's **API settings**, copy the **Project URL** and the **anon / publishable** key
    into `docs/js/config.js`.
 

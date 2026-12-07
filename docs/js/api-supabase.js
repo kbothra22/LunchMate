@@ -99,9 +99,28 @@
       },
       sendFeedback: (feedback) => rpc("send_feedback", { p: feedback }),
 
+      // These two return nothing, rather than failing, until supabase/update-2.sql has been run.
+      async preferences() {
+        try {
+          return await run(db.from("preferences").select("*").eq("student_id", await userId()).maybeSingle());
+        } catch (error) { return null; }
+      },
+      savePreferences: (preferences) => rpc("save_preferences", { p: preferences }),
+      async closedDays() {
+        try {
+          return await run(db.from("closed_days").select("day, reason")
+            .gte("day", window.LM.addDays(window.LM.today(), -35)).order("day"));
+        } catch (error) { return []; }
+      },
+
       // ------------------------------------------------------------ kitchen
 
+      setClosedDay: (day, closed, reason) => rpc("set_closed_day", { p_day: day, p_closed: closed, p_reason: reason }),
+      setStage: (reference, date, stage) => rpc("set_order_stage", { p_reference: reference, p_date: date, p_stage: stage }),
+
       kitchenOrders: (date) => rpc("kitchen_orders", { p_date: date }),
+      latestOrders: () => run(db.from("orders").select("reference, for_date, type, created_at")
+        .eq("status", "confirmed").order("created_at", { ascending: false }).limit(5)),
       addProduct: (product) => run(db.from("products").insert(product)),
       updateProduct: (id, changes) => run(db.from("products").update(changes).eq("id", id)),
       setWeeklyMenu: (week, diet, ids) => rpc("set_weekly_menu", { p_week: week, p_diet: diet, p_products: ids }),

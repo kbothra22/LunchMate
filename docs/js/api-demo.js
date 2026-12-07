@@ -1,7 +1,7 @@
 // Demo backend: the same methods as api-supabase.js, with data kept in this browser.
 (function () {
   const LM = window.LM;
-  const STORE = "lunchmate-demo-v1";
+  const STORE = "lunchmate-demo-v2";
   const SESSION = "lunchmate-demo-session";
 
   const copy = (x) => JSON.parse(JSON.stringify(x));
@@ -45,7 +45,7 @@
     const seed = copy(window.LUNCHMATE_SEED);
     const db = {
       products: seed.products, points: seed.points, rotation: seed.rotation, menus: {},
-      orders: [], subscriptions: [], groups: [], feedback: [],
+      orders: [], subscriptions: [], groups: [], feedback: [], preferences: {}, closed: [], progress: {},
       accounts: [
         ["asha", "Asha Rao", "student"], ["ben", "Ben Carter", "student"], ["chloe", "Chloe Martin", "student"],
         ["dev", "Dev Shah", "student"], ["esha", "Esha Nair", "student"], ["kitchen", "LunchMate Kitchen", "kitchen"],
@@ -134,11 +134,15 @@
     const pointName = (db, id) => (db.points.find((p) => p.id === id) || {}).name || null;
     const groupCode = (db, id) => (db.groups.find((g) => g.id === id) || {}).code || null;
 
-    function checkLunchDay(date) {
+    const closedSet = (db) => new Set(db.closed.map((c) => c.day));
+    const started = (db, order) => Object.keys(db.progress).some((k) => k.startsWith(order.id + "|"));
+
+    function checkLunchDay(db, date) {
       if (!date) fail("Choose a day");
       if (!LM.isOpen("single", date)) fail("Order at least one day ahead");
       if (date > LM.addDays(LM.today(), 14)) fail("Choose a day in the next two weeks");
       if (LM.isoDay(date) > 5) fail("Lunches run Monday to Friday");
+      if (closedSet(db).has(date)) fail("LunchMate is closed that day");
     }
     function checkHandover(db, p) {
       if (!LM.SLOTS.includes(p.slot)) fail("Choose a lunch time");
@@ -166,11 +170,13 @@
     function weekOrder(db, studentId, week, plan, subscriptionId) {
       if (db.orders.some((o) => o.student_id === studentId && o.type === "week" && o.for_date === week
         && o.status === "confirmed")) fail("You already have a plan for that week");
+      const open = LM.openDays(week, closedSet(db));
+      if (!open) fail("LunchMate is closed all that week");
       const order = newOrder({
         student_id: studentId, type: "week", for_date: week, slot: plan.slot, handover: plan.handover,
         pickup_point_id: plan.pickup_point_id, address: plan.address, subscription_id: subscriptionId,
-        diet: plan.diet, size_id: plan.size_id, subtotal_pence: LM.sizePrice(LM.WEEK_PRICE, plan.size_id),
-        delivery_pence: plan.handover === "delivery" ? LM.WEEK_DELIVERY : 0,
+        diet: plan.diet, size_id: plan.size_id, subtotal_pence: LM.weekPrice(plan.size_id, open),
+        delivery_pence: plan.handover === "delivery" ? LM.weekFee(open) : 0,
       });
       db.orders.push(order);
       return order.reference;
@@ -182,7 +188,8 @@
         if (!weeks.length) return;
         for (let week = LM.addDays(weeks[weeks.length - 1], 7); !LM.isOpen("week", week); week = LM.addDays(week, 7)) {
           const taken = db.orders.some((o) => o.student_id === s.student_id && o.type === "week" && o.for_date === week);
-          if (!taken && LM.addDays(week, 4) >= LM.today() && menuFor(db, week, s.diet).length === 5) {
+          if (!taken && LM.addDays(week, 4) >= LM.today() && LM.openDays(week, closedSet(db))
+            && menuFor(db, week, s.diet).length === 5) {
             weekOrder(db, s.student_id, week, s, s.id);
           }
         }
@@ -207,7 +214,10 @@
     }
 
     const weekItems = (db, o, day) => menuFor(db, o.for_date, o.diet)
-      .map((p, i) => ({ name: p.name, size_id: o.size_id, quantity: 1, day: i + 1 }))
+      .map((p, i) => ({
+        product_id: p.id, name: p.name, size_id: o.size_id, quantity: 1, day: i + 1,
+        closed: closedSet(db).has(LM.addDays(o.for_date, i)),
+      }))
       .filter((i) => !day || i.day === day);
 
     function feedbackStatus(db) {
@@ -258,7 +268,9 @@
           .map((o) => ({
             ...copy(o), total_pence: total(o), point: pointName(db, o.pickup_point_id),
             group_code: groupCode(db, o.group_id), cutoff: LM.cutoff(o.type, o.for_date),
-            can_cancel: o.status === "confirmed" && LM.isOpen(o.type, o.for_date),
+            can_cancel: o.status === "confirmed" && LM.isOpen(o.type, o.for_date) && !started(db, o),
+            progress: Object.fromEntries(Object.entries(db.progress)
+              .filter(([k]) => k.startsWith(o.id + "|")).map(([k, stage]) => [k.split("|")[1], stage])),
             items: o.type === "single" ? copy(o.items) : weekItems(db, o),
           }));
       },
@@ -280,9 +292,10 @@
           }
           if (members.length >= 20) fail("That group is full");
           date = group.for_date;
+          if (closedSet(db).has(date)) fail("LunchMate is closed that day");
           where = { slot: group.slot, handover: group.handover, pickup_point_id: group.pickup_point_id, address: group.address };
         } else {
-          checkLunchDay(date);
+          checkLunchDay(db, date);
           checkHandover(db, p);
           where = place(p);
         }
@@ -307,6 +320,7 @@
         const o = db.orders.find((x) => x.id === id && x.student_id === sessionId && x.status === "confirmed")
           || fail("That order cannot be cancelled");
         if (!LM.isOpen(o.type, o.for_date)) fail("It is too late to cancel this order");
+        if (started(db, o)) fail("The kitchen has already started on this order");
         o.status = "cancelled";
         if (o.group_id) reprice(db, o.group_id);
         save(db);
@@ -315,7 +329,7 @@
       async createGroup(p) {
         const db = read();
         checkStudent(db);
-        checkLunchDay(p.date);
+        checkLunchDay(db, p.date);
         checkHandover(db, p);
         if (db.groups.filter((g) => g.host_id === sessionId && g.for_date >= LM.today()).length >= 10) {
           fail("You already have 10 upcoming groups");
@@ -394,19 +408,67 @@
         save(db);
       },
 
+      async preferences() { return copy(read().preferences[sessionId] || null); },
+      async savePreferences(p) {
+        const db = read();
+        checkStudent(db);
+        const budget = p.weekly_budget_pence;
+        if (budget != null && !(budget >= 100 && budget <= 100000)) fail("Enter a weekly budget from £1 to £1000");
+        db.preferences[sessionId] = copy(p);
+        save(db);
+      },
+      async closedDays() { return copy(read().closed).sort((a, b) => a.day.localeCompare(b.day)); },
+
       // ------------------------------------------------------------ kitchen
 
+      async setStage(reference, date, stage) {
+        const db = read();
+        checkKitchen(db);
+        const o = db.orders.find((x) => x.reference === reference && x.status === "confirmed")
+          || fail("That order is no longer active");
+        if (stage) db.progress[`${o.id}|${date}`] = stage;
+        else delete db.progress[`${o.id}|${date}`];
+        save(db);
+      },
+      async setClosedDay(day, closed, reason) {
+        const db = read();
+        checkKitchen(db);
+        if (!day || LM.isoDay(day) > 5) fail("Choose a weekday");
+        if (day < LM.today()) fail("That day has passed");
+        db.closed = db.closed.filter((c) => c.day !== day);
+        if (closed) {
+          db.closed.push({ day, reason: (reason || "").trim().slice(0, 80) });
+          db.orders.filter((o) => o.type === "single" && o.for_date === day).forEach((o) => { o.status = "cancelled"; });
+        }
+        const week = LM.mondayOf(day);
+        const open = LM.openDays(week, closedSet(db));
+        db.orders.filter((o) => o.type === "week" && o.for_date === week && o.status === "confirmed").forEach((o) => {
+          if (!open) { o.status = "cancelled"; return; }
+          o.subtotal_pence = LM.weekPrice(o.size_id, open);
+          o.delivery_pence = o.handover === "delivery" ? LM.weekFee(open) : 0;
+        });
+        save(db);
+      },
+
+      async latestOrders() {
+        const db = read();
+        checkKitchen(db);
+        return db.orders.filter((o) => o.status === "confirmed")
+          .sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 5)
+          .map(({ reference, for_date, type, created_at }) => ({ reference, for_date, type, created_at }));
+      },
       async kitchenOrders(date) {
         const db = read();
         checkKitchen(db);
         const week = LM.mondayOf(date);
         const day = LM.isoDay(date);
         return db.orders.filter((o) => o.status === "confirmed"
-          && ((o.type === "single" && o.for_date === date) || (o.type === "week" && day <= 5 && o.for_date === week)))
+          && ((o.type === "single" && o.for_date === date)
+            || (o.type === "week" && day <= 5 && o.for_date === week && !closedSet(db).has(date))))
           .map((o) => ({
             reference: o.reference, student: account(db, o.student_id).name, type: o.type, slot: o.slot,
             handover: o.handover, point: pointName(db, o.pickup_point_id), address: o.address,
-            group_code: groupCode(db, o.group_id),
+            group_code: groupCode(db, o.group_id), stage: db.progress[`${o.id}|${date}`] || null,
             items: o.type === "single" ? copy(o.items) : weekItems(db, o, day),
           }))
           .sort((a, b) => a.slot.localeCompare(b.slot) || a.student.localeCompare(b.student));

@@ -8,8 +8,8 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
     date: LM.isoDay(today) <= 5 ? today : LM.addDays(LM.mondayOf(today), 7),
     week: LM.openWeeks()[0], diet: "vegetarian",
   };
-  const TABS = [["orders", "To prepare"], ["menu", "Menu and prices"], ["weekly", "Weekly menus"], ["feedback", "Feedback"]];
-  const ALLERGENS = ["celery", "gluten", "milk", "mustard", "peanuts", "sesame", "soya", "sulphites", "tree nuts", "lupin"];
+  const TABS = [["orders", "To prepare"], ["menu", "Menu and prices"], ["weekly", "Weekly menus"], ["closed", "Closed days"], ["feedback", "Feedback"]];
+  const ALLERGENS = LM.ALLERGENS;
 
   await api.renew();
   root.innerHTML = `
@@ -30,15 +30,34 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
     const screen = root.querySelector("#screen");
     screen.onclick = null;
     screen.onchange = null;
-    const views = { orders: viewOrders, menu: viewMenu, weekly: viewWeekly, feedback: viewFeedback };
+    const views = { orders: viewOrders, menu: viewMenu, weekly: viewWeekly, closed: viewClosed, feedback: viewFeedback };
     await LM.try(() => views[tab](screen));
   }
 
   // ---------------------------------------------------------------- to prepare
 
+  // function declarations, so they exist before the first screen is drawn above
+  function placedAt(iso) {
+    return new Date(iso).toLocaleString("en-GB",
+      { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" });
+  }
+  function itemText(items) {
+    return (items || []).map((i) => `${i.quantity} × ${esc(i.name)} (${LM.sizeLabel(i.size_id)})`).join("<br>");
+  }
+
   async function viewOrders(screen) {
-    const orders = await api.kitchenOrders(state.date);
+    await api.renew();
+    // today (if it is a lunch day) and the next two weeks: students order from tomorrow onwards
+    const days = [...(LM.isoDay(today) <= 5 ? [today] : []), ...LM.lunchDays()];
+    const latest = await api.latestOrders();
+    const shut = new Set((await api.closedDays()).map((c) => c.day));
+    const wanted = [...new Set([...days, state.date, ...latest.map((o) => o.for_date)])];
+    const lists = await Promise.all(wanted.map((d) => api.kitchenOrders(d)));
     if (state.tab !== "orders") return;
+    const byDay = new Map(wanted.map((d, i) => [d, lists[i]]));
+    const orders = byDay.get(state.date);
+    const newest = latest.map((o) => ({ ...o, ...(byDay.get(o.for_date).find((x) => x.reference === o.reference) || {}) }));
+
     const dishes = new Map();
     orders.forEach((o) => (o.items || []).forEach((i) => {
       const row = dishes.get(i.name) || { s1: 0, s12: 0, s23: 0 };
@@ -49,10 +68,23 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
     const final = !LM.isOpen("single", state.date);
 
     screen.innerHTML = `
+      <div class="heading"><h2>Newest orders</h2><button class="btn small-btn" data-refresh>Refresh</button></div>
+      <div class="card feed">${newest.length ? newest.map((o) => `
+        <button class="feed-row" data-day="${o.for_date}" data-ref="${esc(o.reference)}">
+          <span class="grow"><b>${esc(o.student || "")}</b> · ${(o.items || []).map((i) => `${i.quantity} × ${esc(i.name)}`).join(", ")}
+            <span class="muted small">${o.type === "week" ? "Weekly plan, week of" : "For"} ${LM.date(o.for_date)} · placed ${placedAt(o.created_at)}</span></span>
+          <span class="chevron" aria-hidden="true">›</span>
+        </button>`).join("") : `<p class="empty">No orders yet.</p>`}</div>
+
+      <h2>By lunch day</h2>
+      <div class="days">${days.map((d) => `<button class="day ${d === state.date ? "on" : ""}" data-day="${d}">
+        <span>${d === today ? "Today" : LM.date(d).replace(/ [A-Za-z]+$/, "")}</span><b>${shut.has(d) ? "Closed" : byDay.get(d).length}</b></button>`).join("")}
+        <label class="day other">Other day<input type="date" id="day" value="${state.date}"></label>
+      </div>
       <div class="heading"><h1>${LM.date(state.date)}</h1>
-        <label class="inline">Day<input type="date" id="day" value="${state.date}"></label></div>
-      <p>${final ? `<span class="tag good">Final: ordering has closed</span>`
-        : `<span class="tag warm">Still open: more orders can arrive until the end of ${LM.date(LM.cutoff("single", state.date))}</span>`}</p>
+        ${shut.has(state.date) ? `<span class="tag bad">Closed day</span>`
+          : final ? `<span class="tag good">Final: ordering closed</span>`
+          : `<span class="tag warm">Open until the end of ${LM.date(LM.cutoff("single", state.date))}</span>`}</div>
       <div class="stats">
         <div class="card stat"><span class="muted">Orders</span><b>${orders.length}</b></div>
         <div class="card stat"><span class="muted">Items to make</span><b>${portions}</b></div>
@@ -64,14 +96,37 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
           <tbody>${[...dishes].sort().map(([name, r]) => `<tr><td>${esc(name)}</td>${
             LM.SIZES.map((s) => `<td>${r[s.id] || "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
         <h2>Handover</h2>
-        <div class="card table-wrap"><table><thead><tr><th>Time</th><th>Name</th><th>Where</th><th>Items</th><th>Reference</th></tr></thead>
-          <tbody>${orders.map((o) => `<tr><td>${esc(o.slot)}</td><td>${esc(o.student)}</td>
+        <div class="card table-wrap"><table class="stack"><thead><tr><th>Time</th><th>Name</th><th>Where</th><th>Items</th><th>Status</th><th>Reference</th></tr></thead>
+          <tbody>${orders.map((o) => `<tr data-order="${esc(o.reference)}"><td>${esc(o.slot)}</td><td><b>${esc(o.student)}</b></td>
             <td>${o.handover === "pickup" ? esc(o.point) : "Deliver: " + esc(o.address)}</td>
-            <td>${(o.items || []).map((i) => `${i.quantity} × ${esc(i.name)} (${LM.sizeLabel(i.size_id)})`).join("<br>")}</td>
-            <td>${esc(o.reference)}${o.type === "week" ? "<br>weekly" : o.group_code ? "<br>group " + esc(o.group_code) : ""}</td></tr>`).join("")}
+            <td>${itemText(o.items)}</td>
+            <td><select class="stage ${o.stage || ""}" data-stage="${esc(o.reference)}" aria-label="Status for ${esc(o.student)}">${
+              LM.options(["", "preparing", "ready", "collected"].map((s) => [s, LM.stageLabel(s, o.handover)]), o.stage || "")}</select></td>
+            <td class="muted small">${esc(o.reference)}${o.type === "week" ? " · weekly" : o.group_code ? " · group " + esc(o.group_code) : ""}</td></tr>`).join("")}
           </tbody></table></div>` : `<p class="empty">No orders for this day.</p>`}`;
-    screen.onchange = (e) => {
+
+    screen.onchange = async (e) => {
       if (e.target.id === "day" && e.target.value) { state.date = e.target.value; show("orders"); }
+      const select = e.target.closest("[data-stage]");
+      if (!select) return;
+      await LM.try(async () => {
+        await api.setStage(select.dataset.stage, state.date, select.value);
+        select.className = `stage ${select.value}`;
+        LM.toast("Status updated");
+      });
+    };
+    screen.onclick = async (e) => {
+      if (e.target.closest("[data-refresh]")) {
+        await show("orders");
+        return LM.toast("Up to date");
+      }
+      const day = e.target.closest("[data-day]");
+      if (!day) return undefined;
+      state.date = day.dataset.day;
+      await show("orders");
+      const row = day.dataset.ref && screen.querySelector(`[data-order="${day.dataset.ref}"]`);
+      if (row) { row.classList.add("found"); row.scrollIntoView({ block: "center" }); }
+      return undefined;
     };
   }
 
@@ -80,7 +135,7 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
   async function viewMenu(screen) {
     const { products } = await api.catalogue();
     if (state.tab !== "menu") return;
-    const table = (kind, title) => `<h2>${title}</h2><div class="card table-wrap"><table>
+    const table = (kind, title) => `<h2>${title}</h2><div class="card table-wrap"><table class="stack menu-table">
       <thead><tr><th>Item</th><th>Cuisine</th><th>Diet</th><th>Serves 1 price (£)</th><th>On sale</th><th></th></tr></thead>
       <tbody>${products.filter((p) => p.kind === kind).map((p) => `<tr data-row="${esc(p.id)}">
         <td>${esc(p.icon)} ${esc(p.name)}</td><td>${esc(p.cuisine)}</td><td>${LM.diet(p.diet)}</td>
@@ -194,6 +249,66 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
         LM.toast("Weekly menu saved");
       });
       return undefined;
+    };
+  }
+
+  // ---------------------------------------------------------------- closed days
+
+  async function viewClosed(screen) {
+    const list = (await api.closedDays()).filter((c) => c.day >= today);
+    if (state.tab !== "closed") return;
+    screen.innerHTML = `
+      <h1>Closed days</h1>
+      <p class="muted small">Students cannot order for a closed day. Closing one cancels its one-off orders
+        and takes a fifth off weekly plans for that week.</p>
+      <form id="close" class="card narrow" novalidate>
+        <label>Day<input type="date" name="day" required min="${today}"></label>
+        <label>Reason students will see<input name="reason" maxlength="80" placeholder="Christmas Day"></label>
+        <p class="note warn" id="effect" hidden></p>
+        <button class="btn primary wide" type="submit">Close this day</button>
+      </form>
+      <h2>Coming up</h2>
+      ${list.length ? `<ul class="list card narrow">${list.map((c) => `<li class="row between">
+        <span><b>${LM.date(c.day)}</b> <span class="muted">${esc(c.reason)}</span></span>
+        <button class="btn small-btn" data-reopen="${c.day}">Reopen</button></li>`).join("")}</ul>`
+        : `<p class="empty">No closed days.</p>`}`;
+
+    const form = screen.querySelector("#close");
+    const button = form.querySelector("button[type=submit]");
+    let confirmed = null;
+    form.oninput = () => { confirmed = null; button.textContent = "Close this day"; screen.querySelector("#effect").hidden = true; };
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const f = new FormData(form);
+      const day = f.get("day");
+      await LM.busy(button, async () => {
+        // first press shows what will happen, the second does it
+        if (confirmed !== day) {
+          const orders = await api.kitchenOrders(day);
+          const singles = orders.filter((o) => o.type === "single").length;
+          const weekly = orders.length - singles;
+          const effect = screen.querySelector("#effect");
+          effect.hidden = false;
+          effect.textContent = `${LM.date(day)}: ${singles} one-off order(s) will be cancelled and ${weekly} weekly plan(s) `
+            + "charged less. Reopening does not bring cancelled orders back.";
+          confirmed = day;
+          button.textContent = "Confirm: close this day";
+          return;
+        }
+        await api.setClosedDay(day, true, f.get("reason"));
+        LM.toast(`${LM.date(day)} is now closed`);
+        await show("closed");
+      });
+    };
+    screen.onclick = async (e) => {
+      const reopen = e.target.closest("[data-reopen]");
+      if (!reopen) return;
+      await LM.busy(reopen, async () => {
+        await api.setClosedDay(reopen.dataset.reopen, false, "");
+        LM.toast("Day reopened");
+        await show("closed");
+      });
     };
   }
 
