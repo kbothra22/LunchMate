@@ -1,0 +1,112 @@
+// Supabase backend: the same methods as api-demo.js.
+(function () {
+  const LIBRARY = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
+
+  function loadLibrary() {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = LIBRARY;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error("Could not load Supabase. Check your connection."));
+      document.head.appendChild(script);
+    });
+  }
+
+  window.LM.createSupabaseApi = async function (config) {
+    await loadLibrary();
+    const db = window.supabase.createClient(config.SUPABASE_URL, config.SUPABASE_ANON_KEY, {
+      auth: { storageKey: "lunchmate" },
+    });
+
+    async function run(query) {
+      const { data, error } = await query;
+      if (error) throw new Error(error.message);
+      return data;
+    }
+    const rpc = (name, args) => run(db.rpc(name, args));
+    const userId = async () => {
+      const { data } = await db.auth.getSession();
+      return data.session ? data.session.user.id : null;
+    };
+
+    return {
+      mode: "supabase",
+
+      async me() {
+        const { data } = await db.auth.getSession();
+        if (!data.session) return null;
+        const me = await rpc("me");
+        if (!me) {
+          await db.auth.signOut({ scope: "local" });
+          return null;
+        }
+        return me;
+      },
+
+      async signIn(email, password) {
+        const { error } = await db.auth.signInWithPassword({ email: email.trim(), password });
+        if (error) {
+          throw new Error(error.message === "Invalid login credentials"
+            ? "Wrong email or password. New here? Choose Create account."
+            : error.message);
+        }
+      },
+
+      async signUp(email, password, name) {
+        const { data, error } = await db.auth.signUp({
+          email: email.trim(),
+          password,
+          options: { data: { full_name: name.trim() }, emailRedirectTo: location.href.split("#")[0] },
+        });
+        if (error) throw new Error(error.message);
+        return { needsConfirmation: !data.session };
+      },
+
+      async signOut() { await db.auth.signOut({ scope: "local" }); },
+
+      async catalogue() {
+        const [products, points] = await Promise.all([
+          run(db.from("products").select("*").order("name")),
+          run(db.from("pickup_points").select("*").order("name")),
+        ]);
+        return { products, points };
+      },
+      async weekMenu(week, diet) {
+        const rows = await run(db.from("weekly_menus").select("day, products(*)")
+          .eq("week_start", week).eq("diet", diet).order("day"));
+        return rows.map((r) => r.products);
+      },
+
+      myOrders: () => rpc("my_orders"),
+      placeOrder: (order) => rpc("place_order", { p: order }),
+      cancelOrder: (id) => rpc("cancel_order", { p_id: id }),
+      createGroup: (group) => rpc("create_group", { p: group }),
+      groupSummary: (code) => rpc("group_summary", { p_code: code }),
+      myGroups: () => rpc("my_groups"),
+
+      renew: () => rpc("renew_subscriptions"),
+      async mySubscription() {
+        return run(db.from("subscriptions").select("*").eq("student_id", await userId())
+          .eq("status", "active").maybeSingle());
+      },
+      subscribe: (plan) => rpc("subscribe", { p: plan }),
+      stopSubscription: () => rpc("stop_subscription"),
+
+      feedbackStatus: () => rpc("feedback_status"),
+      async myFeedback() {
+        return run(db.from("feedback").select("*").eq("student_id", await userId())
+          .order("created_at", { ascending: false }));
+      },
+      sendFeedback: (feedback) => rpc("send_feedback", { p: feedback }),
+
+      // ------------------------------------------------------------ kitchen
+
+      kitchenOrders: (date) => rpc("kitchen_orders", { p_date: date }),
+      addProduct: (product) => run(db.from("products").insert(product)),
+      updateProduct: (id, changes) => run(db.from("products").update(changes).eq("id", id)),
+      setWeeklyMenu: (week, diet, ids) => rpc("set_weekly_menu", { p_week: week, p_diet: diet, p_products: ids }),
+      kitchenFeedback: () => rpc("kitchen_feedback"),
+      answerFeedback: (id, status, reply) => rpc("answer_feedback", { p_id: id, p_status: status, p_reply: reply }),
+    };
+  };
+})();

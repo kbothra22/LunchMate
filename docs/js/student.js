@@ -1,0 +1,497 @@
+// The student screens: meals, boxes, weekly plan, friends group, orders and feedback.
+window.LM.startStudent = async function (root, api, me, logOut) {
+  const LM = window.LM;
+  const { esc, money } = LM;
+  const state = {
+    tab: "meals", cuisine: "All", vegan: false, basket: [], group: null,
+    diet: "vegetarian", topic: "cuisine", found: null,
+  };
+  let products = [];
+  let points = [];
+
+  const TABS = [
+    ["meals", "Meals", '<path d="M3 12h18a9 9 0 0 1-18 0zM9 8c-1-2 1-3 0-5M15 8c-1-2 1-3 0-5"/>'],
+    ["boxes", "Boxes", '<path d="M3 8l9-4 9 4v9l-9 4-9-4zM3 8l9 4 9-4M12 12v9"/>'],
+    ["weekly", "Weekly", '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'],
+    ["group", "Group", '<circle cx="9" cy="9" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c1-6 11-6 12 0M16 15c3 0 5 2 5 4"/>'],
+    ["orders", "Orders", '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'],
+    ["feedback", "Feedback", '<path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/>'],
+  ];
+
+  const product = (id) => products.find((p) => p.id === id);
+  const linePrice = (l) => LM.sizePrice(product(l.product_id).price_pence, l.size_id) * l.quantity;
+  const subtotal = () => state.basket.reduce((t, l) => t + linePrice(l), 0);
+
+  ({ products, points } = await api.catalogue());
+  await api.renew();
+  renderShell();
+  await show(state.tab);
+
+  function renderShell() {
+    root.innerHTML = `
+      <header class="topbar"><span class="brand">${LM.logo}<span>LunchMate</span></span>
+        <span class="row"><span class="muted small">Hi, ${esc(me.name.split(" ")[0])}</span>
+        <button class="link" id="out">Log out</button></span></header>
+      <main class="screen" id="screen"></main>
+      <div id="basket-bar"></div>
+      <nav class="tabbar" aria-label="Main">${TABS.map(([id, label, icon]) =>
+        `<button data-tab="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${label}</button>`).join("")}
+      </nav>`;
+    root.querySelector("#out").onclick = logOut;
+    root.querySelector(".tabbar").onclick = (e) => {
+      const button = e.target.closest("[data-tab]");
+      if (button) show(button.dataset.tab);
+    };
+  }
+
+  async function show(tab) {
+    const moved = tab !== state.tab;
+    state.tab = tab;
+    root.querySelectorAll(".tabbar button").forEach((b) => {
+      b.classList.toggle("active", b.dataset.tab === tab);
+      b.setAttribute("aria-current", b.dataset.tab === tab ? "page" : "false");
+    });
+    const screen = root.querySelector("#screen");
+    screen.onclick = null;
+    screen.onchange = null;
+    if (moved) window.scrollTo(0, 0);
+    drawBasketBar();
+    const views = {
+      meals: (s) => viewShop(s, "meal"), boxes: (s) => viewShop(s, "box"), weekly: viewWeekly,
+      group: viewGroup, orders: viewOrders, feedback: viewFeedback,
+    };
+    await LM.try(() => views[tab](screen));
+  }
+
+  // ---------------------------------------------------------------- meals and boxes
+
+  function dishCard(p) {
+    return `<article class="card dish">
+      <div class="dish-top"><span class="dish-icon" aria-hidden="true">${esc(p.icon)}</span>
+        <div class="grow"><h3>${esc(p.name)}</h3>
+          <div class="row wrap tight">${LM.diet(p.diet)}<span class="tag">${esc(p.cuisine)}</span>
+            ${p.cook_minutes ? `<span class="tag">${p.cook_minutes} min cook</span>` : ""}</div></div></div>
+      <p class="small">${esc(p.description)}</p>
+      <p class="muted small">${esc(LM.allergens(p.allergens))}</p>
+      ${p.kind === "box" ? `<details class="small"><summary>What's in the box and how to cook it</summary>
+        <p><b>In the box:</b> ${esc(p.ingredients)}</p><p><b>Method:</b> ${esc(p.steps)}</p></details>` : ""}
+      <div class="row buy">
+        <select aria-label="Size of ${esc(p.name)}" data-size="${esc(p.id)}">${LM.options(LM.SIZES.map((s) =>
+          [s.id, `${s.label} · ${money(LM.sizePrice(p.price_pence, s.id))}`]))}</select>
+        <button class="btn primary" data-add="${esc(p.id)}">Add</button>
+      </div>
+    </article>`;
+  }
+
+  async function viewShop(screen, kind) {
+    const mine = products.filter((p) => p.active && p.kind === kind);
+    const cuisines = ["All", ...new Set(mine.map((p) => p.cuisine))]
+      .sort((a, b) => (b === "All") - (a === "All") || (b === "Indian") - (a === "Indian") || a.localeCompare(b));
+    if (!cuisines.includes(state.cuisine)) state.cuisine = "All";
+    const shown = mine.filter((p) => (state.cuisine === "All" || p.cuisine === state.cuisine)
+      && (!state.vegan || p.diet === "vegan"));
+
+    screen.innerHTML = `
+      <h1>${kind === "meal" ? "Ready-to-eat meals" : "Ingredient boxes"}</h1>
+      <p class="muted">${kind === "meal" ? "Order by the end of the day before."
+        : "Everything measured out for you to cook. Order by the end of the day before."}</p>
+      ${state.group ? `<p class="note">Ordering with group <b>${esc(state.group.code)}</b> for
+        ${LM.date(state.group.date)} at ${esc(state.group.slot)}.
+        <button class="link" data-leave>Order on my own instead</button></p>` : ""}
+      <div class="chips scroll">${cuisines.map((c) =>
+        `<button class="chip ${c === state.cuisine ? "on" : ""}" data-cuisine="${esc(c)}">${esc(c)}</button>`).join("")}
+        <button class="chip ${state.vegan ? "on" : ""}" data-vegan aria-pressed="${state.vegan}">Vegan only</button>
+      </div>
+      ${shown.length ? shown.map(dishCard).join("") : `<p class="empty">Nothing matches. Try another cuisine.</p>`}`;
+
+    screen.onclick = (e) => {
+      const cuisine = e.target.closest("[data-cuisine]");
+      if (cuisine) { state.cuisine = cuisine.dataset.cuisine; return show(state.tab); }
+      if (e.target.closest("[data-vegan]")) { state.vegan = !state.vegan; return show(state.tab); }
+      if (e.target.closest("[data-leave]")) { state.group = null; return show(state.tab); }
+      const add = e.target.closest("[data-add]");
+      if (add) addToBasket(add.dataset.add, screen.querySelector(`[data-size="${add.dataset.add}"]`).value);
+      return undefined;
+    };
+  }
+
+  function addToBasket(productId, sizeId) {
+    const same = state.basket.find((l) => l.product_id === productId && l.size_id === sizeId);
+    if (same) {
+      if (same.quantity >= 10) return LM.toast("10 is the most of one item", true);
+      same.quantity += 1;
+    } else if (state.basket.length >= 10) {
+      return LM.toast("Your basket is full", true);
+    } else {
+      state.basket.push({ product_id: productId, size_id: sizeId, quantity: 1 });
+    }
+    LM.toast(`Added ${product(productId).name}`);
+    return drawBasketBar();
+  }
+
+  function drawBasketBar() {
+    const bar = root.querySelector("#basket-bar");
+    const count = state.basket.reduce((t, l) => t + l.quantity, 0);
+    const visible = count && (state.tab === "meals" || state.tab === "boxes");
+    root.classList.toggle("has-basket", Boolean(visible));
+    bar.innerHTML = visible ? `<button class="btn primary wide basket-button">
+      View basket · ${count} item${count > 1 ? "s" : ""} · ${money(subtotal())}</button>` : "";
+    if (visible) bar.firstElementChild.onclick = checkout;
+  }
+
+  function checkout() {
+    const group = state.group;
+    const days = LM.lunchDays();
+    const body = LM.sheet("Your basket", `
+      <ul class="list">${state.basket.map((l, i) => `<li class="row between">
+        <span>${l.quantity} × ${esc(product(l.product_id).name)}<br>
+          <span class="muted small">${LM.sizeLabel(l.size_id)}</span></span>
+        <span class="row tight">${money(linePrice(l))}
+          <button class="icon-btn" data-remove="${i}" aria-label="Remove ${esc(product(l.product_id).name)}">&times;</button></span>
+      </li>`).join("")}</ul>
+      <form id="checkout" novalidate>
+        ${group ? `<p class="note">Group <b>${esc(group.code)}</b>: ${LM.date(group.date)} at ${esc(group.slot)},
+          ${group.handover === "pickup" ? esc(group.point) : "delivered to " + esc(group.address)}.</p>`
+          : `<label>Day<select name="date">${LM.options(days.map((d) => [d, LM.date(d)]), days[0])}</select></label>
+             ${LM.handoverFields(points)}`}
+        <div id="totals"></div>
+        <p class="muted small">Demo checkout: no card details and no real payment.</p>
+        <button class="btn primary wide" type="submit">Place order</button>
+      </form>`);
+    const form = body.querySelector("#checkout");
+
+    function totals() {
+      const delivery = group ? group.handover === "delivery" : new FormData(form).get("handover") === "delivery";
+      const people = group ? group.people + 1 : 1;
+      const percent = group ? LM.groupPercent(people) : 0;
+      const off = Math.round((subtotal() * percent) / 100);
+      const fee = delivery && people < 3 ? LM.DELIVERY : 0;
+      body.querySelector("#totals").innerHTML = `
+        ${off ? `<p class="row between"><span>Group discount ${percent}%</span><span>-${money(off)}</span></p>` : ""}
+        ${delivery ? `<p class="row between"><span>Delivery</span><span>${fee ? money(fee) : "Free"}</span></p>` : ""}
+        <p class="total"><span>Total</span><b>${money(subtotal() - off + fee)}</b></p>
+        ${group ? `<p class="muted small">The final discount depends on how many friends are in when the group
+          closes at the end of ${LM.date(LM.cutoff("single", group.date))}.</p>`
+          : `<p class="muted small">You can cancel until the end of ${
+            LM.date(LM.cutoff("single", new FormData(form).get("date")))}.</p>`}`;
+    }
+    if (!group) LM.wireHandover(form, totals);
+    totals();
+
+    body.onclick = (e) => {
+      const remove = e.target.closest("[data-remove]");
+      if (!remove) return;
+      state.basket.splice(Number(remove.dataset.remove), 1);
+      drawBasketBar();
+      if (state.basket.length) checkout(); else LM.closeSheet();
+    };
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      await LM.busy(form.querySelector("button[type=submit]"), async () => {
+        const order = group ? { group_code: group.code }
+          : { date: new FormData(form).get("date"), ...LM.readHandover(form) };
+        const result = await api.placeOrder({ ...order, items: state.basket });
+        state.basket = [];
+        state.group = null;
+        drawBasketBar();
+        done("Order placed", `Reference ${result.reference} · ${money(result.total_pence)}`);
+      });
+    };
+  }
+
+  function done(title, detail) {
+    const body = LM.sheet(title, `<div class="success"><div class="tick">✓</div>
+      <p>${esc(detail)}</p><button class="btn primary" id="see">See my orders</button></div>`);
+    body.querySelector("#see").onclick = () => { LM.closeSheet(); show("orders"); };
+  }
+
+  // ---------------------------------------------------------------- weekly plan
+
+  async function viewWeekly(screen) {
+    const [subscription, orders] = await Promise.all([api.mySubscription(), api.myOrders()]);
+    if (state.tab !== "weekly") return;
+    const weeks = LM.openWeeks();
+    if (subscription) state.diet = subscription.diet;
+
+    let current = "";
+    if (subscription) {
+      const mine = orders.filter((o) => o.subscription_id === subscription.id).map((o) => o.for_date);
+      const next = mine.length ? LM.addDays(mine[mine.length - 1], 7) : null;
+      current = `<article class="card highlight">
+        <p class="eyebrow">Your subscription</p>
+        <h3>${subscription.diet === "vegan" ? "Vegan" : "Vegetarian"} set menu · ${LM.sizeLabel(subscription.size_id)}</h3>
+        <p class="small">Renews every week at ${esc(subscription.slot)} until you stop it.</p>
+        ${next ? `<p class="muted small">The week of ${LM.date(next)} is added after
+          ${LM.date(LM.cutoff("week", next))}. Stop by the end of that day if you do not want it.</p>` : ""}
+        <button class="btn danger" data-stop>Stop subscription</button>
+      </article>`;
+    }
+
+    screen.innerHTML = `
+      <h1>Weekly set menu</h1>
+      <p class="muted">Five lunches, Monday to Friday, from ${money(LM.WEEK_PRICE)} a week.
+        Choose at least 3 days before the week starts.</p>
+      ${current}
+      <form id="plan" novalidate>
+        <label>Week starting<select name="week">${LM.options(weeks.map((w) => [w, LM.date(w)]), weeks[0])}</select></label>
+        <fieldset><legend>Diet</legend>
+          ${LM.picks("diet", [["vegetarian", "Vegetarian"], ["vegan", "Vegan"]], state.diet)}</fieldset>
+        <div id="menu"></div>
+        <label>Size<select name="size_id">${LM.options(LM.SIZES.map((s) =>
+          [s.id, `${s.label} · ${money(LM.sizePrice(LM.WEEK_PRICE, s.id))} a week`]))}</select></label>
+        ${LM.handoverFields(points)}
+        <label class="check"><input type="checkbox" name="repeat" ${subscription ? "disabled" : "checked"}>
+          <span>Renew every week until I stop${subscription ? " (you already have a subscription)" : ""}</span></label>
+        <div id="week-total"></div>
+        <p class="muted small">Demo checkout: no card details and no real payment.</p>
+        <button class="btn primary wide" type="submit">Reserve this week</button>
+      </form>`;
+
+    const form = screen.querySelector("#plan");
+    let latest = 0;
+    async function refresh() {
+      const f = new FormData(form);
+      const week = f.get("week");
+      state.diet = f.get("diet");
+      const price = LM.sizePrice(LM.WEEK_PRICE, f.get("size_id"));
+      const fee = f.get("handover") === "delivery" ? LM.WEEK_DELIVERY : 0;
+      screen.querySelector("#week-total").innerHTML = `
+        ${fee ? `<p class="row between"><span>Delivery for the week</span><span>${money(fee)}</span></p>` : ""}
+        <p class="total"><span>This week</span><b>${money(price + fee)}</b></p>
+        <p class="muted small">Choose or cancel by the end of ${LM.date(LM.cutoff("week", week))}.</p>`;
+      const ticket = ++latest;
+      const menu = await api.weekMenu(week, state.diet);
+      if (ticket !== latest || !screen.querySelector("#menu")) return;
+      screen.querySelector("#menu").innerHTML = menu.length === 5 ? `<ul class="list card">${menu.map((p, i) => `
+        <li><b>${LM.date(LM.addDays(week, i))}</b> · ${esc(p.icon)} ${esc(p.name)}<br>
+          <span class="muted small">${esc(p.cuisine)} · ${esc(LM.allergens(p.allergens))}</span></li>`).join("")}</ul>`
+        : `<p class="note">The menu for this week is not published yet.</p>`;
+    }
+    LM.wireHandover(form, () => LM.try(refresh));
+    await refresh();
+
+    screen.onclick = async (e) => {
+      const stop = e.target.closest("[data-stop]");
+      if (stop && LM.confirmTap(stop)) {
+        await LM.busy(stop, async () => {
+          await api.stopSubscription();
+          LM.toast("Subscription stopped. Weeks already reserved are in Orders.");
+          await show("weekly");
+        });
+      }
+    };
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      await LM.busy(form.querySelector("button[type=submit]"), async () => {
+        const f = new FormData(form);
+        const reference = await api.subscribe({
+          week: f.get("week"), diet: f.get("diet"), size_id: f.get("size_id"),
+          repeat: f.get("repeat") === "on", ...LM.readHandover(form),
+        });
+        done("Week reserved", `Week of ${LM.date(f.get("week"))} · reference ${reference}`);
+        await show("weekly");
+      });
+    };
+  }
+
+  // ---------------------------------------------------------------- friends group
+
+  function discountLine(g) {
+    const now = g.percent ? `${g.percent}% off for everyone` : "No discount yet";
+    if (g.people >= 5) return now;
+    const target = g.people >= 3 ? 5 : 3;
+    return `${now}. ${target - g.people} more for ${LM.groupPercent(target)}% off`;
+  }
+
+  function groupCard(g) {
+    return `<article class="card">
+      <div class="row between"><h3 class="code">${esc(g.code)}</h3>
+        <button class="btn" data-copy="${esc(g.code)}">Copy code</button></div>
+      <p class="small">${LM.date(g.date)} at ${esc(g.slot)} ·
+        ${g.handover === "pickup" ? esc(g.point) : "Delivery to " + esc(g.address)} · started by ${esc(g.host)}</p>
+      <p><span class="tag warm">${esc(discountLine(g))}</span></p>
+      <ul class="list">${g.members.length ? g.members.map((m) => `<li class="small"><b>${esc(m.name)}${m.me ? " (you)" : ""}</b>:
+        ${esc(m.items)}</li>`).join("") : `<li class="muted small">No meals added yet</li>`}</ul>
+      ${g.joined ? `<p class="muted small">You're in. To change your meal, cancel it in Orders and add it again.</p>`
+        : g.open ? `<button class="btn primary wide" data-join="${esc(g.code)}">Add my meal</button>`
+          : `<p class="muted small">This group has closed.</p>`}
+    </article>`;
+  }
+
+  async function viewGroup(screen) {
+    const groups = await api.myGroups();
+    if (state.tab !== "group") return;
+    if (state.found) state.found = await LM.try(() => api.groupSummary(state.found.code)) || null;
+    const days = LM.lunchDays();
+    const shown = [...groups];
+    if (state.found && !shown.some((g) => g.code === state.found.code)) shown.unshift(state.found);
+
+    screen.innerHTML = `
+      <h1>Order with friends</h1>
+      <p class="muted">Everyone pays for their own meal. 3-4 people get 5% off, 5 or more get 10% off,
+        and delivery is free from 3 people.</p>
+      <form id="join" class="card" novalidate>
+        <h3>Join your friends</h3>
+        <label>Group code<input name="code" required maxlength="8" autocapitalize="characters" autocomplete="off"></label>
+        <button class="btn primary wide" type="submit">Find group</button>
+      </form>
+      ${shown.length ? `<h2>Groups</h2>${shown.map(groupCard).join("")}` : ""}
+      <details class="card"><summary><b>Start a new group</b></summary>
+        <form id="start" novalidate>
+          <label>Day<select name="date">${LM.options(days.map((d) => [d, LM.date(d)]), days[0])}</select></label>
+          ${LM.handoverFields(points)}
+          <button class="btn primary wide" type="submit">Create group code</button>
+        </form>
+      </details>`;
+
+    const join = screen.querySelector("#join");
+    join.onsubmit = async (e) => {
+      e.preventDefault();
+      if (!join.reportValidity()) return;
+      await LM.busy(join.querySelector("button"), async () => {
+        state.found = await api.groupSummary(new FormData(join).get("code"));
+        await show("group");
+      });
+    };
+    const start = screen.querySelector("#start");
+    LM.wireHandover(start);
+    start.onsubmit = async (e) => {
+      e.preventDefault();
+      await LM.busy(start.querySelector("button[type=submit]"), async () => {
+        const code = await api.createGroup({ date: new FormData(start).get("date"), ...LM.readHandover(start) });
+        state.found = await api.groupSummary(code);
+        LM.toast(`Group ${code} created. Share the code, then add your meal.`);
+        await show("group");
+        window.scrollTo(0, 0);
+      });
+    };
+
+    screen.onclick = async (e) => {
+      const copy = e.target.closest("[data-copy]");
+      if (copy) {
+        try {
+          await navigator.clipboard.writeText(copy.dataset.copy);
+          LM.toast("Code copied");
+        } catch (error) { LM.toast(`Share this code: ${copy.dataset.copy}`); }
+      }
+      const add = e.target.closest("[data-join]");
+      if (add) {
+        await LM.try(async () => {
+          state.group = await api.groupSummary(add.dataset.join);
+          await show("meals");
+        });
+      }
+    };
+  }
+
+  // ---------------------------------------------------------------- orders
+
+  function orderCard(o) {
+    const week = o.type === "week";
+    return `<article class="card">
+      <div class="row between"><h3>${week ? "Week of " + LM.date(o.for_date) : LM.date(o.for_date)} · ${esc(o.slot)}</h3>
+        ${o.status === "cancelled" ? `<span class="tag bad">Cancelled</span>`
+          : `<span class="tag">${week ? "Weekly plan" : o.group_code ? "Group " + esc(o.group_code) : "One-off"}</span>`}</div>
+      <ul class="list">${(o.items || []).map((i) => `<li class="small">${week
+        ? LM.date(LM.addDays(o.for_date, i.day - 1)) + ": " : i.quantity + " × "}${esc(i.name)}
+        <span class="muted">· ${LM.sizeLabel(i.size_id)}</span></li>`).join("")}</ul>
+      <p class="small">${o.handover === "pickup" ? "Pickup: " + esc(o.point) : "Delivery: " + esc(o.address)}</p>
+      <div class="row between"><span class="muted small">${esc(o.reference)}${
+        o.discount_pence ? " · saved " + money(o.discount_pence) : ""}</span><b>${money(o.total_pence)}</b></div>
+      ${o.can_cancel ? `<div class="row between"><span class="muted small">Cancel by the end of ${LM.date(o.cutoff)}</span>
+        <button class="btn danger" data-cancel="${esc(o.id)}">Cancel order</button></div>` : ""}
+    </article>`;
+  }
+
+  async function viewOrders(screen) {
+    const orders = await api.myOrders();
+    if (state.tab !== "orders") return;
+    const ends = (o) => (o.type === "week" ? LM.addDays(o.for_date, 4) : o.for_date);
+    const coming = orders.filter((o) => o.status === "confirmed" && ends(o) >= LM.today());
+    const past = orders.filter((o) => !coming.includes(o)).reverse();
+    screen.innerHTML = `
+      <h1>My orders</h1>
+      <h2>Coming up</h2>
+      ${coming.length ? coming.map(orderCard).join("") : `<p class="empty">Nothing coming up.</p>`}
+      ${past.length ? `<h2>Past and cancelled</h2>${past.map(orderCard).join("")}` : ""}`;
+    screen.onclick = async (e) => {
+      const cancel = e.target.closest("[data-cancel]");
+      if (cancel && LM.confirmTap(cancel)) {
+        await LM.busy(cancel, async () => {
+          await api.cancelOrder(cancel.dataset.cancel);
+          LM.toast("Order cancelled");
+          await show("orders");
+        });
+      }
+    };
+  }
+
+  // ---------------------------------------------------------------- feedback
+
+  const STATUS = {
+    received: ["Received", ""], planned: ["Planned", "warm"], done: ["Done", "good"], declined: ["Not possible", "bad"],
+  };
+
+  function subjects(topic) {
+    const names = topic === "cuisine" ? [...new Set(products.map((p) => p.cuisine))].sort()
+      : topic === "meal" ? products.map((p) => p.name).sort() : LM.SLOTS;
+    const other = { cuisine: "A new cuisine", meal: "A new dish", timing: "A different time" }[topic];
+    return [...names.map((n) => [n, n]), [other, other]];
+  }
+
+  async function viewFeedback(screen) {
+    const [status, mine] = await Promise.all([api.feedbackStatus(), api.myFeedback()]);
+    if (state.tab !== "feedback") return;
+    const meter = (label, have, need) => `<div class="meter"><div class="row between"><span>${label}</span>
+      <b>${Math.min(have, need)} of ${need}</b></div><div class="bar"><i style="width:${Math.min(100, (have / need) * 100)}%"></i></div></div>`;
+
+    screen.innerHTML = `
+      <h1>Feedback</h1>
+      <p class="muted">Tell us about cuisines, meals and timings. We act on it within a month.</p>
+      ${status.eligible ? `
+        <form id="feedback" class="card" novalidate>
+          <fieldset><legend>About</legend>
+            ${LM.picks("topic", [["cuisine", "Cuisines"], ["meal", "Meals"], ["timing", "Timings"]], state.topic)}</fieldset>
+          <label>Which one?<select name="subject">${LM.options(subjects(state.topic))}</select></label>
+          <fieldset><legend>Rating (5 is best)</legend>
+            ${LM.picks("rating", [1, 2, 3, 4, 5].map((n) => [n, String(n)]))}</fieldset>
+          <label>What should change?<textarea name="message" rows="4" required minlength="10" maxlength="500"></textarea></label>
+          <button class="btn primary wide" type="submit">Send feedback</button>
+        </form>`
+        : `<article class="card">
+          <h3>Not open for you yet</h3>
+          <p class="muted small">It opens after either of these. An order counts once it can no longer be cancelled.</p>
+          ${meter("One-off orders", status.singles, 5)}
+          ${meter("Weekly orders in a row", status.weeks_in_a_row, 2)}
+        </article>`}
+      ${mine.length ? `<h2>Your feedback</h2>${mine.map((f) => `<article class="card">
+        <div class="row between"><h3>${esc(f.subject)}</h3>
+          <span class="tag ${STATUS[f.status][1]}">${STATUS[f.status][0]}</span></div>
+        <p class="small">${esc(f.message)}</p>
+        <p class="muted small">Rated ${f.rating}/5 · due by ${LM.date(f.due_on)}</p>
+        ${f.reply ? `<p class="note">Kitchen: ${esc(f.reply)}</p>` : ""}
+      </article>`).join("")}` : ""}`;
+
+    const form = screen.querySelector("#feedback");
+    if (!form) return;
+    form.onchange = (e) => {
+      if (e.target.name !== "topic") return;
+      state.topic = e.target.value;
+      form.elements.subject.innerHTML = LM.options(subjects(state.topic));
+    };
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const f = new FormData(form);
+      await LM.busy(form.querySelector("button[type=submit]"), async () => {
+        await api.sendFeedback({
+          topic: f.get("topic"), subject: f.get("subject"), rating: Number(f.get("rating")), message: f.get("message"),
+        });
+        LM.toast("Thank you. We act on feedback within a month.");
+        await show("feedback");
+      });
+    };
+  }
+};

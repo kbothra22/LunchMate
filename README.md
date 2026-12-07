@@ -1,0 +1,103 @@
+# LunchMate
+
+Homely vegetarian and vegan lunches for students. A website, a mobile web app for students and a
+dashboard for the kitchen. All dishes, people, prices and allergens are made up.
+
+## What's here
+
+| Folder | Contents |
+|---|---|
+| `docs/` | The website, student app (`app/`) and signed-in website (`web/`). GitHub Pages serves this folder |
+| `supabase/` | `schema.sql` (tables, security, rules), `menu.sql` (starting menu), `demo-history.sql` (optional) |
+| `scripts/` | Rewrites the starting menu in both places |
+
+Nothing in this folder is secret.
+
+## Try it on your computer
+
+From this folder:
+
+```bash
+python3 -m http.server 8766 --directory docs
+```
+
+Then open <http://localhost:8766>. With nothing configured it runs in **demo mode**: no passwords,
+and changes are saved only in your browser.
+
+| Demo login | Shows |
+|---|---|
+| `asha@example.com` | Student with 6 past orders, so Feedback is open |
+| `ben@example.com` | Weekly subscriber with 2 weeks in a row, so Feedback is open |
+| `chloe@example.com` | Student with 3 orders, so Feedback is still locked |
+| `kitchen@example.com` | Kitchen dashboard |
+
+The demo friends group has the code `LUNCH123`.
+
+## The rules
+
+| | Rule |
+|---|---|
+| Sizes | Serves 1, serves 1-2 (1.5 times the price), serves 2-3 (2.2 times) |
+| One-off meals and boxes | Order or cancel by the end of the day before. Monday to Friday, up to 2 weeks ahead |
+| Weekly plan | Choose or cancel by the end of the day 3 days before the week starts (Friday for a Monday). £22.50 for serves 1 |
+| Renewal | A subscription adds each new week once that week's last day to choose has passed |
+| Handover | Free campus pickup, or delivery (£1.50 per order, £5 per week). Times 12:00 to 14:00 |
+| Friends group | 5% off for 3-4 people, 10% for 5 or more, free delivery from 3. Each person pays for their own |
+| Feedback | Opens after 5 one-off orders or 2 weekly orders in a row. Orders count once they cannot be cancelled. Each piece is due one month after it is sent |
+
+Dates are UK time. The database enforces these in `supabase/schema.sql`; `docs/js/rules.js` holds a
+copy for the screens and demo mode. Change both together.
+
+## 1. Connect Supabase
+
+1. Create a free project at <https://supabase.com>.
+2. Open **SQL Editor**, paste all of `supabase/schema.sql` and press **Run**.
+3. In a new query, paste all of `supabase/menu.sql` and press **Run**.
+4. From the project's **API settings**, copy the **Project URL** and the **anon / publishable** key
+   into `docs/js/config.js`.
+
+The anon key is meant to be public. The **service_role / secret** key and your database password
+must never go into any file here.
+
+To let students sign up without a confirmation email, open **Authentication → Sign In / Providers →
+Email**, turn **Confirm email** off and save. This is for the prototype only.
+
+## 2. Publish on GitHub Pages
+
+1. On GitHub, create a new **public** repository called `LunchMate`, with no README.
+2. Upload everything in this folder (drag it onto the repository's upload page, or push it with git).
+3. In the repository: **Settings → Pages → Deploy from a branch**, choose `main` and `/docs`, then Save.
+4. In Supabase, under **Authentication → URL Configuration**, set the **Site URL** to
+   `https://kbothra22.github.io/LunchMate/app/index.html`.
+
+| Link | Address |
+|---|---|
+| Website | `https://kbothra22.github.io/LunchMate/` |
+| App | `https://kbothra22.github.io/LunchMate/app/` |
+
+## 3. Make the kitchen account
+
+Everyone who signs up is a student. Sign up once in the app with the email the kitchen will use,
+then run this in the SQL Editor with that email:
+
+```sql
+update public.accounts set role = 'kitchen'
+where id = (select id from auth.users where email = 'kitchen@yourdomain.com');
+```
+
+Log out and in again to see the dashboard.
+
+## Before real people use it
+
+- Check every ingredient and allergen with whoever cooks. The ones here are invented.
+- Register the food business with the local council and follow UK allergen labelling rules.
+- Replace the demo checkout with a payment provider such as Stripe. No card details are handled today.
+- Turn **Confirm email** back on and connect an email-sending service (custom SMTP).
+- Add a privacy notice and a way to delete an account. You will be holding names and addresses (UK GDPR).
+
+## Not in this version
+
+Real payments, reminders or emails, password reset, closed days such as bank holidays, and editing a
+dish's name or ingredients after it is added (take it off sale and add a new one).
+
+Weekly menus are loaded for a year ahead. The kitchen can change any of the next 8 weeks.
