@@ -35,6 +35,20 @@ and changes are saved only in your browser.
 
 The demo friends group has the code `LUNCH123`.
 
+## Phone notifications
+
+1. Run `supabase/notifications.sql` in the SQL Editor (after `update-2.sql`).
+2. Under **Edge Functions**, create a function named `send-push` (**Via Editor**) and paste in
+   `supabase/functions/send-push/index.ts`.
+3. Turn JWT verification off for that function.
+4. Under **Edge Function Secrets**, add `VAPID_PRIVATE_KEY`. It is the private half of the key whose public
+   half is in `docs/js/config.js`. Never put it in GitHub.
+5. On a phone, open the app (iPhone: add it to the Home Screen first) and tap **Turn on**.
+
+Students hear when an order is confirmed, ready, delivered or cancelled by a closure, when a friend joins
+their group and when the kitchen answers feedback. The kitchen hears about new orders, cancellations and
+new feedback. Logging out turns notifications off on that phone.
+
 ## What students and the kitchen can do
 
 - **My profile** (optional, private to the student): weekly budget, food preferences, allergens to be warned

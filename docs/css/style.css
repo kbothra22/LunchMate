@@ -213,6 +213,10 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .chips.switch .pick span { border-color: transparent; background: transparent; }
 .chips.switch .pick input:checked + span { background: var(--green); color: #fff; box-shadow: 0 1px 4px rgba(30, 42, 34, 0.25); }
 
+.card.notify { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; margin: 6px 0 8px; }
+.card.notify p { margin: 0; }
+.card.notify .btn { flex: none; min-height: 34px; }
+
 /* ---------- login ---------- */
 .login { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px 14px;
   background: radial-gradient(circle at 50% 0%, #ffe6b0 0%, transparent 55%); }

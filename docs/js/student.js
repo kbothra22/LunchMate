@@ -170,6 +170,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         ${LM.date(state.group.date)} at ${esc(state.group.slot)}.
         <button class="link" data-leave>Order on my own instead</button></p>` : ""}
       ${budget() && days.length ? budgetBar(orders, LM.mondayOf(state.group ? state.group.date : days[0])) : ""}
+      <div id="notify"></div>
       ${!prefs && kind === "meal" ? `<p class="note">Set a weekly budget and food preferences in
         <button class="link" data-setup>My profile</button>.</p>` : ""}
       <div class="chips scroll filters"><button class="chip vegan-chip ${state.vegan ? "on" : ""}" data-vegan
@@ -179,6 +180,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       ${shown.length ? shown.map(dishCard).join("") : `<p class="empty">Nothing matches. Try another cuisine.</p>`}
       <p class="muted small">Photos are for illustration. <a href="../credits.html">Photo credits</a></p>`;
 
+    LM.push.card(screen.querySelector("#notify"), api, { onlyIfOff: true });
     const size = (id) => screen.querySelector(`input[name="size-${id}"]:checked`).value;
     screen.onchange = (e) => {
       if (!e.target.name.startsWith("size-")) return;
@@ -617,6 +619,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
 
     screen.innerHTML = `
       <div class="screen-head"><h1>My profile</h1><p class="muted small">All optional. It makes ordering quicker.</p></div>
+      <div id="notify"></div>
       <form id="profile" novalidate>
         <div class="profile-grid">
         <section class="card area-budget"><h3>Weekly budget</h3>
@@ -641,6 +644,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         <div class="save-bar"><button class="btn primary" type="submit">Save my profile</button></div>
       </form>`;
 
+    LM.push.card(screen.querySelector("#notify"), api);
     const form = screen.querySelector("#profile");
     LM.wireHandover(form);
     form.onsubmit = async (e) => {

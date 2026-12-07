@@ -68,6 +68,7 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
     const final = !LM.isOpen("single", state.date);
 
     screen.innerHTML = `
+      <div id="notify"></div>
       <div class="heading"><h2>Newest orders</h2><button class="btn small-btn" data-refresh>Refresh</button></div>
       <div class="card feed">${newest.length ? newest.map((o) => `
         <button class="feed-row" data-day="${o.for_date}" data-ref="${esc(o.reference)}">
@@ -105,6 +106,7 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
             <td class="muted small">${esc(o.reference)}${o.type === "week" ? " · weekly" : o.group_code ? " · group " + esc(o.group_code) : ""}</td></tr>`).join("")}
           </tbody></table></div>` : `<p class="empty">No orders for this day.</p>`}`;
 
+    LM.push.card(screen.querySelector("#notify"), api, { about: "Hear about new orders, cancellations and feedback." });
     screen.onchange = async (e) => {
       if (e.target.id === "day" && e.target.value) { state.date = e.target.value; show("orders"); }
       const select = e.target.closest("[data-stage]");

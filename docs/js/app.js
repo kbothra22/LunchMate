@@ -28,6 +28,7 @@
 
   async function logOut() {
     LM.closeSheet();
+    await LM.push.forget(api);
     await LM.try(() => api.signOut());
     await start();
   }

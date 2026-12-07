@@ -113,6 +113,10 @@
         } catch (error) { return []; }
       },
 
+      savePush: (endpoint, p256dh, auth) =>
+        rpc("save_push_subscription", { p_endpoint: endpoint, p_p256dh: p256dh, p_auth: auth }),
+      removePush: (endpoint) => rpc("delete_push_subscription", { p_endpoint: endpoint }),
+
       // ------------------------------------------------------------ kitchen
 
       setClosedDay: (day, closed, reason) => rpc("set_closed_day", { p_day: day, p_closed: closed, p_reason: reason }),
