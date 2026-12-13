@@ -67,6 +67,7 @@ LunchMate is a marketplace: local home cooks, cafés and caterers cook, and stud
   the 15% commission, portion ratings, cooking days and daily limit.
 - **Team dashboard** (the account with role `kitchen`): approve or pause vendors, see drop-offs, plan weekly menus.
 - **Setup:** run `supabase/update-3.sql` once, after `notifications.sql`. It adds four made-up sample vendors.
+- **Demo vendor login:** sign up with **I sell food**, don't send the application, then run `supabase/vendor-demo.sql`.
 
 Vendor names, ingredients and protein figures in the sample data are invented. Check a real vendor's registration,
 hygiene rating and labels before approving them.
