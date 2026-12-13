@@ -2,8 +2,9 @@
 window.LM.startStudent = async function (root, api, me, logOut) {
   const LM = window.LM;
   const { esc, money } = LM;
+  const web = document.body.classList.contains("web");   // the website has its own header and shop layout
   const state = {
-    tab: "meals", cuisine: "All", vegan: false, basket: [], group: null, vendor: null, filters: new Set(),
+    tab: "meals", cuisine: "All", vegan: false, basket: [], group: null, vendor: null, filters: new Set(), search: "",
     diet: "vegetarian", topic: "cuisine", found: null, again: null,
   };
   let products = [];
@@ -63,17 +64,16 @@ window.LM.startStudent = async function (root, api, me, logOut) {
   await show(state.tab);
 
   function renderShell() {
-    root.innerHTML = `
-      <header class="topbar"><span class="brand">${LM.logo}<span>LunchMate</span></span>
-        <span class="row"><button class="profile-btn" data-profile aria-label="My profile">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5.5 15-5.5 16 0"/></svg>
-          ${esc(me.name.split(" ")[0])}</button>
-        <button class="link" id="out">Log out</button></span></header>
-      <main class="screen" id="screen"></main>
-      <div id="basket-bar"></div>
-      <nav class="tabbar" aria-label="Main">${TABS.map(([id, label, icon]) =>
-        `<button data-tab="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${label}</button>`).join("")}
-      </nav>`;
+    const brand = `<span class="brand">${LM.logo}<span>LunchMate</span></span>`;
+    const account = `<span class="row"><button class="profile-btn" data-profile aria-label="My profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5.5 15-5.5 16 0"/></svg>
+        ${esc(me.name.split(" ")[0])}</button>
+      <button class="link" id="out">Log out</button></span>`;
+    const tabs = `<nav class="tabbar" aria-label="Main">${TABS.map(([id, label, icon]) =>
+      `<button data-tab="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${label}</button>`).join("")}</nav>`;
+    const content = `<main class="screen" id="screen"></main><div id="basket-bar"></div>`;
+    root.innerHTML = web ? `<header class="webbar">${brand}${tabs}${account}</header>${content}`
+      : `<header class="topbar">${brand}${account}</header>${content}${tabs}`;
     root.querySelector("#out").onclick = logOut;
     root.querySelector("[data-profile]").onclick = () => show("profile");
     root.querySelector(".tabbar").onclick = (e) => {
@@ -93,6 +93,8 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     const screen = root.querySelector("#screen");
     screen.onclick = null;
     screen.onchange = null;
+    screen.oninput = null;
+    screen.className = "screen";
     if (moved) window.scrollTo(0, 0);
     drawBasketBar();
     const views = {
@@ -153,6 +155,37 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     </article>`;
   }
 
+  function tile(p) {
+    const clashes = LM.clashes(p, prefs);
+    const v = vendorOf(p);
+    return `<article class="card tile ${clashes.length ? "clash" : ""}">
+      <button class="dish-media" data-info="${esc(p.id)}" aria-label="Details of ${esc(p.name)}">${LM.picture(p)}</button>
+      <div class="tile-body">
+        <h3><button class="tile-name" data-info="${esc(p.id)}">${esc(p.name)}</button></h3>
+        ${v ? `<button class="vendor-line" data-vendor="${esc(p.vendor_id)}">${esc(v.name)}</button>` : ""}
+        <p class="dish-meta"><span class="diet ${p.diet}">${p.diet === "vegan" ? "Vegan" : "Vegetarian"}</span>
+          ${p.protein_g ? `${p.protein_g} g protein` : esc(p.cuisine)}</p>
+        <p class="dish-allergens">${esc(LM.allergens(p.allergens))}</p>
+        ${clashes.length ? `<p class="dish-warning">Not for you: ${esc(clashes.join(", "))}</p>` : ""}
+      </div>
+      <div class="tile-foot" data-foot="${esc(p.id)}">${tileFoot(p)}</div>
+    </article>`;
+  }
+
+  function tileFoot(p) {
+    return `<span class="from">from <b class="price">${money(p.price_pence)}</b></span>
+      <button class="btn primary add" data-choose="${esc(p.id)}">Add</button>`;
+  }
+
+  // Pressing Add asks one thing: how many does it need to serve?
+  function sizeChooser(p) {
+    const clashes = LM.clashes(p, prefs);
+    return `${clashes.length ? `<p class="dish-warning">Check first: ${esc(clashes.join(", "))}</p>` : ""}
+      <span class="choose-label">How many does it serve?</span>
+      <div class="choose">${LM.SIZES.map((s) => `<button class="${s.id === usualSize() ? "on" : ""}" data-add="${esc(p.id)}" data-size="${s.id}">
+        <span>${SHORT[s.id]}</span><b>${money(LM.sizePrice(p.price_pence, s.id))}</b></button>`).join("")}</div>`;
+  }
+
   function details(p) {
     const clashes = LM.clashes(p, prefs);
     LM.sheet(p.name, `
@@ -202,40 +235,106 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         || liked(b.cuisine) - liked(a.cuisine));
     const days = lunchDays();
     const soon = LM.lunchDays().filter((d) => closed.has(d));
-
-    screen.innerHTML = `
-      <div class="screen-head"><h1>${kind === "meal" ? "Lunches you can trust" : "Cook their dish at home"}</h1>
-        <p class="muted small">${kind === "meal" ? "From local veg and vegan kitchens." : "Kits from local kitchens."} Order the day before.</p></div>
-      ${state.vendor ? `<p class="note">Showing ${esc((vendors.find((v) => v.id === state.vendor) || {}).name || "")} only.
-        <button class="link" data-all>Show every kitchen</button></p>` : ""}
-      ${kind === "meal" && lastRating() && lastRating().verdict !== "right" ? `<p class="note">Your last portion was
-        ${lastRating().verdict === "too_much" ? "too much" : "not enough"}, so we have picked ${LM.sizeLabel(usualSize())} for you.</p>` : ""}
+    const title = kind === "meal" ? "Lunches you can trust" : "Cook their dish at home";
+    const notes = `
       ${soon.length ? `<p class="note">Closed ${soon.map((d) => LM.date(d)
         + (closed.get(d) ? ` (${esc(closed.get(d))})` : "")).join(", ")}</p>` : ""}
       ${state.group ? `<p class="note">Ordering with group <b>${esc(state.group.code)}</b> for
         ${LM.date(state.group.date)} at ${esc(state.group.slot)}.
         <button class="link" data-leave>Order on my own instead</button></p>` : ""}
-      ${budget() && days.length ? budgetBar(orders, LM.mondayOf(state.group ? state.group.date : days[0])) : ""}
-      <div id="notify"></div>
-      ${!prefs && kind === "meal" ? `<p class="note">Set a weekly budget and food preferences in
-        <button class="link" data-setup>My profile</button>.</p>` : ""}
-      <div class="chips scroll filters"><button class="chip vegan-chip ${state.vegan ? "on" : ""}" data-vegan
-          aria-pressed="${state.vegan}">Vegan only</button>${cuisines.map((c) =>
-        `<button class="chip ${c === state.cuisine ? "on" : ""}" data-cuisine="${esc(c)}">${liked(c) ? "★ " : ""}${esc(c)}</button>`).join("")}
-      </div>
-      <div class="chips scroll diet-filters">${FILTERS.map(([id, label]) =>
-        `<button class="chip ${state.filters.has(id) ? "on" : ""}" data-filter="${id}" aria-pressed="${state.filters.has(id)}">${label}</button>`).join("")}
-      </div>
-      ${shown.length ? shown.map(dishCard).join("") : `<p class="empty">Nothing matches all of those. Turn a filter off.</p>`}
-      <p class="muted small">Photos are for illustration. <a href="../credits.html">Photo credits</a></p>`;
+      ${state.vendor ? `<p class="note">Showing ${esc((vendors.find((v) => v.id === state.vendor) || {}).name || "")} only.
+        <button class="link" data-all>Show every kitchen</button></p>` : ""}
+      ${kind === "meal" && lastRating() && lastRating().verdict !== "right" ? `<p class="note">Your last portion was
+        ${lastRating().verdict === "too_much" ? "too much" : "not enough"}, so we have picked ${LM.sizeLabel(usualSize())} for you.</p>` : ""}
+      ${budget() && days.length ? budgetBar(orders, LM.mondayOf(state.group ? state.group.date : days[0])) : ""}`;
+    const setup = !prefs ? `<p class="small muted">Set a budget and food preferences in
+      <button class="link" data-setup>My profile</button>.</p>` : "";
+    const credits = `<p class="muted small">Photos are for illustration. <a href="../credits.html">Photo credits</a></p>`;
 
+    // what the search box and filters leave, favourites first
+    const found = () => {
+      const words = web ? state.search.trim().toLowerCase() : "";
+      return shown.filter((p) => !words || [p.name, p.cuisine, p.description, (vendorOf(p) || {}).name]
+        .some((text) => (text || "").toLowerCase().includes(words)));
+    };
+    const empty = `<p class="empty">Nothing matches all of those. Turn a filter off.</p>`;
+    function drawGrid() {
+      const list = found();
+      screen.querySelector("#count").textContent = `${list.length} ${kind === "meal" ? "dish" : "kit"}${
+        list.length === 1 ? "" : kind === "meal" ? "es" : "s"} · order by the end of the day before`;
+      screen.querySelector("#grid").innerHTML = list.length ? list.map(tile).join("") : empty;
+    }
+
+    if (web) {
+      const filtering = state.vegan || state.filters.size || state.cuisine !== "All" || state.vendor || state.search;
+      const box = (attribute, label, on) => `<label class="check"><input type="checkbox" ${attribute} ${on ? "checked" : ""}>
+        <span>${label}</span></label>`;
+      screen.className = "screen shop";
+      screen.innerHTML = `
+        <aside class="rail" aria-label="Filters">
+          <div class="rail-group cuisines-list"><h4>Cuisine</h4>${cuisines.map((c) => `<button class="rail-item ${
+            c === state.cuisine ? "on" : ""}" data-cuisine="${esc(c)}" aria-pressed="${c === state.cuisine}">${
+            liked(c) ? "★ " : ""}${esc(c)}</button>`).join("")}</div>
+          <div class="rail-group"><h4>Diet</h4>
+            ${box("data-vegan-box", "Vegan only", state.vegan)}
+            ${FILTERS.map(([id, label]) => box(`data-box="${id}"`, label, state.filters.has(id))).join("")}
+          </div>
+          ${filtering ? `<button class="link" data-clear>Clear all filters</button>` : ""}
+          ${setup}
+        </aside>
+        <section class="results">
+          <div class="results-head">
+            <div><h1>${title}</h1><p class="muted small" id="count"></p></div>
+            <input type="search" id="search" placeholder="Search dishes or kitchens" aria-label="Search dishes or kitchens"
+              value="${esc(state.search)}">
+          </div>
+          ${notes}
+          <div id="notify"></div>
+          <div class="menu-grid" id="grid"></div>
+          ${credits}
+        </section>`;
+      drawGrid();
+      screen.oninput = (e) => {
+        if (e.target.id !== "search") return;
+        state.search = e.target.value;
+        drawGrid();
+      };
+    } else {
+      screen.innerHTML = `
+        <div class="screen-head"><h1>${title}</h1>
+          <p class="muted small">${kind === "meal" ? "From local veg and vegan kitchens." : "Kits from local kitchens."} Order the day before.</p></div>
+        ${notes}
+        <div id="notify"></div>
+        ${!prefs && kind === "meal" ? `<p class="note">Set a weekly budget and food preferences in
+          <button class="link" data-setup>My profile</button>.</p>` : ""}
+        <div class="chips scroll filters"><button class="chip vegan-chip ${state.vegan ? "on" : ""}" data-vegan
+            aria-pressed="${state.vegan}">Vegan only</button>${cuisines.map((c) =>
+          `<button class="chip ${c === state.cuisine ? "on" : ""}" data-cuisine="${esc(c)}">${liked(c) ? "★ " : ""}${esc(c)}</button>`).join("")}
+        </div>
+        <div class="chips scroll diet-filters">${FILTERS.map(([id, label]) =>
+          `<button class="chip ${state.filters.has(id) ? "on" : ""}" data-filter="${id}" aria-pressed="${state.filters.has(id)}">${label}</button>`).join("")}
+        </div>
+        ${shown.length ? shown.map(dishCard).join("") : empty}
+        ${credits}`;
+    }
     LM.push.card(screen.querySelector("#notify"), api, { onlyIfOff: true });
+
     const size = (id) => screen.querySelector(`input[name="size-${id}"]:checked`).value;
     screen.onchange = (e) => {
-      if (!e.target.name.startsWith("size-")) return;
+      if (e.target.matches("[data-vegan-box]")) { state.vegan = e.target.checked; return show(state.tab); }
+      if (e.target.matches("[data-box]")) {
+        if (e.target.checked) state.filters.add(e.target.dataset.box); else state.filters.delete(e.target.dataset.box);
+        return show(state.tab);
+      }
+      if (!(e.target.name || "").startsWith("size-")) return undefined;
       const id = e.target.name.slice(5);
       screen.querySelector(`[data-price="${id}"]`).textContent = money(LM.sizePrice(product(id).price_pence, e.target.value));
+      return undefined;
     };
+    const closeChoosers = () => screen.querySelectorAll(".tile-foot.open").forEach((foot) => {
+      foot.classList.remove("open");
+      foot.innerHTML = tileFoot(product(foot.dataset.foot));
+    });
     screen.onclick = (e) => {
       const cuisine = e.target.closest("[data-cuisine]");
       if (cuisine) { state.cuisine = cuisine.dataset.cuisine; return show(state.tab); }
@@ -248,13 +347,32 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         if (!state.filters.delete(id)) state.filters.add(id);
         return show(state.tab);
       }
+      if (e.target.closest("[data-clear]")) {
+        Object.assign(state, { cuisine: "All", vegan: false, vendor: null, search: "" });
+        state.filters.clear();
+        return show(state.tab);
+      }
       if (e.target.closest("[data-all]")) { state.vendor = null; return show(state.tab); }
       const who = e.target.closest("[data-vendor]");
       if (who) return vendorSheet(vendors.find((v) => v.id === who.dataset.vendor));
       const info = e.target.closest("[data-info]");
       if (info) return details(product(info.dataset.info));
+      const choose = e.target.closest("[data-choose]");
+      if (choose) {
+        closeChoosers();
+        const foot = screen.querySelector(`[data-foot="${choose.dataset.choose}"]`);
+        foot.classList.add("open");
+        foot.innerHTML = sizeChooser(product(choose.dataset.choose));
+        return undefined;
+      }
       const add = e.target.closest("[data-add]");
-      if (!add) return undefined;
+      if (!add) return closeChoosers();
+      if (add.dataset.size) {   // website: the size buttons, with any warning shown above them
+        const id = add.dataset.add;
+        const chosen = add.dataset.size;
+        closeChoosers();
+        return addToBasket(id, chosen);
+      }
       const clashes = LM.clashes(product(add.dataset.add), prefs);
       if (clashes.length && !add.dataset.sure) {
         add.dataset.sure = "1";

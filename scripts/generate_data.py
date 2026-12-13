@@ -6,6 +6,7 @@ Everything here is made up. A real kitchen must check every allergen before sell
 """
 import json
 import sys
+import re
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -173,6 +174,18 @@ def vendors():
             for i, n, k, a, area, kitchen, h, limit in VENDORS]
 
 
+def ascii_safe(sql):
+    """Write special characters as U&'...' escapes, so copying the script cannot garble them."""
+    def literal(match):
+        body = match.group(0)[1:-1]
+        if body.isascii():
+            return match.group(0)
+        return "U&'" + "".join(c if c.isascii() and c != "\\" else
+                               (f"\\{ord(c):04x}" if ord(c) <= 0xFFFF else f"\\+{ord(c):06x}") for c in body) + "'"
+    return "\n".join(line if line.lstrip().startswith("--") else re.sub(r"'(?:[^'\n]|'')*'", literal, line)
+                     for line in sql.split("\n"))
+
+
 def write_update():
     lines = ["insert into public.vendors (id, name, kind, about, area, kitchen, registration, hygiene, daily_limit, status) values"]
     lines.append(",\n".join("  (" + ", ".join(text(v) for v in (i, n, k, a, area, kitchen, "SAMPLE", h, limit, "approved")) + ")"
@@ -194,7 +207,7 @@ def write_update():
     path = ROOT / "supabase/update-3.sql"
     sql = path.read_text(encoding="utf-8")
     start, end = sql.index("-- BEGIN DATA") + len("-- BEGIN DATA"), sql.index("-- END DATA")
-    path.write_text(sql[:start] + "\n" + "\n".join(lines) + "\n" + sql[end:], encoding="utf-8")
+    path.write_text(ascii_safe(sql[:start] + "\n" + "\n".join(lines) + "\n" + sql[end:]), encoding="utf-8")
 
 
 def write_js():
