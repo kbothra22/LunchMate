@@ -150,6 +150,8 @@
     return LM.createSupabaseApi(config);
   };
 
+  LM.PITCH = "Home-style veg lunches you can trust, from local cooks, at student prices.";
+
   LM.renderLogin = function (root, api, onSignedIn) {
     const demo = api.mode === "demo";
     // The website links here with ?new to open sign-up directly.
@@ -162,6 +164,7 @@
       root.innerHTML = `
       <main class="login">
         <a class="brand" href="../index.html">${LM.logo}<span>LunchMate</span></a>
+        <p class="login-pitch">${LM.esc(LM.PITCH)}</p>
         <div class="card login-card">
           <h1>${creating ? "Create your account" : "Log in"}</h1>
           <form id="login-form" novalidate>

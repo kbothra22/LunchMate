@@ -473,3 +473,21 @@ body.web .dash-top { padding-left: 32px; padding-right: 32px; }
   .card.tile:hover .dish-photo { transform: scale(1.07); }
   .kitchen-pill:hover { border-color: var(--green); }
 }
+
+/* ---------- the pitch ---------- */
+.hero h1.pitch-line { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.12; }
+.proof { list-style: none; margin: 14px 0 18px; padding: 0; display: grid; gap: 8px; }
+.proof li { padding: 8px 12px; border-left: 4px solid var(--turmeric); background: var(--surface); border-radius: 0 10px 10px 0; color: var(--muted); box-shadow: var(--shadow); }
+.proof b { display: block; color: var(--green); }
+.pitch { margin: 0 0 14px; padding: 16px 20px; border-radius: 16px; color: #fff; background: linear-gradient(120deg, #155437, #2a8a5c); box-shadow: var(--shadow); }
+.pitch p { margin: 0; font-size: clamp(1.15rem, 2.1vw, 1.65rem); font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.pitch ul { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin: 8px 0 0; padding: 0; font-size: 0.82rem; font-weight: 600; color: #ffe2a3; }
+.pitch li::before { content: "\2713  "; }
+.login-pitch { max-width: 24em; margin: 0 auto 14px; text-align: center; font-size: 1.1rem; font-weight: 700; color: var(--green); text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+  .screen.enter .pitch { animation: rise 0.45s ease backwards; }
+}
+@media (max-width: 760px) {
+  .site-nav, .section { padding-left: 16px; padding-right: 16px; }
+  .site-nav nav .btn { white-space: nowrap; padding-left: 10px; padding-right: 10px; font-size: 0.86rem; }
+}

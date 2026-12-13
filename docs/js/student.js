@@ -346,7 +346,10 @@ window.LM.startStudent = async function (root, api, me, logOut) {
 
     const days = lunchDays();
     const soon = LM.lunchDays().filter((d) => closed.has(d));
-    const title = kind === "meal" ? "Lunches you can trust" : "Cook their dish at home";
+    const title = kind === "meal" ? "Choose your lunch" : "Cook their dish at home";
+    // the pitch heads both menus, on the website and the phone
+    const banner = `<div class="pitch"><p>${esc(LM.PITCH)}</p>
+      <ul><li>Every ingredient listed</li><li>Local kitchens</li><li>Order the day before, collect on campus</li></ul></div>`;
     const notes = `
       ${soon.length ? `<p class="note">Closed ${soon.map((d) => LM.date(d)
         + (closed.get(d) ? ` (${esc(closed.get(d))})` : "")).join(", ")}</p>` : ""}
@@ -445,6 +448,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
             <button class="link" data-setup>My profile</button>.</p>` : ""}
         </aside>
         <section class="results">
+          ${banner}
           <div class="results-head">
             <div><h1>${title}</h1><p class="muted small" id="count"></p></div>
             <div class="results-tools">
@@ -472,8 +476,8 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     } else {
       const list = found();
       screen.innerHTML = `
-        <div class="screen-head"><h1>${title}</h1>
-          <p class="muted small">${kind === "meal" ? "From local veg and vegan kitchens." : "Kits from local kitchens."} Order the day before.</p></div>
+        ${banner}
+        <div class="screen-head"><h1>${title}</h1></div>
         ${notes}
         <div id="notify"></div>
         ${!prefs && kind === "meal" ? `<p class="note">Set a weekly budget and food preferences in
