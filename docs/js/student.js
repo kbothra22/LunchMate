@@ -4,7 +4,8 @@ window.LM.startStudent = async function (root, api, me, logOut) {
   const { esc, money } = LM;
   const web = document.body.classList.contains("web");   // the website has its own header and shop layout
   const state = {
-    tab: "meals", cuisine: "All", vegan: false, basket: [], group: null, vendor: null, filters: new Set(), search: "",
+    tab: "meals", cuisine: "All", vegan: false, basket: [], group: null, filters: new Set(), search: "",
+    kitchens: new Set(), avoid: new Set(), day: 0, maxPrice: 0, sort: "best", kind: "All", vegOnly: false,
     diet: "vegetarian", topic: "cuisine", found: null, again: null,
   };
   let products = [];
@@ -26,12 +27,18 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     ["eggfree", "Egg-free", (p) => !p.allergens.includes("eggs")],
     ["glutenfree", "Gluten-free", (p) => !p.allergens.includes("gluten")],
   ];
+  const AVOID = [["gluten", "Gluten", ["gluten"]], ["milk", "Milk", ["milk"]], ["nuts", "Nuts", ["peanuts", "tree nuts"]],
+    ["soya", "Soya", ["soya"]], ["sesame", "Sesame", ["sesame"]], ["mustard", "Mustard", ["mustard"]], ["eggs", "Eggs", ["eggs"]]];
+  const SORTS = [["best", "Recommended"], ["low", "Price: low to high"], ["high", "Price: high to low"], ["protein", "Most protein"]];
+  const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+  const KINDS = { "home cook": ["Home cook", "Home cooks"], "café": ["Café", "Cafés"], caterer: ["Caterer", "Caterers"] };
   const STAGES = ["", "preparing", "ready", "collected"];
   const STATUS = {
     received: ["Received", ""], planned: ["Planned", "warm"], done: ["Done", "good"], declined: ["Not possible", "bad"],
   };
   const TABS = [
     ["meals", "Meals", '<path d="M3 12h18a9 9 0 0 1-18 0zM9 8c-1-2 1-3 0-5M15 8c-1-2 1-3 0-5"/>'],
+    ["kitchens", "Kitchens", '<path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/>'],
     ["boxes", "Boxes", '<path d="M3 8l9-4 9 4v9l-9 4-9-4zM3 8l9 4 9-4M12 12v9"/>'],
     ["weekly", "Weekly", '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'],
     ["group", "Group", '<circle cx="9" cy="9" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c1-6 11-6 12 0M16 15c3 0 5 2 5 4"/>'],
@@ -52,6 +59,13 @@ window.LM.startStudent = async function (root, api, me, logOut) {
   // once vendors exist, only dishes from approved ones are offered
   const listed = (p) => p.active && (!vendors.length || !p.vendor_id || Boolean(vendorOf(p) && vendorOf(p).status === "approved"));
 
+  const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const hasPhoto = (p) => (window.LUNCHMATE_PHOTOS || []).includes(p.id);
+  const dishesOf = (v, kind) => products.filter((p) => p.vendor_id === v.id && listed(p) && (!kind || p.kind === kind));
+  const openKitchens = () => vendors.filter((v) => v.status === "approved" && dishesOf(v).length);
+  const kindName = (v) => (KINDS[v.kind] || [v.kind])[0];
+  const cookDays = (v) => (v.days.length === 5 ? "Mon–Fri" : v.days.map((d) => DAY_NAMES[d - 1]).join(", "));
+
   const loadClosed = async () => { closed = new Map((await api.closedDays()).map((c) => [c.day, c.reason])); };
 
   ({ products, points, vendors } = await api.catalogue());
@@ -69,7 +83,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5.5 15-5.5 16 0"/></svg>
         ${esc(me.name.split(" ")[0])}</button>
       <button class="link" id="out">Log out</button></span>`;
-    const tabs = `<nav class="tabbar" aria-label="Main">${TABS.map(([id, label, icon]) =>
+    const tabs = `<nav class="tabbar" aria-label="Main">${TABS.filter(([id]) => web || id !== "kitchens").map(([id, label, icon]) =>
       `<button data-tab="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${label}</button>`).join("")}</nav>`;
     const content = `<main class="screen" id="screen"></main><div id="basket-bar"></div>`;
     root.innerHTML = web ? `<header class="webbar">${brand}${tabs}${account}</header>${content}`
@@ -94,10 +108,11 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     screen.onclick = null;
     screen.onchange = null;
     screen.oninput = null;
-    screen.className = "screen";
+    screen.className = moved ? "screen enter" : "screen";
     if (moved) window.scrollTo(0, 0);
     drawBasketBar();
     const views = {
+      kitchens: viewKitchens,
       meals: (s) => viewShop(s, "meal"), boxes: (s) => viewShop(s, "box"), weekly: viewWeekly,
       group: viewGroup, orders: viewOrders, feedback: viewFeedback, profile: viewProfile,
     };
@@ -130,9 +145,9 @@ window.LM.startStudent = async function (root, api, me, logOut) {
 
   // ---------------------------------------------------------------- meals and boxes
 
-  function dishCard(p) {
+  function dishCard(p, i = 0) {
     const clashes = LM.clashes(p, prefs);
-    return `<article class="card dish ${clashes.length ? "clash" : ""}">
+    return `<article class="card dish ${clashes.length ? "clash" : ""}" style="--i:${Math.min(i, 8)}">
       <button class="dish-media" data-info="${esc(p.id)}" aria-label="Details of ${esc(p.name)}">${LM.picture(p)}</button>
       <div class="dish-body">
         <h3>${esc(p.name)}</h3>
@@ -155,10 +170,10 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     </article>`;
   }
 
-  function tile(p) {
+  function tile(p, i = 0) {
     const clashes = LM.clashes(p, prefs);
     const v = vendorOf(p);
-    return `<article class="card tile ${clashes.length ? "clash" : ""}">
+    return `<article class="card tile ${clashes.length ? "clash" : ""}" style="--i:${Math.min(i, 11)}">
       <button class="dish-media" data-info="${esc(p.id)}" aria-label="Details of ${esc(p.name)}">${LM.picture(p)}</button>
       <div class="tile-body">
         <h3><button class="tile-name" data-info="${esc(p.id)}">${esc(p.name)}</button></h3>
@@ -201,22 +216,97 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         <b>${money(LM.sizePrice(p.price_pence, s.id))}</b></li>`).join("")}</ul>`);
   }
 
+  // ---------------------------------------------------------------- kitchens and cafés
+
+  function clearFilters() {
+    Object.assign(state, { cuisine: "All", vegan: false, search: "", day: 0, maxPrice: 0 });
+    state.filters.clear();
+    state.kitchens.clear();
+    state.avoid.clear();
+  }
+
+  function openMenu(id) {
+    clearFilters();
+    state.kitchens.add(id);
+    LM.closeSheet();
+    show(state.tab === "boxes" ? "boxes" : "meals");
+  }
+
   function vendorSheet(v) {
-    const theirs = products.filter((p) => p.vendor_id === v.id && listed(p));
+    const theirs = dishesOf(v);
     const body = LM.sheet(v.name, `
-      <p class="muted small">${esc(v.kind)}${v.area ? ` in ${esc(v.area)}` : ""}</p>
+      <p class="muted small">${esc(kindName(v))}${v.area ? ` in ${esc(v.area)}` : ""}</p>
       <p>${esc(v.about)}</p>
       <p><span class="tag good">${esc(LM.KITCHENS[v.kitchen])}</span>
         ${v.hygiene != null ? `<span class="tag">Hygiene ${v.hygiene}/5</span>` : ""}
-        <span class="tag">Cooks ${v.days.map((d) => ["Mon", "Tue", "Wed", "Thu", "Fri"][d - 1]).join(", ")}</span></p>
+        <span class="tag">Cooks ${cookDays(v)}</span></p>
       <ul class="list">${theirs.map((p) => `<li class="row between"><span>${esc(p.name)}</span><b>${money(p.price_pence)}</b></li>`).join("")}</ul>
       <button class="btn primary wide" id="only">Show only their food</button>`);
-    body.querySelector("#only").onclick = () => {
-      state.vendor = v.id;
-      LM.closeSheet();
-      show(state.tab === "boxes" ? "boxes" : "meals");
+    body.querySelector("#only").onclick = () => openMenu(v.id);
+  }
+
+  // A row of kitchens above the menu: one tap shows only their food.
+  function kitchenStrip(kind) {
+    const list = openKitchens().filter((v) => dishesOf(v, kind).length);
+    if (!list.length) return "";
+    return `<section class="strip" aria-label="Kitchens and cafés">
+      <div class="strip-head"><h2>Kitchens and cafés</h2><button class="link" data-kitchens>See all ›</button></div>
+      <div class="strip-row">${list.map((v) => {
+        const dishes = dishesOf(v, kind);
+        return `<button class="kitchen-pill ${state.kitchens.has(v.id) ? "on" : ""}" data-strip="${esc(v.id)}"
+          aria-pressed="${state.kitchens.has(v.id)}">${LM.picture(dishes.find(hasPhoto) || dishes[0], true)}
+          <span><b>${esc(v.name)}</b><small>${esc(kindName(v))} · ${kind === "meal"
+            ? count(dishes.length, "dish", "dishes") : count(dishes.length, "kit", "kits")}</small></span></button>`;
+      }).join("")}</div></section>`;
+  }
+
+  function kitchenCard(v, i) {
+    const all = dishesOf(v);
+    const meals = all.filter((p) => p.kind === "meal").length;
+    const shots = [...all.filter(hasPhoto), ...all.filter((p) => !hasPhoto(p))].slice(0, 3);
+    return `<article class="card kitchen" style="--i:${Math.min(i, 8)}">
+      <div class="collage">${shots.map((p) => LM.picture(p)).join("")}</div>
+      <div class="kitchen-body">
+        <h3>${esc(v.name)}</h3>
+        <p class="muted small">${esc(kindName(v))}${v.area ? ` · ${esc(v.area)}` : ""} · cooks ${cookDays(v)}</p>
+        <p>${esc(v.about)}</p>
+        <p><span class="tag good">${esc(LM.KITCHENS[v.kitchen])}</span>
+          ${v.hygiene != null ? `<span class="tag">Hygiene ${v.hygiene}/5</span>` : ""}</p>
+      </div>
+      <div class="kitchen-foot">
+        <span class="from">${count(meals, "dish", "dishes")}${all.length > meals ? `, ${count(all.length - meals, "kit", "kits")}` : ""}
+          · from <b class="price">${money(Math.min(...all.map((p) => p.price_pence)))}</b></span>
+        <button class="btn primary" data-menu="${esc(v.id)}">See menu</button>
+      </div>
+    </article>`;
+  }
+
+  function viewKitchens(screen) {
+    const all = openKitchens();
+    const kinds = ["All", ...new Set(all.map((v) => v.kind))];
+    if (!kinds.includes(state.kind)) state.kind = "All";
+    const list = all.filter((v) => (state.kind === "All" || v.kind === state.kind)
+      && (!state.vegOnly || v.kitchen === "vegetarian"));
+    screen.innerHTML = `
+      ${web ? "" : `<button class="link" data-back>‹ Back to meals</button>`}
+      <div class="screen-head"><h1>Kitchens and cafés</h1>
+        <p class="muted small">Local businesses cooking vegetarian and vegan lunches. You collect from a campus pickup point.</p></div>
+      <div class="cuisine-bar">${kinds.map((k) => `<button class="chip ${k === state.kind ? "on" : ""}" data-kind="${esc(k)}">${
+          k === "All" ? "All" : esc((KINDS[k] || [k, k])[1])}</button>`).join("")}
+        <button class="chip ${state.vegOnly ? "on" : ""}" data-veg-only aria-pressed="${state.vegOnly}">Meat-free kitchens only</button></div>
+      <div class="kitchen-grid">${list.map(kitchenCard).join("") || `<p class="empty">No kitchens match.</p>`}</div>
+      <p class="muted small">Do you sell food? <a href="../partners.html">Join LunchMate as a vendor</a></p>`;
+    screen.onclick = (e) => {
+      if (e.target.closest("[data-back]")) return show("meals");
+      const kind = e.target.closest("[data-kind]");
+      if (kind) { state.kind = kind.dataset.kind; return show("kitchens"); }
+      if (e.target.closest("[data-veg-only]")) { state.vegOnly = !state.vegOnly; return show("kitchens"); }
+      const menu = e.target.closest("[data-menu]");
+      return menu ? openMenu(menu.dataset.menu) : undefined;
     };
   }
+
+  // ---------------------------------------------------------------- the menu
 
   async function viewShop(screen, kind) {
     const orders = budget() ? await api.myOrders() : [];
@@ -227,12 +317,33 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     const cuisines = ["All", ...new Set(mine.map((p) => p.cuisine))].sort((a, b) => (b === "All") - (a === "All")
       || liked(b) - liked(a) || (b === "Indian") - (a === "Indian") || a.localeCompare(b));
     if (!cuisines.includes(state.cuisine)) state.cuisine = "All";
-    // favourites first, anything that clashes last
-    const shown = mine.filter((p) => (state.cuisine === "All" || p.cuisine === state.cuisine)
-      && (!state.vegan || p.diet === "vegan") && (!state.vendor || p.vendor_id === state.vendor)
-      && FILTERS.every(([id, , fits]) => !state.filters.has(id) || fits(p)))
-      .sort((a, b) => (LM.clashes(a, prefs).length > 0) - (LM.clashes(b, prefs).length > 0)
-        || liked(b.cuisine) - liked(a.cuisine));
+    // the price slider runs from the cheapest to the dearest thing on this page
+    const lowest = Math.ceil(Math.min(...mine.map((p) => p.price_pence)) / 10) * 10;
+    const highest = Math.ceil(Math.max(...mine.map((p) => p.price_pence)) / 10) * 10;
+    if (state.maxPrice && (state.maxPrice >= highest || state.maxPrice < lowest)) state.maxPrice = 0;
+
+    const matches = (p) => {
+      const words = state.search.trim().toLowerCase();
+      const v = vendorOf(p);
+      return (state.cuisine === "All" || p.cuisine === state.cuisine)
+        && (!state.vegan || p.diet === "vegan")
+        && (!state.kitchens.size || state.kitchens.has(p.vendor_id))
+        && FILTERS.every(([id, , fits]) => !state.filters.has(id) || fits(p))
+        && AVOID.every(([id, , names]) => !state.avoid.has(id) || !names.some((a) => p.allergens.includes(a)))
+        && (!state.day || !v || v.days.includes(state.day))
+        && (!state.maxPrice || p.price_pence <= state.maxPrice)
+        && (!words || [p.name, p.cuisine, p.description, v && v.name].some((t) => (t || "").toLowerCase().includes(words)));
+    };
+    const order = {
+      best: (a, b) => liked(b.cuisine) - liked(a.cuisine),
+      low: (a, b) => a.price_pence - b.price_pence,
+      high: (a, b) => b.price_pence - a.price_pence,
+      protein: (a, b) => (b.protein_g || 0) - (a.protein_g || 0),
+    };
+    // anything that clashes with your food preferences goes last
+    const found = () => mine.filter(matches).sort((a, b) =>
+      (LM.clashes(a, prefs).length > 0) - (LM.clashes(b, prefs).length > 0) || order[state.sort](a, b));
+
     const days = lunchDays();
     const soon = LM.lunchDays().filter((d) => closed.has(d));
     const title = kind === "meal" ? "Lunches you can trust" : "Cook their dish at home";
@@ -242,64 +353,124 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       ${state.group ? `<p class="note">Ordering with group <b>${esc(state.group.code)}</b> for
         ${LM.date(state.group.date)} at ${esc(state.group.slot)}.
         <button class="link" data-leave>Order on my own instead</button></p>` : ""}
-      ${state.vendor ? `<p class="note">Showing ${esc((vendors.find((v) => v.id === state.vendor) || {}).name || "")} only.
-        <button class="link" data-all>Show every kitchen</button></p>` : ""}
       ${kind === "meal" && lastRating() && lastRating().verdict !== "right" ? `<p class="note">Your last portion was
         ${lastRating().verdict === "too_much" ? "too much" : "not enough"}, so we have picked ${LM.sizeLabel(usualSize())} for you.</p>` : ""}
       ${budget() && days.length ? budgetBar(orders, LM.mondayOf(state.group ? state.group.date : days[0])) : ""}`;
-    const setup = !prefs ? `<p class="small muted">Set a budget and food preferences in
-      <button class="link" data-setup>My profile</button>.</p>` : "";
     const credits = `<p class="muted small">Photos are for illustration. <a href="../credits.html">Photo credits</a></p>`;
+    const empty = `<p class="empty">Nothing matches all of those. <button class="link" data-clear>Clear the filters</button></p>`;
+    const cuisineChips = cuisines.map((c) => `<button class="chip ${c === state.cuisine ? "on" : ""}" data-cuisine="${esc(c)}">${
+      liked(c) ? "★ " : ""}${esc(c)}</button>`).join("");
 
-    // what the search box and filters leave, favourites first
-    const found = () => {
-      const words = web ? state.search.trim().toLowerCase() : "";
-      return shown.filter((p) => !words || [p.name, p.cuisine, p.description, (vendorOf(p) || {}).name]
-        .some((text) => (text || "").toLowerCase().includes(words)));
-    };
-    const empty = `<p class="empty">Nothing matches all of those. Turn a filter off.</p>`;
-    function drawGrid() {
-      const list = found();
-      screen.querySelector("#count").textContent = `${list.length} ${kind === "meal" ? "dish" : "kit"}${
-        list.length === 1 ? "" : kind === "meal" ? "es" : "s"} · order by the end of the day before`;
-      screen.querySelector("#grid").innerHTML = list.length ? list.map(tile).join("") : empty;
+    // every filter that is on, each with its own way off
+    const activeChips = () => [
+      state.cuisine !== "All" && ["cuisine", state.cuisine],
+      state.vegan && ["vegan", "Vegan only"],
+      ...FILTERS.filter(([id]) => state.filters.has(id)).map(([id, label]) => [`filter:${id}`, label]),
+      ...AVOID.filter(([id]) => state.avoid.has(id)).map(([id, label]) => [`avoid:${id}`, `No ${label.toLowerCase()}`]),
+      ...vendors.filter((v) => state.kitchens.has(v.id)).map((v) => [`kitchen:${v.id}`, v.name]),
+      state.day && ["day", `Cooked on ${DAY_NAMES[state.day - 1]}`],
+      state.maxPrice && ["price", `Up to ${money(state.maxPrice)}`],
+      state.search && ["search", `“${state.search}”`],
+    ].filter(Boolean);
+    function drop(key) {
+      const [name, id] = key.split(":");
+      if (name === "cuisine") state.cuisine = "All";
+      else if (name === "vegan") state.vegan = false;
+      else if (name === "filter") state.filters.delete(id);
+      else if (name === "avoid") state.avoid.delete(id);
+      else if (name === "kitchen") state.kitchens.delete(id);
+      else if (name === "day") state.day = 0;
+      else if (name === "price") state.maxPrice = 0;
+      else state.search = "";
     }
 
+    // website: the page stays put and only the controls and the dishes change
+    function sync() {
+      const mark = (selector, isOn) => screen.querySelectorAll(selector).forEach((el) => {
+        const on = isOn(el);
+        if (el.type === "checkbox") { el.checked = on; return; }
+        el.classList.toggle("on", on);
+        el.setAttribute("aria-pressed", on);
+      });
+      mark("[data-cuisine]", (el) => el.dataset.cuisine === state.cuisine);
+      mark("[data-vegan-box]", () => state.vegan);
+      mark("[data-box]", (el) => state.filters.has(el.dataset.box));
+      mark("[data-kitchen-box]", (el) => state.kitchens.has(el.dataset.kitchenBox));
+      mark("[data-strip]", (el) => state.kitchens.has(el.dataset.strip));
+      mark("[data-avoid]", (el) => state.avoid.has(el.dataset.avoid));
+      mark("[data-day]", (el) => Number(el.dataset.day) === state.day);
+      const price = screen.querySelector("#price");
+      price.value = state.maxPrice || highest;
+      screen.querySelector("#price-label").textContent = state.maxPrice ? `Up to ${money(state.maxPrice)}` : "Any price";
+      const search = screen.querySelector("#search");
+      if (search.value !== state.search) search.value = state.search;
+    }
+    function drawGrid(animate) {
+      const list = found();
+      screen.querySelector("#count").textContent = `${kind === "meal" ? count(list.length, "dish", "dishes")
+        : count(list.length, "kit", "kits")} · order by the end of the day before`;
+      const chips = activeChips();
+      screen.querySelector("#active").innerHTML = chips.length ? chips.map(([key, label]) =>
+        `<button class="active-chip" data-drop="${esc(key)}" aria-label="Remove filter ${esc(label)}">${esc(label)}
+          <span aria-hidden="true">×</span></button>`).join("") + `<button class="link" data-clear>Clear all</button>` : "";
+      const grid = screen.querySelector("#grid");
+      grid.classList.toggle("still", !animate);   // no replay while you type or drag
+      grid.innerHTML = list.length ? list.map(tile).join("") : empty;
+    }
+    const refresh = () => {
+      if (!web) return show(state.tab);
+      sync();
+      return drawGrid(true);
+    };
+
     if (web) {
-      const filtering = state.vegan || state.filters.size || state.cuisine !== "All" || state.vendor || state.search;
-      const box = (attribute, label, on) => `<label class="check"><input type="checkbox" ${attribute} ${on ? "checked" : ""}>
-        <span>${label}</span></label>`;
-      screen.className = "screen shop";
+      const check = (attribute, label, extra = "") => `<label class="check"><input type="checkbox" ${attribute}>
+        <span>${label}</span>${extra}</label>`;
+      const group = (heading, inside) => `<details class="rail-group" open><summary>${heading}</summary>${inside}</details>`;
+      screen.classList.add("shop");
       screen.innerHTML = `
         <aside class="rail" aria-label="Filters">
-          <div class="rail-group cuisines-list"><h4>Cuisine</h4>${cuisines.map((c) => `<button class="rail-item ${
-            c === state.cuisine ? "on" : ""}" data-cuisine="${esc(c)}" aria-pressed="${c === state.cuisine}">${
-            liked(c) ? "★ " : ""}${esc(c)}</button>`).join("")}</div>
-          <div class="rail-group"><h4>Diet</h4>
-            ${box("data-vegan-box", "Vegan only", state.vegan)}
-            ${FILTERS.map(([id, label]) => box(`data-box="${id}"`, label, state.filters.has(id))).join("")}
-          </div>
-          ${filtering ? `<button class="link" data-clear>Clear all filters</button>` : ""}
-          ${setup}
+          ${group("Price", `<output id="price-label"></output>
+            <input type="range" id="price" min="${lowest}" max="${highest}" step="10" aria-label="Highest price">`)}
+          ${group("Kitchen", openKitchens().filter((v) => dishesOf(v, kind).length).map((v) =>
+            check(`data-kitchen-box="${esc(v.id)}"`, esc(v.name), `<small>${dishesOf(v, kind).length}</small>`)).join(""))}
+          ${group("Diet", check("data-vegan-box", "Vegan only")
+            + FILTERS.filter(([id]) => ["protein", "jain", "plain"].includes(id))
+              .map(([id, label]) => check(`data-box="${id}"`, label)).join(""))}
+          ${group("Free from", `<div class="minis">${AVOID.map(([id, label]) =>
+            `<button class="mini" data-avoid="${id}">${label}</button>`).join("")}</div>`)}
+          ${openKitchens().some((v) => v.days.length < 5) ? group("Cooked on", `<div class="minis">${DAY_NAMES.map((d, i) =>
+            `<button class="mini" data-day="${i + 1}">${d}</button>`).join("")}</div>`) : ""}
+          ${!prefs ? `<p class="small muted">Set a budget and food preferences in
+            <button class="link" data-setup>My profile</button>.</p>` : ""}
         </aside>
         <section class="results">
           <div class="results-head">
             <div><h1>${title}</h1><p class="muted small" id="count"></p></div>
-            <input type="search" id="search" placeholder="Search dishes or kitchens" aria-label="Search dishes or kitchens"
-              value="${esc(state.search)}">
+            <div class="results-tools">
+              <input type="search" id="search" placeholder="Search dishes or kitchens" aria-label="Search dishes or kitchens">
+              <select id="sort" aria-label="Sort by">${LM.options(SORTS, state.sort)}</select>
+            </div>
           </div>
           ${notes}
           <div id="notify"></div>
+          ${kitchenStrip(kind)}
+          <div class="cuisine-bar">${cuisineChips}</div>
+          <div class="active-filters" id="active"></div>
           <div class="menu-grid" id="grid"></div>
           ${credits}
         </section>`;
-      drawGrid();
+      sync();
+      drawGrid(true);
       screen.oninput = (e) => {
-        if (e.target.id !== "search") return;
-        state.search = e.target.value;
-        drawGrid();
+        if (e.target.id === "search") state.search = e.target.value;
+        else if (e.target.id === "price") state.maxPrice = Number(e.target.value) >= highest ? 0 : Number(e.target.value);
+        else return;
+        sync();
+        drawGrid(false);
       };
     } else {
+      const list = found();
       screen.innerHTML = `
         <div class="screen-head"><h1>${title}</h1>
           <p class="muted small">${kind === "meal" ? "From local veg and vegan kitchens." : "Kits from local kitchens."} Order the day before.</p></div>
@@ -307,24 +478,30 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         <div id="notify"></div>
         ${!prefs && kind === "meal" ? `<p class="note">Set a weekly budget and food preferences in
           <button class="link" data-setup>My profile</button>.</p>` : ""}
+        ${kitchenStrip(kind)}
         <div class="chips scroll filters"><button class="chip vegan-chip ${state.vegan ? "on" : ""}" data-vegan
-            aria-pressed="${state.vegan}">Vegan only</button>${cuisines.map((c) =>
-          `<button class="chip ${c === state.cuisine ? "on" : ""}" data-cuisine="${esc(c)}">${liked(c) ? "★ " : ""}${esc(c)}</button>`).join("")}
+            aria-pressed="${state.vegan}">Vegan only</button>${cuisineChips}
         </div>
         <div class="chips scroll diet-filters">${FILTERS.map(([id, label]) =>
           `<button class="chip ${state.filters.has(id) ? "on" : ""}" data-filter="${id}" aria-pressed="${state.filters.has(id)}">${label}</button>`).join("")}
         </div>
-        ${shown.length ? shown.map(dishCard).join("") : empty}
+        ${list.length ? list.map(dishCard).join("") : empty}
         ${credits}`;
     }
     LM.push.card(screen.querySelector("#notify"), api, { onlyIfOff: true });
 
     const size = (id) => screen.querySelector(`input[name="size-${id}"]:checked`).value;
     screen.onchange = (e) => {
-      if (e.target.matches("[data-vegan-box]")) { state.vegan = e.target.checked; return show(state.tab); }
+      if (e.target.id === "sort") { state.sort = e.target.value; return drawGrid(true); }
+      if (e.target.matches("[data-vegan-box]")) { state.vegan = e.target.checked; return refresh(); }
       if (e.target.matches("[data-box]")) {
         if (e.target.checked) state.filters.add(e.target.dataset.box); else state.filters.delete(e.target.dataset.box);
-        return show(state.tab);
+        return refresh();
+      }
+      if (e.target.matches("[data-kitchen-box]")) {
+        const id = e.target.dataset.kitchenBox;
+        if (e.target.checked) state.kitchens.add(id); else state.kitchens.delete(id);
+        return refresh();
       }
       if (!(e.target.name || "").startsWith("size-")) return undefined;
       const id = e.target.name.slice(5);
@@ -337,22 +514,39 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     });
     screen.onclick = (e) => {
       const cuisine = e.target.closest("[data-cuisine]");
-      if (cuisine) { state.cuisine = cuisine.dataset.cuisine; return show(state.tab); }
-      if (e.target.closest("[data-vegan]")) { state.vegan = !state.vegan; return show(state.tab); }
+      if (cuisine) { state.cuisine = cuisine.dataset.cuisine; return refresh(); }
+      if (e.target.closest("[data-vegan]")) { state.vegan = !state.vegan; return refresh(); }
       if (e.target.closest("[data-leave]")) { state.group = null; return show(state.tab); }
       if (e.target.closest("[data-setup]")) return show("profile");
+      if (e.target.closest("[data-kitchens]")) return show("kitchens");
+      const strip = e.target.closest("[data-strip]");
+      if (strip) {
+        const id = strip.dataset.strip;
+        const alone = state.kitchens.size === 1 && state.kitchens.has(id);
+        state.kitchens.clear();
+        if (!alone) state.kitchens.add(id);
+        return refresh();
+      }
       const filter = e.target.closest("[data-filter]");
       if (filter) {
         const id = filter.dataset.filter;
         if (!state.filters.delete(id)) state.filters.add(id);
-        return show(state.tab);
+        return refresh();
       }
-      if (e.target.closest("[data-clear]")) {
-        Object.assign(state, { cuisine: "All", vegan: false, vendor: null, search: "" });
-        state.filters.clear();
-        return show(state.tab);
+      const avoid = e.target.closest("[data-avoid]");
+      if (avoid) {
+        const id = avoid.dataset.avoid;
+        if (!state.avoid.delete(id)) state.avoid.add(id);
+        return refresh();
       }
-      if (e.target.closest("[data-all]")) { state.vendor = null; return show(state.tab); }
+      const day = e.target.closest("[data-day]");
+      if (day) {
+        state.day = state.day === Number(day.dataset.day) ? 0 : Number(day.dataset.day);
+        return refresh();
+      }
+      const chip = e.target.closest("[data-drop]");
+      if (chip) { drop(chip.dataset.drop); return refresh(); }
+      if (e.target.closest("[data-clear]")) { clearFilters(); return refresh(); }
       const who = e.target.closest("[data-vendor]");
       if (who) return vendorSheet(vendors.find((v) => v.id === who.dataset.vendor));
       const info = e.target.closest("[data-info]");
@@ -370,8 +564,9 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       if (add.dataset.size) {   // website: the size buttons, with any warning shown above them
         const id = add.dataset.add;
         const chosen = add.dataset.size;
+        const picture = add.closest(".tile").querySelector(".dish-photo");
         closeChoosers();
-        return addToBasket(id, chosen);
+        return addToBasket(id, chosen) && fly(picture);
       }
       const clashes = LM.clashes(product(add.dataset.add), prefs);
       if (clashes.length && !add.dataset.sure) {
@@ -379,8 +574,26 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         add.textContent = "Add anyway";
         return LM.toast(`Check first: ${clashes.join(", ")}`, true);
       }
-      return addToBasket(add.dataset.add, size(add.dataset.add));
+      const picture = add.closest(".card").querySelector(".dish-photo");
+      return addToBasket(add.dataset.add, size(add.dataset.add)) && fly(picture);
     };
+  }
+
+  // the dish's photo drops into the basket
+  function fly(picture) {
+    const target = root.querySelector("#basket-bar button");
+    if (!picture || !target || !picture.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const from = picture.getBoundingClientRect();
+    const to = target.getBoundingClientRect();
+    const copy = picture.cloneNode(true);
+    copy.classList.add("flying");
+    Object.assign(copy.style, { left: from.left + "px", top: from.top + "px", width: from.width + "px", height: from.height + "px" });
+    document.body.appendChild(copy);
+    copy.animate([{ transform: "none", opacity: 1 }, {
+      transform: `translate(${to.left + to.width / 2 - from.left - from.width / 2}px, ${to.top - from.top - from.height / 2}px) scale(0.08)`,
+      opacity: 0.5,
+    }], { duration: 600, easing: "cubic-bezier(0.5, -0.1, 0.7, 1)", fill: "forwards" });
+    setTimeout(() => copy.remove(), 620);
   }
 
   function addLine(productId, sizeId, quantity) {
@@ -397,18 +610,21 @@ window.LM.startStudent = async function (root, api, me, logOut) {
   }
 
   function addToBasket(productId, sizeId) {
-    if (!addLine(productId, sizeId, 1)) return LM.toast("That is the most your basket can hold", true);
+    if (!addLine(productId, sizeId, 1)) { LM.toast("That is the most your basket can hold", true); return false; }
     LM.toast(`Added ${product(productId).name}`);
-    return drawBasketBar();
+    drawBasketBar();
+    return true;
   }
 
   function drawBasketBar() {
     const bar = root.querySelector("#basket-bar");
-    const count = state.basket.reduce((t, l) => t + l.quantity, 0);
-    const visible = count && (state.tab === "meals" || state.tab === "boxes");
+    const items = state.basket.reduce((t, l) => t + l.quantity, 0);
+    const visible = items && ["meals", "boxes", "kitchens"].includes(state.tab);
+    const before = bar.firstElementChild && bar.firstElementChild.dataset.count;
+    const motion = !before ? "appear" : before !== String(items) ? "bump" : "";
     root.classList.toggle("has-basket", Boolean(visible));
-    bar.innerHTML = visible ? `<button class="btn primary wide basket-button">
-      <span>${count} item${count > 1 ? "s" : ""} · ${money(subtotal())}</span><span>View basket ›</span></button>` : "";
+    bar.innerHTML = visible ? `<button class="btn primary wide basket-button ${motion}" data-count="${items}">
+      <span>${items} item${items > 1 ? "s" : ""} · ${money(subtotal())}</span><span>View basket ›</span></button>` : "";
     if (visible) bar.firstElementChild.onclick = () => LM.try(checkout);
   }
 

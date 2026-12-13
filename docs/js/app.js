@@ -39,6 +39,8 @@
     LM.closeSheet();
     await LM.push.forget(api);
     await LM.try(() => api.signOut());
-    await start();
+    // the website goes back to the home page; the phone app stays on its log-in screen
+    if (web) return window.location.assign("../");
+    return start();
   }
 })();
