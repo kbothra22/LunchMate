@@ -122,6 +122,53 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     });
   }
 
+  // ---------------------------------------------------------------- allergies
+
+  // Asked at checkout, when reserving a week and on the profile. Nothing is shared unless ticked.
+  function allergyChoice(was = usual()) {
+    return `<div class="chips">${LM.ALLERGENS.map((a) => `<label class="pick">
+        <input type="checkbox" name="avoid" value="${a}" ${(was.avoid || []).includes(a) ? "checked" : ""}><span>${a}</span></label>`).join("")}</div>
+      <label>Note for the kitchen (optional)<input name="note" maxlength="200" placeholder="For example: severe nut allergy"
+        value="${esc(was.allergy_note || "")}"></label>
+      <label class="check"><input type="checkbox" name="share" ${was.share_allergies ? "checked" : ""}>
+        <span>Share my allergies with the kitchens cooking my orders</span></label>
+      <p class="small" data-allergy-state></p>`;
+  }
+
+  function allergyFields(was = usual()) {
+    const some = (was.avoid || []).length || was.allergy_note;
+    return `<details class="allergy-box" ${some ? "open" : ""}>
+      <summary>${some ? "Allergies" : "Any allergies? Tell the kitchen"}</summary>${allergyChoice(was)}</details>`;
+  }
+
+  function readAllergies(form) {
+    const f = new FormData(form);
+    return { avoid: f.getAll("avoid"), note: (f.get("note") || "").trim(), share: f.has("share") };
+  }
+
+  // says in plain words whether the kitchen will be told
+  function showAllergyState(form) {
+    const a = readAllergies(form);
+    const some = a.avoid.length || a.note;
+    const line = form.querySelector("[data-allergy-state]");
+    line.textContent = !some ? "" : a.share ? "The kitchen will be told. It cannot promise there are no traces."
+      : "The kitchen will not see this until you tick the box.";
+    line.className = some && !a.share ? "small warn-text" : "small muted";
+  }
+
+  // saved before the order goes in, so it is there when the kitchen first sees the order
+  async function keepAllergies(form) {
+    const a = readAllergies(form);
+    const was = usual();
+    const same = a.note === (was.allergy_note || "") && a.share === Boolean(was.share_allergies)
+      && a.avoid.join() === LM.ALLERGENS.filter((x) => (was.avoid || []).includes(x)).join();
+    if (!same) {
+      await api.saveAllergies(a);
+      prefs = await api.preferences();
+    }
+    return a.share && (a.avoid.length || a.note) ? " · Allergies shared with the kitchen" : "";
+  }
+
   // ---------------------------------------------------------------- budget
 
   function budgetBar(orders, monday) {
@@ -637,8 +684,9 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     const orders = budget() ? await api.myOrders() : [];
     await loadClosed();
     const days = lunchDays();
-    const clashing = state.basket.map((l) => [product(l.product_id), LM.clashes(product(l.product_id), prefs)])
-      .filter(([, why]) => why.length);
+    // anything typed here survives removing a line from the basket
+    const draft = state.allergyDraft;
+    const told = draft ? { avoid: draft.avoid, allergy_note: draft.note, share_allergies: draft.share } : usual();
     const body = LM.sheet("Your basket", `
       <ul class="list">${state.basket.map((l, i) => `<li class="row between">
         <span>${l.quantity} × ${esc(product(l.product_id).name)}<br>
@@ -646,13 +694,13 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         <span class="row tight">${money(linePrice(l))}
           <button class="icon-btn" data-remove="${i}" aria-label="Remove ${esc(product(l.product_id).name)}">&times;</button></span>
       </li>`).join("")}</ul>
-      ${clashing.length ? `<p class="note warn">${clashing.map(([p, why]) =>
-        `<b>${esc(p.name)}</b>: ${esc(why.join(", "))}`).join("<br>")}</p>` : ""}
+      <div id="clash"></div>
       <form id="checkout" novalidate>
         ${group ? `<p class="note">Group <b>${esc(group.code)}</b>: ${LM.date(group.date)} at ${esc(group.slot)},
           ${group.handover === "pickup" ? esc(group.point) : "delivered to " + esc(group.address)}.</p>`
           : `<label>Day<select name="date">${LM.options(days.map((d) => [d, LM.date(d)]), days[0])}</select></label>
              ${LM.handoverFields(points, usual())}`}
+        ${allergyFields(told)}
         <div id="totals"></div>
         <p class="muted small">Demo checkout: no card details and no real payment.</p>
         <button class="btn primary wide" type="submit" ${group || days.length ? "" : "disabled"}>Place order</button>
@@ -660,6 +708,11 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     const form = body.querySelector("#checkout");
 
     function totals() {
+      const chosen = readAllergies(form);
+      const clashing = state.basket.map((l) => [product(l.product_id),
+        LM.clashes(product(l.product_id), { ...usual(), avoid: chosen.avoid })]).filter(([, why]) => why.length);
+      body.querySelector("#clash").innerHTML = clashing.length ? `<p class="note warn">${clashing.map(([p, why]) =>
+        `<b>${esc(p.name)}</b>: ${esc(why.join(", "))}`).join("<br>")}</p>` : "";
       const date = group ? group.date : new FormData(form).get("date");
       const percent = group ? LM.groupPercent(group.people + 1) : 0;
       const off = Math.round((subtotal() * percent) / 100);
@@ -673,6 +726,12 @@ window.LM.startStudent = async function (root, api, me, logOut) {
           : date ? `<p class="muted small">You can cancel until the end of ${LM.date(LM.cutoff("single", date))}.</p>` : ""}`;
     }
     if (!group) LM.wireHandover(form, totals);
+    form.addEventListener("input", () => {
+      state.allergyDraft = readAllergies(form);
+      showAllergyState(form);
+      totals();
+    });
+    showAllergyState(form);
     totals();
 
     body.onclick = (e) => {
@@ -688,11 +747,13 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       await LM.busy(form.querySelector("button[type=submit]"), async () => {
         const order = group ? { group_code: group.code }
           : { date: new FormData(form).get("date"), ...LM.readHandover(form) };
+        const shared = await keepAllergies(form);
         const result = await api.placeOrder({ ...order, items: state.basket });
+        state.allergyDraft = null;
         state.basket = [];
         state.group = null;
         drawBasketBar();
-        done("Order placed", `Reference ${result.reference} · ${money(result.total_pence)}`);
+        done("Order placed", `Reference ${result.reference} · ${money(result.total_pence)}${shared}`);
       });
     };
   }
@@ -752,6 +813,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         ${LM.handoverFields(points, usual())}
         <label class="check"><input type="checkbox" name="repeat" ${subscription ? "disabled" : "checked"}>
           <span>Renew every week until I stop${subscription ? " (you already have a subscription)" : ""}</span></label>
+        ${allergyFields()}
         <div id="week-total"></div>
         <p class="muted small">Demo checkout: no card details and no real payment.</p>
         <button class="btn primary wide" type="submit" ${weeks.length ? "" : "disabled"}>Reserve this week</button>
@@ -794,6 +856,8 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         : `<p class="note">The menu for this week is not published yet.</p>`;
     }
     LM.wireHandover(form, () => LM.try(refresh));
+    form.addEventListener("input", () => showAllergyState(form));
+    showAllergyState(form);
     await refresh();
 
     screen.onclick = async (e) => {
@@ -811,11 +875,12 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       e.preventDefault();
       await LM.busy(form.querySelector("button[type=submit]"), async () => {
         const f = new FormData(form);
+        const shared = await keepAllergies(form);
         const reference = await api.subscribe({
           week: f.get("week"), diet: f.get("diet"), size_id: f.get("size_id"),
           repeat: f.get("repeat") === "on", ...LM.readHandover(form),
         });
-        done("Week reserved", `Week of ${LM.date(f.get("week"))} · reference ${reference}`);
+        done("Week reserved", `Week of ${LM.date(f.get("week"))} · reference ${reference}${shared}`);
         await show("weekly");
       });
     };
@@ -1032,9 +1097,8 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         <section class="card area-food"><h3>Food preferences</h3>
           <fieldset><legend>I eat</legend>
             ${LM.picks("diet", [["vegetarian", "Vegetarian"], ["vegan", "Vegan only"]], was.diet || "vegetarian")}</fieldset>
-          <fieldset><legend>Warn me about</legend>${checks("avoid", LM.ALLERGENS, was.avoid)}</fieldset>
+          <fieldset><legend>Allergies and foods to warn me about</legend>${allergyChoice(was)}</fieldset>
           <fieldset><legend>Favourite cuisines</legend>${checks("cuisines", cuisines, was.cuisines)}</fieldset>
-          <p class="note">Only you can see this. The kitchen cannot, so for a serious allergy check with them before ordering.</p>
         </section>
         <section class="card area-usual"><h3>My usual order</h3>
           <div class="fields">
@@ -1049,6 +1113,8 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     LM.push.card(screen.querySelector("#notify"), api);
     const form = screen.querySelector("#profile");
     LM.wireHandover(form);
+    form.addEventListener("input", () => showAllergyState(form));
+    showAllergyState(form);
     form.onsubmit = async (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
@@ -1060,6 +1126,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
           diet: f.get("diet"), avoid: f.getAll("avoid"), cuisines: f.getAll("cuisines"), size_id: f.get("size_id"),
           slot: way.slot, handover: way.handover, pickup_point_id: way.point, address: way.address,
         });
+        await api.saveAllergies(readAllergies(form));
         prefs = await api.preferences();
         state.vegan = Boolean(prefs && prefs.diet === "vegan");
         state.diet = (prefs && prefs.diet) || "vegetarian";

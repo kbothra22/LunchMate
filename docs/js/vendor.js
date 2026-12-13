@@ -110,6 +110,7 @@
         dishes.set(l.name, row);
       });
       const stage = chosen.stage || "";
+      const flagged = chosen.lines.filter((l) => l.allergies).length;
 
       screen.innerHTML = `
         <div id="notify"></div>
@@ -118,6 +119,8 @@
         <div class="heading"><h1>${LM.date(state.date)}</h1>
           ${LM.isOpen("single", state.date) ? `<span class="tag warm">Orders open until the end of ${LM.date(LM.cutoff("single", state.date))}</span>`
             : `<span class="tag good">Final: cook exactly this</span>`}</div>
+        ${flagged ? `<p class="note warn"><b>${flagged} bag${flagged > 1 ? "s have" : " has"} an allergy.</b>
+          Read the red labels below before you cook. Allergy details are shared only so you can prepare the order.</p>` : ""}
         ${chosen.lines.length ? `
           <div class="card table-wrap"><table><thead><tr><th>Dish</th>${LM.SIZES.map((s) => `<th>${s.label}</th>`).join("")}</tr></thead>
             <tbody>${[...dishes].sort().map(([name, r]) => `<tr><td>${esc(name)}</td>${
@@ -129,7 +132,7 @@
           <h2>Label each bag</h2>
           <ul class="list card">${chosen.lines.map((l) => `<li class="row between">
             <span><b>${esc(l.slot)}</b> ${esc(l.student)} · ${l.quantity} × ${esc(l.name)} (${LM.sizeLabel(l.size_id)})<br>
-              <span class="muted small">${esc(l.point)} · ${esc(l.reference)}</span></span></li>`).join("")}</ul>`
+              <span class="muted small">${esc(l.point)} · ${esc(l.reference)}</span>${LM.allergyTag(l.allergies, l.clash)}</span></li>`).join("")}</ul>`
           : `<p class="card empty">Nothing to cook for this day yet.</p>`}`;
 
       LM.push.card(screen.querySelector("#notify"), api, { about: "Hear about new orders for your food." });

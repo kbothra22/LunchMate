@@ -152,6 +152,11 @@
 
   LM.PITCH = "Home-style veg lunches you can trust, from local cooks, at student prices.";
 
+  // the red label a kitchen sees: what the student shared, and whether this dish contains it
+  LM.allergyTag = (allergies, clash) => (!allergies ? "" : `<span class="allergy">&#9888; Allergy: ${
+    LM.esc([allergies.allergens.join(", "), allergies.note].filter(Boolean).join(" · "))}</span>${
+    clash && clash.length ? `<span class="allergy danger">This dish contains ${LM.esc(clash.join(", "))}. Check before cooking or packing.</span>` : ""}`);
+
   LM.renderLogin = function (root, api, onSignedIn) {
     const demo = api.mode === "demo";
     // The website links here with ?new to open sign-up directly.

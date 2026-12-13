@@ -67,6 +67,7 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
     }));
     const portions = [...dishes.values()].reduce((t, r) => t + r.s1 + r.s12 + r.s23, 0);
     const final = !LM.isOpen("single", state.date);
+    const allergyOf = (o) => LM.allergyTag(o.allergies, [...new Set((o.items || []).flatMap((i) => i.clash || []))]);
 
     screen.innerHTML = `
       <div id="notify"></div>
@@ -74,7 +75,7 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
       <div class="card feed">${newest.length ? newest.map((o) => `
         <button class="feed-row" data-day="${o.for_date}" data-ref="${esc(o.reference)}">
           <span class="grow"><b>${esc(o.student || "")}</b> · ${(o.items || []).map((i) => `${i.quantity} × ${esc(i.name)}`).join(", ")}
-            <span class="muted small">${o.type === "week" ? "Weekly plan, week of" : "For"} ${LM.date(o.for_date)} · placed ${placedAt(o.created_at)}</span></span>
+            <span class="muted small">${o.type === "week" ? "Weekly plan, week of" : "For"} ${LM.date(o.for_date)} · placed ${placedAt(o.created_at)}</span>${allergyOf(o)}</span>
           <span class="chevron" aria-hidden="true">›</span>
         </button>`).join("") : `<p class="empty">No orders yet.</p>`}</div>
 
@@ -96,6 +97,8 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
         <span>${esc(v.name)} <span class="muted small">${v.portions} portion${v.portions > 1 ? "s" : ""}</span></span>
         <span class="tag ${v.stage === "dropped" ? "good" : v.stage === "cooking" ? "warm" : ""}">${
           v.stage === "dropped" ? "Arrived" : v.stage === "cooking" ? "Cooking" : "Not started"}</span></li>`).join("")}</ul>` : ""}
+      ${orders.some((o) => o.allergies) ? `<p class="note warn"><b>${orders.filter((o) => o.allergies).length} with an allergy.</b>
+        Check the red labels in the handover list before packing.</p>` : ""}
       ${orders.length ? `
         <h2>Packing list</h2>
         <div class="card table-wrap"><table><thead><tr><th>Item</th>${LM.SIZES.map((s) => `<th>${s.label}</th>`).join("")}</tr></thead>
@@ -103,7 +106,7 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
             LM.SIZES.map((s) => `<td>${r[s.id] || "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
         <h2>Handover</h2>
         <div class="card table-wrap"><table class="stack"><thead><tr><th>Time</th><th>Name</th><th>Where</th><th>Items</th><th>Status</th><th>Reference</th></tr></thead>
-          <tbody>${orders.map((o) => `<tr data-order="${esc(o.reference)}"><td>${esc(o.slot)}</td><td><b>${esc(o.student)}</b></td>
+          <tbody>${orders.map((o) => `<tr data-order="${esc(o.reference)}"><td>${esc(o.slot)}</td><td><b>${esc(o.student)}</b>${allergyOf(o)}</td>
             <td>${o.handover === "pickup" ? esc(o.point) : "Deliver: " + esc(o.address)}</td>
             <td>${itemText(o.items)}</td>
             <td><select class="stage ${o.stage || ""}" data-stage="${esc(o.reference)}" aria-label="Status for ${esc(o.student)}">${

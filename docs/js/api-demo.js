@@ -45,7 +45,8 @@
     const db = {
       products: seed.products, points: seed.points, vendors: seed.vendors, rotation: seed.rotation, menus: {},
       vendorDays: {}, ratings: {},
-      orders: [], subscriptions: [], groups: [], feedback: [], preferences: {}, closed: [], progress: {},
+      orders: [], subscriptions: [], groups: [], feedback: [], closed: [], progress: {},
+      preferences: { dev: { avoid: ["peanuts"], cuisines: [], allergy_note: "Severe nut allergy", share_allergies: true } },
       accounts: [
         ["asha", "Asha Rao", "student"], ["ben", "Ben Carter", "student"], ["chloe", "Chloe Martin", "student"],
         ["dev", "Dev Shah", "student"], ["esha", "Esha Nair", "student"], ["kitchen", "LunchMate Team", "kitchen"],
@@ -169,6 +170,18 @@
     const myVendorRow = (db) => db.vendors.find((v) => v.owner_id === sessionId
       && (account(db, sessionId) || {}).role === "vendor") || fail("Only vendors can do this");
 
+    // what a student has chosen to share, only for lunches that have not happened yet
+    const shared = (db, studentId, date) => {
+      const p = db.preferences[studentId];
+      return date >= LM.today() && p && p.share_allergies && ((p.avoid || []).length || p.allergy_note)
+        ? { allergens: p.avoid || [], note: p.allergy_note || "" } : null;
+    };
+    const clashOf = (db, studentId, date, productId) => {
+      const told = shared(db, studentId, date);
+      const dish = db.products.find((p) => p.id === productId);
+      return told && dish ? (dish.allergens || []).filter((a) => told.allergens.includes(a)) : [];
+    };
+
     // Every line a vendor has to cook on one day.
     function vendorLines(db, vendorId, date) {
       const week = LM.mondayOf(date);
@@ -177,14 +190,17 @@
       db.orders.filter((o) => o.status === "confirmed").forEach((o) => {
         const base = () => ({
           reference: o.reference, student: shortName(account(db, o.student_id).name), slot: o.slot,
-          point: pointName(db, o.pickup_point_id),
+          point: pointName(db, o.pickup_point_id), allergies: shared(db, o.student_id, date),
         });
         if (o.type === "single" && o.for_date === date) {
           o.items.filter((i) => db.products.find((p) => p.id === i.product_id).vendor_id === vendorId)
-            .forEach((i) => lines.push({ ...base(), name: i.name, size_id: i.size_id, quantity: i.quantity }));
+            .forEach((i) => lines.push({ ...base(), name: i.name, size_id: i.size_id, quantity: i.quantity,
+              clash: clashOf(db, o.student_id, date, i.product_id) }));
         } else if (o.type === "week" && o.for_date === week && day <= 5 && !closedSet(db).has(date)) {
           const dish = menuFor(db, o.for_date, o.diet)[day - 1];
-          if (dish && dish.vendor_id === vendorId) lines.push({ ...base(), name: dish.name, size_id: o.size_id, quantity: 1 });
+          if (dish && dish.vendor_id === vendorId) {
+            lines.push({ ...base(), name: dish.name, size_id: o.size_id, quantity: 1, clash: clashOf(db, o.student_id, date, dish.id) });
+          }
         }
       });
       return lines.sort((a, b) => a.slot.localeCompare(b.slot) || a.student.localeCompare(b.student));
@@ -456,7 +472,16 @@
         checkStudent(db);
         const budget = p.weekly_budget_pence;
         if (budget != null && !(budget >= 100 && budget <= 100000)) fail("Enter a weekly budget from £1 to £1000");
-        db.preferences[sessionId] = copy(p);
+        const old = db.preferences[sessionId] || {};
+        db.preferences[sessionId] = { allergy_note: old.allergy_note || "", share_allergies: Boolean(old.share_allergies), ...copy(p) };
+        save(db);
+      },
+      async saveAllergies(a) {
+        const db = read();
+        checkStudent(db);
+        if ((a.note || "").length > 200) fail("Keep the note to 200 characters");
+        db.preferences[sessionId] = { cuisines: [], ...(db.preferences[sessionId] || {}), avoid: copy(a.avoid),
+          allergy_note: (a.note || "").trim(), share_allergies: Boolean(a.share) };
         save(db);
       },
       async closedDays() { return copy(read().closed).sort((a, b) => a.day.localeCompare(b.day)); },
@@ -620,7 +645,9 @@
             reference: o.reference, student: account(db, o.student_id).name, type: o.type, slot: o.slot,
             handover: o.handover, point: pointName(db, o.pickup_point_id), address: o.address,
             group_code: groupCode(db, o.group_id), stage: db.progress[`${o.id}|${date}`] || null,
-            items: o.type === "single" ? copy(o.items) : weekItems(db, o, day),
+            allergies: shared(db, o.student_id, date),
+            items: (o.type === "single" ? copy(o.items) : weekItems(db, o, day))
+              .map((i) => ({ ...i, clash: clashOf(db, o.student_id, date, i.product_id) })),
           }))
           .sort((a, b) => a.slot.localeCompare(b.slot) || a.student.localeCompare(b.student));
       },

@@ -111,6 +111,7 @@
         } catch (error) { return null; }
       },
       savePreferences: (preferences) => rpc("save_preferences", { p: preferences }),
+      saveAllergies: (allergies) => rpc("save_allergies", { p: allergies }),
       async closedDays() {
         try {
           return await run(db.from("closed_days").select("day, reason")
