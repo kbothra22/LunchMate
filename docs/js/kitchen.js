@@ -8,12 +8,12 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
     date: LM.isoDay(today) <= 5 ? today : LM.addDays(LM.mondayOf(today), 7),
     week: LM.openWeeks()[0], diet: "vegetarian",
   };
-  const TABS = [["orders", "To prepare"], ["menu", "Menu and prices"], ["weekly", "Weekly menus"], ["closed", "Closed days"], ["feedback", "Feedback"]];
+  const TABS = [["orders", "To prepare"], ["menu", "Menu and prices"], ["weekly", "Weekly menus"], ["closed", "Closed days"], ["vendors", "Vendors"], ["feedback", "Feedback"]];
   const ALLERGENS = LM.ALLERGENS;
 
   await api.renew();
   root.innerHTML = `
-    <header class="topbar dash-top"><span class="brand">${LM.logo}<span>LunchMate Kitchen</span></span>
+    <header class="topbar dash-top"><span class="brand">${LM.logo}<span>LunchMate Team</span></span>
       <button class="link" id="out">Log out</button></header>
     <div class="dash"><nav class="dash-tabs" aria-label="Dashboard">${TABS.map(([id, label]) =>
       `<button class="chip" data-tab="${id}">${label}</button>`).join("")}</nav><main id="screen"></main></div>`;
@@ -30,7 +30,7 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
     const screen = root.querySelector("#screen");
     screen.onclick = null;
     screen.onchange = null;
-    const views = { orders: viewOrders, menu: viewMenu, weekly: viewWeekly, closed: viewClosed, feedback: viewFeedback };
+    const views = { orders: viewOrders, menu: viewMenu, weekly: viewWeekly, closed: viewClosed, vendors: viewVendors, feedback: viewFeedback };
     await LM.try(() => views[tab](screen));
   }
 
@@ -52,6 +52,7 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
     const latest = await api.latestOrders();
     const shut = new Set((await api.closedDays()).map((c) => c.day));
     const wanted = [...new Set([...days, state.date, ...latest.map((o) => o.for_date)])];
+    const drops = await api.dropoffs(state.date);
     const lists = await Promise.all(wanted.map((d) => api.kitchenOrders(d)));
     if (state.tab !== "orders") return;
     const byDay = new Map(wanted.map((d, i) => [d, lists[i]]));
@@ -91,8 +92,12 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
         <div class="card stat"><span class="muted">Items to make</span><b>${portions}</b></div>
         <div class="card stat"><span class="muted">Deliveries</span><b>${orders.filter((o) => o.handover === "delivery").length}</b></div>
       </div>
+      ${drops.length ? `<h2>Vendor drop-offs</h2><ul class="list card">${drops.map((v) => `<li class="row between">
+        <span>${esc(v.name)} <span class="muted small">${v.portions} portion${v.portions > 1 ? "s" : ""}</span></span>
+        <span class="tag ${v.stage === "dropped" ? "good" : v.stage === "cooking" ? "warm" : ""}">${
+          v.stage === "dropped" ? "Arrived" : v.stage === "cooking" ? "Cooking" : "Not started"}</span></li>`).join("")}</ul>` : ""}
       ${orders.length ? `
-        <h2>Cooking and packing list</h2>
+        <h2>Packing list</h2>
         <div class="card table-wrap"><table><thead><tr><th>Item</th>${LM.SIZES.map((s) => `<th>${s.label}</th>`).join("")}</tr></thead>
           <tbody>${[...dishes].sort().map(([name, r]) => `<tr><td>${esc(name)}</td>${
             LM.SIZES.map((s) => `<td>${r[s.id] || "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
@@ -317,6 +322,37 @@ window.LM.startKitchen = async function (root, api, me, logOut) {
         await api.setClosedDay(reopen.dataset.reopen, false, "");
         LM.toast("Day reopened");
         await show("closed");
+      });
+    };
+  }
+
+  // ---------------------------------------------------------------- vendors
+
+  async function viewVendors(screen) {
+    const list = await api.teamVendors();
+    if (state.tab !== "vendors") return;
+    const waiting = list.filter((v) => v.status === "pending").length;
+    screen.innerHTML = `
+      <h1>Vendors</h1>
+      <p class="muted small">${waiting ? `${waiting} waiting for approval. ` : ""}Check the council registration and hygiene
+        rating before approving: students trust these labels.</p>
+      <div class="grid">${list.map((v) => `<article class="card">
+        <div class="row between"><h3>${esc(v.name)}</h3>
+          <span class="tag ${v.status === "approved" ? "good" : v.status === "pending" ? "warm" : "bad"}">${
+            v.status === "approved" ? "Approved" : v.status === "pending" ? "Waiting" : "Paused"}</span></div>
+        <p class="small">${esc(v.kind)}${v.area ? " · " + esc(v.area) : ""} · ${v.dishes} dishes</p>
+        <p class="small">${esc(LM.KITCHENS[v.kitchen])}<br>Registration: ${esc(v.registration || "none")} ·
+          Hygiene: ${v.hygiene != null ? v.hygiene + "/5" : "not rated"}${v.email ? "<br>" + esc(v.email) : ""}</p>
+        <div class="row">${v.status !== "approved" ? `<button class="btn primary small-btn" data-status="approved" data-id="${esc(v.id)}">Approve</button>` : ""}
+          ${v.status !== "paused" ? `<button class="btn danger small-btn" data-status="paused" data-id="${esc(v.id)}">Pause</button>` : ""}</div>
+      </article>`).join("")}</div>`;
+    screen.onclick = async (e) => {
+      const button = e.target.closest("[data-status]");
+      if (!button || (button.dataset.status === "paused" && !LM.confirmTap(button))) return;
+      await LM.busy(button, async () => {
+        await api.setVendorStatus(button.dataset.id, button.dataset.status);
+        LM.toast("Saved");
+        await show("vendors");
       });
     };
   }

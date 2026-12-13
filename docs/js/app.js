@@ -1,10 +1,11 @@
-// The one app: log in, then show the student screens or the kitchen dashboard.
+// The one app: log in, then show the student screens, the vendor dashboard or the team dashboard.
 (async function () {
   const LM = window.LM;
   const root = document.getElementById("app");
   // web/ is the website layout; app/ is the phone-style app. Same accounts and screens.
   const web = document.body.classList.contains("web");
   let api;
+  let asStudent = false;   // someone who signed up to sell but chose to just order
 
   try {
     api = await LM.createApi();
@@ -21,6 +22,14 @@
     if (me.role === "kitchen") {
       root.className = web ? "" : "app-body";
       return LM.try(() => LM.startKitchen(root, api, me, logOut));
+    }
+    if (me.role === "vendor") {
+      root.className = web ? "" : "app-body";
+      return LM.try(() => LM.startVendor(root, api, me, logOut));
+    }
+    if (me.wants_vendor && !asStudent) {
+      root.className = web ? "" : "app-body";
+      return LM.try(() => LM.startApply(root, api, me, logOut, start, () => { asStudent = true; start(); }));
     }
     root.className = web ? "web-body" : "app-body";
     return LM.try(() => LM.startStudent(root, api, me, logOut));

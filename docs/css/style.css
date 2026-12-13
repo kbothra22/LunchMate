@@ -217,6 +217,13 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .card.notify p { margin: 0; }
 .card.notify .btn { flex: none; min-height: 34px; }
 
+/* ---------- vendors and filters ---------- */
+.vendor-line { display: inline-block; background: none; border: 0; padding: 0; margin: 0 0 2px; font: inherit; font-size: 0.76rem; font-weight: 700; color: var(--green); text-decoration: underline; cursor: pointer; text-align: left; }
+.diet-filters { margin: -2px 0 8px; }
+.diet-filters .chip { font-size: 0.76rem; padding: 3px 10px; }
+.portion { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.portion .chip { font-size: 0.76rem; padding: 3px 10px; }
+
 /* ---------- login ---------- */
 .login { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px 14px;
   background: radial-gradient(circle at 50% 0%, #ffe6b0 0%, transparent 55%); }

@@ -3,16 +3,28 @@ window.LM.startStudent = async function (root, api, me, logOut) {
   const LM = window.LM;
   const { esc, money } = LM;
   const state = {
-    tab: "meals", cuisine: "All", vegan: false, basket: [], group: null,
+    tab: "meals", cuisine: "All", vegan: false, basket: [], group: null, vendor: null, filters: new Set(),
     diet: "vegetarian", topic: "cuisine", found: null, again: null,
   };
   let products = [];
   let points = [];
   let prefs = null;         // optional: budget, food preferences and usual order
+  let vendors = [];         // local businesses cooking on LunchMate
+  let ratings = [];         // how past portions went
   let closed = new Map();   // closed day -> reason
 
   const SHORT = { s1: "1", s12: "1–2", s23: "2–3" };
   const RATINGS = ["Poor", "Could be better", "OK", "Good", "Great"];
+  const VERDICTS = [["too_much", "Too much"], ["right", "Just right"], ["not_enough", "Not enough"]];
+  // quick ways to find a dish that suits you
+  const FILTERS = [
+    ["protein", "High protein", (p) => (p.protein_g || 0) >= 18],
+    ["budget", "Under £5.50", (p) => p.price_pence < 550],
+    ["jain", "Jain", (p) => p.jain],
+    ["plain", "No onion or garlic", (p) => p.no_onion_garlic],
+    ["eggfree", "Egg-free", (p) => !p.allergens.includes("eggs")],
+    ["glutenfree", "Gluten-free", (p) => !p.allergens.includes("gluten")],
+  ];
   const STAGES = ["", "preparing", "ready", "collected"];
   const STATUS = {
     received: ["Received", ""], planned: ["Planned", "warm"], done: ["Done", "good"], declined: ["Not possible", "bad"],
@@ -32,11 +44,17 @@ window.LM.startStudent = async function (root, api, me, logOut) {
   const lunchDays = () => LM.lunchDays().filter((d) => !closed.has(d));
   const budget = () => (prefs && prefs.weekly_budget_pence) || 0;
   const usual = () => prefs || {};
-  const usualSize = () => usual().size_id || "s1";
+  // the last portion verdict nudges the suggested size up or down
+  const lastRating = () => ratings[ratings.length - 1];
+  const usualSize = () => LM.suggestSize(lastRating()) || usual().size_id || "s1";
+  const vendorOf = (p) => vendors.find((v) => v.id === p.vendor_id);
+  // once vendors exist, only dishes from approved ones are offered
+  const listed = (p) => p.active && (!vendors.length || !p.vendor_id || Boolean(vendorOf(p) && vendorOf(p).status === "approved"));
 
   const loadClosed = async () => { closed = new Map((await api.closedDays()).map((c) => [c.day, c.reason])); };
 
-  ({ products, points } = await api.catalogue());
+  ({ products, points, vendors } = await api.catalogue());
+  ratings = await api.myRatings();
   prefs = await api.preferences();
   if (prefs && prefs.diet) { state.diet = prefs.diet; state.vegan = prefs.diet === "vegan"; }
   await loadClosed();
@@ -119,7 +137,10 @@ window.LM.startStudent = async function (root, api, me, logOut) {
         <p class="dish-meta"><span class="diet ${p.diet}">${p.diet === "vegan" ? "Vegan" : "Vegetarian"}</span>
           ${esc(p.cuisine)}${p.cook_minutes ? ` · ${p.cook_minutes} min` : ""}</p>
         <p class="dish-desc">${esc(p.description)}</p>
-        <p class="dish-allergens">${esc(LM.allergens(p.allergens))}</p>
+        ${vendorOf(p) ? `<button class="vendor-line" data-vendor="${esc(p.vendor_id)}">${esc(vendorOf(p).name)} ·
+          ${vendorOf(p).kitchen === "vegetarian" ? "veg kitchen" : "separate veg prep"}</button>` : ""}
+        <p class="dish-allergens">${p.protein_g ? `<b>${p.protein_g} g protein</b> · ` : ""}${p.jain ? "Jain · "
+          : p.no_onion_garlic ? "No onion or garlic · " : ""}${esc(LM.allergens(p.allergens))}</p>
         ${clashes.length ? `<p class="dish-warning">Not for you: ${esc(clashes.join(", "))}</p>` : ""}
       </div>
       <div class="dish-buy">
@@ -137,11 +158,31 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     LM.sheet(p.name, `
       <div class="sheet-photo">${LM.picture(p)}</div>
       <p>${esc(p.description)}</p>
-      <p class="muted small">${esc(LM.allergens(p.allergens))}</p>
+      ${p.ingredients ? `<p class="small"><b>Ingredients:</b> ${esc(p.ingredients)}</p>` : ""}
+      <p class="muted small">${esc(LM.allergens(p.allergens))}${p.protein_g ? ` · ${p.protein_g} g protein per serves-1` : ""}</p>
+      ${vendorOf(p) ? `<p class="note">Cooked by <b>${esc(vendorOf(p).name)}</b>. ${esc(LM.KITCHENS[vendorOf(p).kitchen])}${
+        vendorOf(p).hygiene != null ? `, hygiene rating ${vendorOf(p).hygiene}/5` : ""}.</p>` : ""}
       ${clashes.length ? `<p class="note warn">Not for you: ${esc(clashes.join(", "))}</p>` : ""}
-      ${p.kind === "box" ? `<p><b>In the box:</b> ${esc(p.ingredients)}</p><p><b>Method:</b> ${esc(p.steps)}</p>` : ""}
+      ${p.kind === "box" ? `<p class="small"><b>Method:</b> ${esc(p.steps)}</p>` : ""}
       <ul class="list">${LM.SIZES.map((s) => `<li class="row between"><span>${s.label}</span>
         <b>${money(LM.sizePrice(p.price_pence, s.id))}</b></li>`).join("")}</ul>`);
+  }
+
+  function vendorSheet(v) {
+    const theirs = products.filter((p) => p.vendor_id === v.id && listed(p));
+    const body = LM.sheet(v.name, `
+      <p class="muted small">${esc(v.kind)}${v.area ? ` in ${esc(v.area)}` : ""}</p>
+      <p>${esc(v.about)}</p>
+      <p><span class="tag good">${esc(LM.KITCHENS[v.kitchen])}</span>
+        ${v.hygiene != null ? `<span class="tag">Hygiene ${v.hygiene}/5</span>` : ""}
+        <span class="tag">Cooks ${v.days.map((d) => ["Mon", "Tue", "Wed", "Thu", "Fri"][d - 1]).join(", ")}</span></p>
+      <ul class="list">${theirs.map((p) => `<li class="row between"><span>${esc(p.name)}</span><b>${money(p.price_pence)}</b></li>`).join("")}</ul>
+      <button class="btn primary wide" id="only">Show only their food</button>`);
+    body.querySelector("#only").onclick = () => {
+      state.vendor = v.id;
+      LM.closeSheet();
+      show(state.tab === "boxes" ? "boxes" : "meals");
+    };
   }
 
   async function viewShop(screen, kind) {
@@ -149,21 +190,26 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     if (state.tab !== (kind === "meal" ? "meals" : "boxes")) return;
     const favourites = usual().cuisines || [];
     const liked = (c) => favourites.includes(c);
-    const mine = products.filter((p) => p.active && p.kind === kind);
+    const mine = products.filter((p) => listed(p) && p.kind === kind);
     const cuisines = ["All", ...new Set(mine.map((p) => p.cuisine))].sort((a, b) => (b === "All") - (a === "All")
       || liked(b) - liked(a) || (b === "Indian") - (a === "Indian") || a.localeCompare(b));
     if (!cuisines.includes(state.cuisine)) state.cuisine = "All";
     // favourites first, anything that clashes last
     const shown = mine.filter((p) => (state.cuisine === "All" || p.cuisine === state.cuisine)
-      && (!state.vegan || p.diet === "vegan"))
+      && (!state.vegan || p.diet === "vegan") && (!state.vendor || p.vendor_id === state.vendor)
+      && FILTERS.every(([id, , fits]) => !state.filters.has(id) || fits(p)))
       .sort((a, b) => (LM.clashes(a, prefs).length > 0) - (LM.clashes(b, prefs).length > 0)
         || liked(b.cuisine) - liked(a.cuisine));
     const days = lunchDays();
     const soon = LM.lunchDays().filter((d) => closed.has(d));
 
     screen.innerHTML = `
-      <div class="screen-head"><h1>${kind === "meal" ? "Ready-to-eat meals" : "Ingredient boxes"}</h1>
-        <p class="muted small">Order by the end of the day before</p></div>
+      <div class="screen-head"><h1>${kind === "meal" ? "Lunches you can trust" : "Cook their dish at home"}</h1>
+        <p class="muted small">${kind === "meal" ? "From local veg and vegan kitchens." : "Kits from local kitchens."} Order the day before.</p></div>
+      ${state.vendor ? `<p class="note">Showing ${esc((vendors.find((v) => v.id === state.vendor) || {}).name || "")} only.
+        <button class="link" data-all>Show every kitchen</button></p>` : ""}
+      ${kind === "meal" && lastRating() && lastRating().verdict !== "right" ? `<p class="note">Your last portion was
+        ${lastRating().verdict === "too_much" ? "too much" : "not enough"}, so we have picked ${LM.sizeLabel(usualSize())} for you.</p>` : ""}
       ${soon.length ? `<p class="note">Closed ${soon.map((d) => LM.date(d)
         + (closed.get(d) ? ` (${esc(closed.get(d))})` : "")).join(", ")}</p>` : ""}
       ${state.group ? `<p class="note">Ordering with group <b>${esc(state.group.code)}</b> for
@@ -177,7 +223,10 @@ window.LM.startStudent = async function (root, api, me, logOut) {
           aria-pressed="${state.vegan}">Vegan only</button>${cuisines.map((c) =>
         `<button class="chip ${c === state.cuisine ? "on" : ""}" data-cuisine="${esc(c)}">${liked(c) ? "★ " : ""}${esc(c)}</button>`).join("")}
       </div>
-      ${shown.length ? shown.map(dishCard).join("") : `<p class="empty">Nothing matches. Try another cuisine.</p>`}
+      <div class="chips scroll diet-filters">${FILTERS.map(([id, label]) =>
+        `<button class="chip ${state.filters.has(id) ? "on" : ""}" data-filter="${id}" aria-pressed="${state.filters.has(id)}">${label}</button>`).join("")}
+      </div>
+      ${shown.length ? shown.map(dishCard).join("") : `<p class="empty">Nothing matches all of those. Turn a filter off.</p>`}
       <p class="muted small">Photos are for illustration. <a href="../credits.html">Photo credits</a></p>`;
 
     LM.push.card(screen.querySelector("#notify"), api, { onlyIfOff: true });
@@ -193,6 +242,15 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       if (e.target.closest("[data-vegan]")) { state.vegan = !state.vegan; return show(state.tab); }
       if (e.target.closest("[data-leave]")) { state.group = null; return show(state.tab); }
       if (e.target.closest("[data-setup]")) return show("profile");
+      const filter = e.target.closest("[data-filter]");
+      if (filter) {
+        const id = filter.dataset.filter;
+        if (!state.filters.delete(id)) state.filters.add(id);
+        return show(state.tab);
+      }
+      if (e.target.closest("[data-all]")) { state.vendor = null; return show(state.tab); }
+      const who = e.target.closest("[data-vendor]");
+      if (who) return vendorSheet(vendors.find((v) => v.id === who.dataset.vendor));
       const info = e.target.closest("[data-info]");
       if (info) return details(product(info.dataset.info));
       const add = e.target.closest("[data-add]");
@@ -264,16 +322,12 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     const form = body.querySelector("#checkout");
 
     function totals() {
-      const delivery = group ? group.handover === "delivery" : new FormData(form).get("handover") === "delivery";
       const date = group ? group.date : new FormData(form).get("date");
-      const people = group ? group.people + 1 : 1;
-      const percent = group ? LM.groupPercent(people) : 0;
+      const percent = group ? LM.groupPercent(group.people + 1) : 0;
       const off = Math.round((subtotal() * percent) / 100);
-      const fee = delivery && people < 3 ? LM.DELIVERY : 0;
-      const total = subtotal() - off + fee;
+      const total = subtotal() - off;
       body.querySelector("#totals").innerHTML = `
         ${off ? `<p class="row between"><span>Group discount ${percent}%</span><span>-${money(off)}</span></p>` : ""}
-        ${delivery ? `<p class="row between"><span>Delivery</span><span>${fee ? money(fee) : "Free"}</span></p>` : ""}
         <p class="total"><span>Total</span><b>${money(total)}</b></p>
         ${date ? budgetWarning(orders, LM.mondayOf(date), total) : `<p class="note">No days are open to order right now.</p>`}
         ${group ? `<p class="muted small">The final discount depends on how many friends are in when the group
@@ -378,12 +432,10 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       state.diet = f.get("diet");
       const open = LM.openDays(week, shut);
       const price = LM.weekPrice(f.get("size_id"), open);
-      const fee = f.get("handover") === "delivery" ? LM.weekFee(open) : 0;
       screen.querySelector("#week-total").innerHTML = `
         ${open < 5 ? `<p class="note">Closed for ${5 - open} day${open < 4 ? "s" : ""}, so you pay for ${open}.</p>` : ""}
-        ${fee ? `<p class="row between"><span>Delivery for the week</span><span>${money(fee)}</span></p>` : ""}
-        <p class="total"><span>This week</span><b>${money(price + fee)}</b></p>
-        ${budgetWarning(orders, week, price + fee)}
+        <p class="total"><span>This week</span><b>${money(price)}</b></p>
+        ${budgetWarning(orders, week, price)}
         <p class="muted small">Choose or cancel by the end of ${LM.date(LM.cutoff("week", week))}.</p>`;
       const ticket = ++latest;
       const menu = await api.weekMenu(week, state.diet);
@@ -398,7 +450,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
           return `<li class="menu-day ${shut.has(day) ? "shut" : ""}">${LM.picture(p, true)}<span>
             <b>${LM.date(day)}</b> · ${shut.has(day) ? "Closed" : esc(p.name)}<br>
             <span class="muted small">${shut.has(day) ? esc(closed.get(day) || "No lunch this day")
-              : `${esc(p.cuisine)} · ${esc(LM.allergens(p.allergens))}`}</span>
+              : `${vendorOf(p) ? esc(vendorOf(p).name) + " · " : ""}${esc(p.cuisine)} · ${esc(LM.allergens(p.allergens))}`}</span>
             ${why.length && !shut.has(day) ? `<span class="dish-warning">Not for you: ${esc(why.join(", "))}</span>` : ""}</span></li>`;
         }).join("")}</ul>`
         : `<p class="note">The menu for this week is not published yet.</p>`;
@@ -466,7 +518,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
 
     screen.innerHTML = `
       <div class="screen-head"><h1>Order with friends</h1>
-        <p class="muted small">Pay your own. 3-4 people get 5% off, 5 or more 10%. Free delivery from 3.</p></div>
+        <p class="muted small">Pay your own, collect together. 3-4 people get 5% off, 5 or more 10%.</p></div>
       <div class="split">
       <div>
       <form id="join" class="card" novalidate>
@@ -549,6 +601,9 @@ window.LM.startStudent = async function (root, api, me, logOut) {
           ${week && progress[day] ? `<span class="tag good">${LM.stageLabel(progress[day], o.handover)}</span>` : ""}</li>`;
       }).join("")}</ul>
       <p class="small">${o.handover === "pickup" ? "Pickup: " + esc(o.point) : "Delivery: " + esc(o.address)}</p>
+      ${!week && o.status === "confirmed" && o.for_date <= LM.today() ? `<div class="portion"><span class="muted small">How was the portion?</span>${
+        VERDICTS.map(([value, label]) => `<button class="chip ${(ratings.find((r) => r.order_id === o.id) || {}).verdict === value ? "on" : ""}"
+          data-rate="${value}" data-order-id="${esc(o.id)}">${label}</button>`).join("")}</div>` : ""}
       <div class="row between"><span class="muted small">${esc(o.reference)}${
         o.discount_pence ? " · saved " + money(o.discount_pence) : ""}</span><b>${money(o.total_pence)}</b></div>
       ${o.can_cancel ? `<div class="row between"><span class="muted small">Cancel by the end of ${LM.date(o.cutoff)}</span>
@@ -565,7 +620,7 @@ window.LM.startStudent = async function (root, api, me, logOut) {
     let missing = 0;
     state.group = null;
     (order.items || []).forEach((i) => {
-      const found = products.find((p) => p.active && (p.id === i.product_id || p.name === i.name));
+      const found = products.find((p) => listed(p) && (p.id === i.product_id || p.name === i.name));
       if (!found || !addLine(found.id, i.size_id, i.quantity)) missing += 1;
     });
     if (!state.basket.length) return LM.toast("Those items are not on sale any more", true);
@@ -591,6 +646,15 @@ window.LM.startStudent = async function (root, api, me, logOut) {
       if (e.target.closest("[data-refresh]")) {
         await show("orders");
         return LM.toast("Up to date");
+      }
+      const rate = e.target.closest("[data-rate]");
+      if (rate) {
+        return LM.busy(rate, async () => {
+          await api.ratePortion(rate.dataset.orderId, rate.dataset.rate);
+          ratings = await api.myRatings();
+          LM.toast("Thanks. We will suggest your size from this.");
+          await show("orders");
+        });
       }
       const again = e.target.closest("[data-again]");
       if (again) return LM.try(() => orderAgain(orders.find((o) => o.id === again.dataset.again)));

@@ -40,6 +40,8 @@
           await db.auth.signOut({ scope: "local" });
           return null;
         }
+        me.wants_vendor = me.role === "student"
+          && (data.session.user.user_metadata || {}).account_type === "vendor";
         return me;
       },
 
@@ -52,11 +54,11 @@
         }
       },
 
-      async signUp(email, password, name) {
+      async signUp(email, password, name, asVendor) {
         const { data, error } = await db.auth.signUp({
           email: email.trim(),
           password,
-          options: { data: { full_name: name.trim() }, emailRedirectTo: location.href.split("#")[0] },
+          options: { data: { full_name: name.trim(), account_type: asVendor ? "vendor" : "student" }, emailRedirectTo: location.href.split("#")[0] },
         });
         if (error) throw new Error(error.message);
         return { needsConfirmation: !data.session };
@@ -69,7 +71,10 @@
           run(db.from("products").select("*").order("name")),
           run(db.from("pickup_points").select("*").order("name")),
         ]);
-        return { products, points };
+        // empty until supabase/update-3.sql has been run
+        const { data: vendors } = await db.from("vendors")
+          .select("id, name, kind, about, area, kitchen, hygiene, days, daily_limit, status").order("name");
+        return { products, points, vendors: vendors || [] };
       },
       async weekMenu(week, diet) {
         const rows = await run(db.from("weekly_menus").select("day, products(*)")
@@ -116,6 +121,31 @@
       savePush: (endpoint, p256dh, auth) =>
         rpc("save_push_subscription", { p_endpoint: endpoint, p_p256dh: p256dh, p_auth: auth }),
       removePush: (endpoint) => rpc("delete_push_subscription", { p_endpoint: endpoint }),
+
+      ratePortion: (order, verdict) => rpc("rate_portion", { p_order: order, p_verdict: verdict }),
+      async myRatings() {
+        const { data } = await db.from("portion_ratings").select("order_id, verdict, size_id");
+        return data || [];
+      },
+
+      // ------------------------------------------------------------ vendor
+
+      applyVendor: (vendor) => rpc("apply_vendor", { p: vendor }),
+      myVendor: () => rpc("my_vendor"),
+      saveVendor: (vendor) => rpc("save_vendor", { p: vendor }),
+      saveMeal: (meal) => rpc("save_meal", { p: meal }),
+      cookList: (date) => rpc("vendor_cook_list", { p_date: date }),
+      setVendorDay: (date, stage) => rpc("set_vendor_day", { p_date: date, p_stage: stage }),
+      vendorSummary: () => rpc("vendor_summary"),
+
+      // ------------------------------------------------------------ LunchMate team
+
+      teamVendors: () => rpc("team_vendors"),
+      setVendorStatus: (id, status) => rpc("set_vendor_status", { p_id: id, p_status: status }),
+      async dropoffs(date) {
+        const { data } = await db.rpc("team_dropoffs", { p_date: date });
+        return data || [];
+      },
 
       // ------------------------------------------------------------ kitchen
 

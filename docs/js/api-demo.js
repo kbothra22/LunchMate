@@ -1,7 +1,7 @@
 // Demo backend: the same methods as api-supabase.js, with data kept in this browser.
 (function () {
   const LM = window.LM;
-  const STORE = "lunchmate-demo-v2";
+  const STORE = "lunchmate-demo-v3";
   const SESSION = "lunchmate-demo-session";
 
   const copy = (x) => JSON.parse(JSON.stringify(x));
@@ -18,7 +18,7 @@
 
   function newOrder(fields) {
     return {
-      id: newId(), type: "single", slot: "12:30", handover: "pickup", pickup_point_id: "p-library",
+      id: newId(), type: "single", slot: "12:30", handover: "pickup", pickup_point_id: "p-union",
       address: null, group_id: null, subscription_id: null, diet: null, size_id: null, items: [],
       subtotal_pence: 0, discount_pence: 0, delivery_pence: 0, status: "confirmed",
       reference: newRef(), created_at: new Date().toISOString(), ...fields,
@@ -36,7 +36,6 @@
     const orders = db.orders.filter((o) => o.group_id === groupId && o.status === "confirmed");
     orders.forEach((o) => {
       o.discount_pence = Math.round((o.subtotal_pence * LM.groupPercent(orders.length)) / 100);
-      o.delivery_pence = o.handover === "delivery" && orders.length < 3 ? LM.DELIVERY : 0;
     });
   }
 
@@ -44,11 +43,13 @@
   function freshDatabase() {
     const seed = copy(window.LUNCHMATE_SEED);
     const db = {
-      products: seed.products, points: seed.points, rotation: seed.rotation, menus: {},
+      products: seed.products, points: seed.points, vendors: seed.vendors, rotation: seed.rotation, menus: {},
+      vendorDays: {}, ratings: {},
       orders: [], subscriptions: [], groups: [], feedback: [], preferences: {}, closed: [], progress: {},
       accounts: [
         ["asha", "Asha Rao", "student"], ["ben", "Ben Carter", "student"], ["chloe", "Chloe Martin", "student"],
-        ["dev", "Dev Shah", "student"], ["esha", "Esha Nair", "student"], ["kitchen", "LunchMate Kitchen", "kitchen"],
+        ["dev", "Dev Shah", "student"], ["esha", "Esha Nair", "student"], ["kitchen", "LunchMate Team", "kitchen"],
+        ["vendor", "Amma Iyer", "vendor"],
       ].map(([id, name, role]) => ({ id, name, role, email: `${id}@example.com` })),
     };
 
@@ -81,10 +82,12 @@
     const later = LM.lunchDays()[2];
     db.groups.push({
       id: "g-demo", code: "LUNCH123", host_id: "dev", for_date: later, slot: "13:00",
-      handover: "pickup", pickup_point_id: "p-library", address: null,
+      handover: "pickup", pickup_point_id: "p-union", address: null,
     });
     single("dev", later, "m-chole", { group_id: "g-demo", slot: "13:00" });
     single("esha", later, "m-tofu", { group_id: "g-demo", slot: "13:00" });
+
+    db.vendors.find((v) => v.id === "v-amma").owner_id = "vendor";
 
     db.feedback.push({
       id: "f-demo", student_id: "ben", topic: "timing", subject: "13:30", rating: 3,
@@ -146,12 +149,8 @@
     }
     function checkHandover(db, p) {
       if (!LM.SLOTS.includes(p.slot)) fail("Choose a lunch time");
-      if (p.handover === "pickup") {
-        if (!pointName(db, p.point)) fail("Choose a pickup point");
-      } else if (p.handover === "delivery") {
-        const length = (p.address || "").trim().length;
-        if (length < 5 || length > 200) fail("Enter the delivery address");
-      } else fail("Choose pickup or delivery");
+      if (p.handover !== "pickup") fail("Lunches are collected from the campus pickup point");
+      if (!db.points.some((x) => x.id === p.point && x.active)) fail("Choose a pickup point");
     }
     const place = (p) => ({
       slot: p.slot, handover: p.handover,
@@ -165,6 +164,45 @@
         || (week >= LM.addDays(monday, -56) && week <= LM.addDays(monday, 364)
           ? db.rotation[diet][LM.rotationWeek(week)] : []);
       return ids.map((id) => db.products.find((p) => p.id === id));
+    }
+
+    const myVendorRow = (db) => db.vendors.find((v) => v.owner_id === sessionId
+      && (account(db, sessionId) || {}).role === "vendor") || fail("Only vendors can do this");
+
+    // Every line a vendor has to cook on one day.
+    function vendorLines(db, vendorId, date) {
+      const week = LM.mondayOf(date);
+      const day = LM.isoDay(date);
+      const lines = [];
+      db.orders.filter((o) => o.status === "confirmed").forEach((o) => {
+        const base = () => ({
+          reference: o.reference, student: shortName(account(db, o.student_id).name), slot: o.slot,
+          point: pointName(db, o.pickup_point_id),
+        });
+        if (o.type === "single" && o.for_date === date) {
+          o.items.filter((i) => db.products.find((p) => p.id === i.product_id).vendor_id === vendorId)
+            .forEach((i) => lines.push({ ...base(), name: i.name, size_id: i.size_id, quantity: i.quantity }));
+        } else if (o.type === "week" && o.for_date === week && day <= 5 && !closedSet(db).has(date)) {
+          const dish = menuFor(db, o.for_date, o.diet)[day - 1];
+          if (dish && dish.vendor_id === vendorId) lines.push({ ...base(), name: dish.name, size_id: o.size_id, quantity: 1 });
+        }
+      });
+      return lines.sort((a, b) => a.slot.localeCompare(b.slot) || a.student.localeCompare(b.student));
+    }
+    const portions = (db, vendorId, date) => vendorLines(db, vendorId, date).reduce((t, l) => t + l.quantity, 0);
+
+    function checkVendorItem(db, product, date, quantity) {
+      const v = db.vendors.find((x) => x.id === product.vendor_id);
+      if (!v) return;
+      if (v.status !== "approved") fail(`${v.name} is not taking orders right now`);
+      if (!v.days.includes(LM.isoDay(date))) fail(`${v.name} does not cook on that day`);
+      if (portions(db, v.id, date) + quantity > v.daily_limit) fail(`${v.name} is sold out for that day`);
+    }
+
+    function checkVendorDetails(p) {
+      if ((p.name || "").trim().length < 2) fail("Enter your business name");
+      if (!p.days || !p.days.length) fail("Choose at least one cooking day");
+      if (!(p.daily_limit >= 1 && p.daily_limit <= 500)) fail("Set a daily limit from 1 to 500");
     }
 
     function weekOrder(db, studentId, week, plan, subscriptionId) {
@@ -236,18 +274,18 @@
 
       async me() {
         const a = account(read(), sessionId);
-        return a ? { id: a.id, role: a.role, name: a.name, email: a.email } : null;
+        return a ? { id: a.id, role: a.role, name: a.name, email: a.email, wants_vendor: a.role === "student" && a.wants_vendor } : null;
       },
       async signIn(email) {
         const a = read().accounts.find((x) => x.email === email.trim().toLowerCase());
         if (!a) fail("No demo account with that email. Pick one from the list, or create one.");
         setSession(a.id);
       },
-      async signUp(email, password, name) {
+      async signUp(email, password, name, asVendor) {
         const db = read();
         const address = email.trim().toLowerCase();
         if (db.accounts.some((a) => a.email === address)) fail("That email already has an account");
-        const a = { id: newId(), name: name.trim(), role: "student", email: address };
+        const a = { id: newId(), name: name.trim(), role: "student", email: address, wants_vendor: Boolean(asVendor) };
         db.accounts.push(a);
         save(db);
         setSession(a.id);
@@ -257,7 +295,10 @@
 
       async catalogue() {
         const db = read();
-        return { products: copy(db.products), points: copy(db.points) };
+        return {
+          products: copy(db.products), points: copy(db.points),
+          vendors: copy(db.vendors.filter((v) => v.status === "approved" || v.owner_id === sessionId)),
+        };
       },
       async weekMenu(week, diet) { return copy(menuFor(read(), week, diet)); },
 
@@ -303,11 +344,12 @@
           const product = db.products.find((x) => x.id === i.product_id && x.active);
           if (!product) fail("Something in your basket is no longer available");
           if (!(i.quantity >= 1 && i.quantity <= 10)) fail("Choose between 1 and 10 of each item");
+          checkVendorItem(db, product, date, i.quantity);
           return line(db, i.product_id, i.size_id, i.quantity);
         });
         const order = newOrder({
           student_id: sessionId, for_date: date, ...where, group_id: group ? group.id : null,
-          items, subtotal_pence: sum(items), delivery_pence: where.handover === "delivery" ? LM.DELIVERY : 0,
+          items, subtotal_pence: sum(items),
         });
         db.orders.push(order);
         if (group) reprice(db, group.id);
@@ -419,6 +461,115 @@
       },
       async closedDays() { return copy(read().closed).sort((a, b) => a.day.localeCompare(b.day)); },
 
+      async ratePortion(orderId, verdict) {
+        const db = read();
+        const o = db.orders.find((x) => x.id === orderId && x.student_id === sessionId && x.status === "confirmed"
+          && x.type === "single" && x.for_date <= LM.today()) || fail("You can rate a portion once you have had the lunch");
+        db.ratings[orderId] = { order_id: orderId, student_id: sessionId, verdict, size_id: o.items[0].size_id };
+        save(db);
+      },
+      async myRatings() { return copy(Object.values(read().ratings).filter((r) => r.student_id === sessionId)); },
+
+      // ------------------------------------------------------------ vendor
+
+      async applyVendor(p) {
+        const db = read();
+        const a = account(db, sessionId);
+        if (!a || a.role !== "student") fail("This account cannot apply");
+        if (db.orders.some((o) => o.student_id === sessionId)) {
+          fail("This account has student orders. Use a different email for your business.");
+        }
+        checkVendorDetails(p);
+        if ((p.registration || "").trim().length < 3) fail("Enter your council food business registration");
+        db.vendors.push({ ...copy(p), id: "v-" + newId(), owner_id: sessionId, status: "pending" });
+        a.role = "vendor";
+        save(db);
+      },
+      async myVendor() { return copy(myVendorRow(read())); },
+      async saveVendor(p) {
+        const db = read();
+        checkVendorDetails(p);
+        Object.assign(myVendorRow(db), {
+          name: p.name.trim(), about: p.about, area: p.area, days: p.days, daily_limit: p.daily_limit,
+        });
+        save(db);
+      },
+      async saveMeal(p) {
+        const db = read();
+        const v = myVendorRow(db);
+        if ((p.name || "").trim().length < 2 || (p.cuisine || "").trim().length < 2) fail("Enter the dish name and cuisine");
+        if ((p.ingredients || "").trim().length < 10) fail("List every ingredient");
+        if (p.diet === "vegan" && p.allergens.some((a) => a === "milk" || a === "eggs")) fail("A vegan dish cannot contain milk or eggs");
+        const fields = { ...copy(p), no_onion_garlic: p.no_onion_garlic || p.jain };
+        delete fields.id;
+        if (p.id) {
+          const mine = db.products.find((x) => x.id === p.id && x.vendor_id === v.id) || fail("That is not one of your dishes");
+          Object.assign(mine, fields);
+        } else {
+          db.products.push({ ...fields, id: newId(), vendor_id: v.id, icon: p.kind === "box" ? "📦" : "🍽️" });
+        }
+        save(db);
+      },
+      async cookList(date) {
+        const db = read();
+        const v = myVendorRow(db);
+        return { lines: vendorLines(db, v.id, date), stage: db.vendorDays[`${v.id}|${date}`] || null };
+      },
+      async setVendorDay(date, stage) {
+        const db = read();
+        const v = myVendorRow(db);
+        if (stage) db.vendorDays[`${v.id}|${date}`] = stage; else delete db.vendorDays[`${v.id}|${date}`];
+        save(db);
+      },
+      async vendorSummary() {
+        const db = read();
+        const v = myVendorRow(db);
+        let gross = 0;
+        let count = 0;
+        const mine = (id) => db.products.find((p) => p.id === id).vendor_id === v.id;
+        const from = LM.addDays(LM.today(), -30);
+        db.orders.filter((o) => o.status === "confirmed").forEach((o) => {
+          if (o.type === "single" && o.for_date >= from && o.for_date <= LM.today()) {
+            o.items.filter((i) => mine(i.product_id)).forEach((i) => { gross += i.unit_pence * i.quantity; count += i.quantity; });
+          } else if (o.type === "week") {
+            menuFor(db, o.for_date, o.diet).forEach((p, i) => {
+              const day = LM.addDays(o.for_date, i);
+              if (p.vendor_id === v.id && day >= from && day <= LM.today()) { gross += Math.round(o.subtotal_pence / 5); count += 1; }
+            });
+          }
+        });
+        const verdicts = {};
+        Object.values(db.ratings).forEach((r) => {
+          const o = db.orders.find((x) => x.id === r.order_id);
+          if (o.items.some((i) => mine(i.product_id))) verdicts[r.verdict] = (verdicts[r.verdict] || 0) + 1;
+        });
+        return { portions: count, gross_pence: gross, commission_pence: Math.round(gross * LM.COMMISSION), verdicts };
+      },
+
+      // ------------------------------------------------------------ LunchMate team
+
+      async teamVendors() {
+        const db = read();
+        checkKitchen(db);
+        return db.vendors.map((v) => ({
+          ...copy(v), dishes: db.products.filter((p) => p.vendor_id === v.id && p.active).length,
+          email: (account(db, v.owner_id) || {}).email || null,
+        })).sort((a, b) => (a.status !== "pending") - (b.status !== "pending") || a.name.localeCompare(b.name));
+      },
+      async setVendorStatus(id, status) {
+        const db = read();
+        checkKitchen(db);
+        db.vendors.find((v) => v.id === id).status = status;
+        save(db);
+      },
+      async dropoffs(date) {
+        const db = read();
+        checkKitchen(db);
+        return db.vendors.map((v) => ({
+          name: v.name, portions: portions(db, v.id, date), stage: db.vendorDays[`${v.id}|${date}`] || null,
+        })).filter((v) => v.portions > 0);
+      },
+
       // ------------------------------------------------------------ kitchen
 
       async setStage(reference, date, stage) {
@@ -491,6 +642,7 @@
         if (!LM.isOpen("week", week)) fail("That week is locked: students have already had their last day to choose");
         const fits = (id) => db.products.some((p) => p.id === id && p.kind === "meal" && p.active
           && (diet === "vegetarian" || p.diet === "vegan"));
+        if (new Set(ids).size !== 5) fail("Choose a different dish for each day");
         if (ids.length !== 5 || !ids.every(fits)) fail("Every day needs an available meal that suits this diet");
         db.menus[`${week}|${diet}`] = ids;
         save(db);

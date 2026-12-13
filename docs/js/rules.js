@@ -63,6 +63,17 @@ window.LM = window.LM || {};
     preparing: "Preparing", ready: "Ready", collected: handover === "delivery" ? "Delivered" : "Collected",
   })[stage] || "Received";
 
+  LM.KITCHENS = { vegetarian: "Fully vegetarian kitchen", separate: "Separate veg prep area", shared: "Shared kitchen" };
+  LM.COMMISSION = 0.15;   // LunchMate's share of a vendor's sales
+
+  // The size to suggest after someone says how a portion went.
+  LM.suggestSize = (rating) => {
+    if (!rating) return null;
+    const at = LM.SIZES.findIndex((s) => s.id === rating.size_id);
+    const next = at + (rating.verdict === "too_much" ? -1 : rating.verdict === "not_enough" ? 1 : 0);
+    return LM.SIZES[Math.max(0, Math.min(LM.SIZES.length - 1, next))].id;
+  };
+
   // Which of the four rotating menus a week uses when the kitchen has not changed it.
   LM.rotationWeek = (monday) => {
     const weeks = Math.round((at(monday) - at("2026-01-05")) / (7 * 864e5));

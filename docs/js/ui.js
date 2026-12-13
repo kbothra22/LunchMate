@@ -123,25 +123,15 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") LM.closeSheet(); });
 
   // The lunch time and pickup-or-delivery questions, shared by every order form.
+  // Lunches are collected on campus: choose a time and, if there is more than one, a point.
   LM.handoverFields = (points, was = {}) => `
     ${LM.slider("slot", LM.SLOTS.map((s) => [s, s]), was.slot || "12:30", "Lunch time")}
-    <fieldset><legend>How do you want it?</legend>
-      ${LM.picks("handover", [["pickup", "Campus pickup (free)"], ["delivery", "Delivery"]], was.handover || "pickup")}
-    </fieldset>
-    <label data-for="pickup" ${was.handover === "delivery" ? "hidden" : ""}>Pickup point<select name="point">${
-      LM.options(points.map((p) => [p.id, p.name]), was.pickup_point_id)}</select></label>
-    <label data-for="delivery" ${was.handover === "delivery" ? "" : "hidden"}>Delivery address
-      <input name="address" maxlength="200" autocomplete="street-address" value="${LM.esc(was.address || "")}"></label>`;
-  LM.wireHandover = (form, onChange) => {
-    form.addEventListener("change", () => {
-      const chosen = new FormData(form).get("handover");
-      form.querySelectorAll("[data-for]").forEach((el) => { el.hidden = el.dataset.for !== chosen; });
-      if (onChange) onChange();
-    });
-  };
+    <label>Collect from<select name="point">${
+      LM.options(points.filter((p) => p.active !== false).map((p) => [p.id, p.name]), was.pickup_point_id)}</select></label>`;
+  LM.wireHandover = (form, onChange) => { if (onChange) form.addEventListener("change", onChange); };
   LM.readHandover = (form) => {
     const f = new FormData(form);
-    return { slot: f.get("slot"), handover: f.get("handover"), point: f.get("point"), address: f.get("address") };
+    return { slot: f.get("slot"), handover: "pickup", point: f.get("point"), address: null };
   };
 
   function isSecretKey(key) {
@@ -164,6 +154,7 @@
     const demo = api.mode === "demo";
     // The website links here with ?new to open sign-up directly.
     let creating = new URLSearchParams(location.search).has("new");
+    let type = new URLSearchParams(location.search).get("new") === "vendor" ? "vendor" : "student";
     if (location.search) history.replaceState(null, "", location.pathname + location.hash);
 
     function draw() {
@@ -174,7 +165,8 @@
         <div class="card login-card">
           <h1>${creating ? "Create your account" : "Log in"}</h1>
           <form id="login-form" novalidate>
-            ${creating ? `<label>Your name<input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>` : ""}
+            ${creating ? `${LM.picks("type", [["student", "I'm a student"], ["vendor", "I sell food"]], type)}
+              <label>Your name<input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>` : ""}
             <label>Email<input name="email" type="email" autocomplete="username" required
               ${demo && !creating ? `list="demo-emails"` : ""}></label>
             ${demo && !creating ? `<datalist id="demo-emails">${accounts.map((a) =>
@@ -186,7 +178,7 @@
           </form>
           <button class="link" id="toggle">${creating ? "I already have an account" : "New here? Create account"}</button>
           ${demo ? `<p class="note">Demo mode: made-up data, saved only in this browser. Try
-            <b>asha@example.com</b> (student) or <b>kitchen@example.com</b> (kitchen).</p>` : ""}
+            <b>asha@example.com</b> (student), <b>vendor@example.com</b> (vendor) or <b>kitchen@example.com</b> (team).</p>` : ""}
         </div>
       </main>`;
 
@@ -202,7 +194,8 @@
             await api.signIn(f.get("email"), f.get("password"));
             return onSignedIn();
           }
-          const result = await api.signUp(f.get("email"), f.get("password"), f.get("name"));
+          type = f.get("type");
+          const result = await api.signUp(f.get("email"), f.get("password"), f.get("name"), type === "vendor");
           if (result.needsConfirmation) {
             creating = false;
             draw();

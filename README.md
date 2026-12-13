@@ -58,6 +58,19 @@ new feedback. Logging out turns notifications off on that phone.
 - **Closed days**: the kitchen blocks holidays. One-off orders for the day are cancelled, and weekly plans pay
   a fifth less for each closed day.
 
+## Vendors
+
+LunchMate is a marketplace: local home cooks, cafés and caterers cook, and students collect on campus.
+
+- **Apply:** `partners.html`, then **Apply to sell**. A new vendor waits until the LunchMate team approves them.
+- **Vendor dashboard:** cook list with a label per bag, their dishes (every ingredient required), earnings after
+  the 15% commission, portion ratings, cooking days and daily limit.
+- **Team dashboard** (the account with role `kitchen`): approve or pause vendors, see drop-offs, plan weekly menus.
+- **Setup:** run `supabase/update-3.sql` once, after `notifications.sql`. It adds four made-up sample vendors.
+
+Vendor names, ingredients and protein figures in the sample data are invented. Check a real vendor's registration,
+hygiene rating and labels before approving them.
+
 ## The rules
 
 | | Rule |
@@ -66,8 +79,8 @@ new feedback. Logging out turns notifications off on that phone.
 | One-off meals and boxes | Order or cancel by the end of the day before. Monday to Friday, up to 2 weeks ahead |
 | Weekly plan | Choose or cancel by the end of the day 3 days before the week starts (Friday for a Monday). £22.50 for serves 1 |
 | Renewal | A subscription adds each new week once that week's last day to choose has passed |
-| Handover | Free campus pickup, or delivery (£1.50 per order, £5 per week). Times 12:00 to 14:00 |
-| Friends group | 5% off for 3-4 people, 10% for 5 or more, free delivery from 3. Each person pays for their own |
+| Handover | Free collection at one campus pickup point, 12:00 to 14:00 |
+| Friends group | 5% off for 3-4 people, 10% for 5 or more. Each person pays for their own |
 | Feedback | Opens after 5 one-off orders or 2 weekly orders in a row. Orders count once they cannot be cancelled. Each piece is due one month after it is sent |
 
 Dates are UK time. The database enforces these in `supabase/schema.sql`; `docs/js/rules.js` holds a

@@ -5,7 +5,11 @@ Edit the lists below, then run:  python3 scripts/generate_data.py
 Everything here is made up. A real kitchen must check every allergen before selling.
 """
 import json
+import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+from vendor_data import DETAILS, EXTRA, MORE, VENDORS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -138,10 +142,66 @@ def text(value):
     return "'" + value.replace("'", "''") + "'"
 
 
+def marketplace_products():
+    """The starting menu with each dish's vendor and details, plus the Jain dishes."""
+    rows = products()
+    for row in rows:
+        vendor, protein, jain, plain, ingredients = DETAILS[row["id"]]
+        row.update(vendor_id=vendor, protein_g=protein, jain=jain, no_onion_garlic=plain)
+        if ingredients:
+            row["ingredients"] = ingredients
+    for pid, name, cuisine, diet, price, icon, allergens, description, vendor, protein, ingredients in EXTRA:
+        assert diet == "vegetarian" or "milk" not in allergens
+        rows.append(dict(id=pid, kind="meal", name=name, cuisine=cuisine, diet=diet, price_pence=price, icon=icon,
+                         allergens=allergens, description=description, ingredients=ingredients, steps="",
+                         cook_minutes=None, active=True, vendor_id=vendor, protein_g=protein, jain=True,
+                         no_onion_garlic=True))
+    for pid, name, cuisine, diet, price, icon, allergens, description, vendor, protein, jain, plain, ingredients, *box in MORE:
+        assert diet == "vegetarian" or not {"milk", "eggs"} & set(allergens), pid
+        assert plain or not jain, pid
+        rows.append(dict(id=pid, kind="box" if pid.startswith("b-") else "meal", name=name, cuisine=cuisine, diet=diet,
+                         price_pence=price, icon=icon, allergens=allergens, description=description,
+                         ingredients=ingredients, steps=box[0] if box else "", cook_minutes=box[1] if box else None,
+                         active=True, vendor_id=vendor, protein_g=protein, jain=jain, no_onion_garlic=plain))
+    assert len({r["id"] for r in rows}) == len(rows), "two dishes share an id"
+    return rows
+
+
+def vendors():
+    return [dict(id=i, name=n, kind=k, about=a, area=area, kitchen=kitchen, hygiene=h, days=[1, 2, 3, 4, 5],
+                 daily_limit=limit, status="approved", registration="SAMPLE")
+            for i, n, k, a, area, kitchen, h, limit in VENDORS]
+
+
+def write_update():
+    lines = ["insert into public.vendors (id, name, kind, about, area, kitchen, registration, hygiene, daily_limit, status) values"]
+    lines.append(",\n".join("  (" + ", ".join(text(v) for v in (i, n, k, a, area, kitchen, "SAMPLE", h, limit, "approved")) + ")"
+                            for i, n, k, a, area, kitchen, h, limit in VENDORS) + "\non conflict (id) do nothing;")
+    columns = ["id", "kind", "name", "cuisine", "diet", "price_pence", "icon", "allergens", "description",
+               "ingredients", "steps", "cook_minutes", "active"]
+    original = {p["id"] for p in products()}
+    extra = [p for p in marketplace_products() if p["id"] not in original]
+    lines.append(f"\ninsert into public.products ({', '.join(columns)}) values")
+    lines.append(",\n".join("  (" + ", ".join(text(p[c]) for c in columns) + ")" for p in extra) + "\non conflict (id) do nothing;\n")
+    for p in marketplace_products():
+        detail = f"update public.products set vendor_id = {text(p['vendor_id'])}, protein_g = {p['protein_g']}, " \
+                 f"jain = {text(p['jain'])}, no_onion_garlic = {text(p['no_onion_garlic'])}"
+        if p["kind"] == "meal":
+            detail += f", ingredients = {text(p['ingredients'])}"
+        lines.append(detail + f" where id = {text(p['id'])};")
+    lines.append("\nupdate public.order_items i set vendor_id = p.vendor_id from public.products p\n"
+                 "where p.id = i.product_id and i.vendor_id is null;")
+    path = ROOT / "supabase/update-3.sql"
+    sql = path.read_text(encoding="utf-8")
+    start, end = sql.index("-- BEGIN DATA") + len("-- BEGIN DATA"), sql.index("-- END DATA")
+    path.write_text(sql[:start] + "\n" + "\n".join(lines) + "\n" + sql[end:], encoding="utf-8")
+
+
 def write_js():
     data = dict(
-        products=products(),
-        points=[dict(id=i, name=n, details=d) for i, n, d in POINTS],
+        products=marketplace_products(),
+        vendors=vendors(),
+        points=[dict(id=i, name=n, details=d, active=i == "p-union") for i, n, d in POINTS],
         rotation=ROTATION,
     )
     (ROOT / "docs/js/seed-data.js").write_text(
@@ -186,4 +246,5 @@ if __name__ == "__main__":
     (ROOT / "supabase").mkdir(parents=True, exist_ok=True)
     write_js()
     write_sql()
+    write_update()
     print(f"{len(MEALS)} meals, {len(BOXES)} boxes, {len(POINTS)} pickup points written")
